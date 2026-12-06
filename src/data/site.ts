@@ -10,7 +10,7 @@ export const SITE = {
   phone: '+905377314305',
   phoneDisplay: '0537 731 43 05',
   city: 'İstanbul',
-  district: 'Levent',
+  district: 'Avrupa Bölgesi',
   gaId: 'G-CSGZK5NTJQ',
   storeUrl:
     'https://thermomix.vorwerk.com.tr/vorwerk-katalog/t%C3%BCm-%C3%9Cr%C3%BCnler/thermomix-tm7/p/63109',
@@ -53,7 +53,7 @@ export const FOOTER_GROUPS = [
       { href: '/thermomix-danisman-kodu', label: 'Danışman kodu' },
       { href: '/thermomix-danismani-bul', label: 'Danışman bul' },
       { href: '/thermomix-istanbul', label: 'Thermomix İstanbul' },
-      { href: '/thermomix-demo', label: 'Levent Tanıtım Evi' },
+      { href: '/thermomix-demo', label: 'Avrupa Bölgesi Tanıtım Evi' },
     ],
   },
   {

@@ -96,13 +96,13 @@
  {
   "path": "/harun-guven",
   "title": "Yetkili Satış Danışmanı Harun Bey | Thermomix TM7",
-  "description": "Yetkili Satış Danışmanı Harun Bey’in Thermomix TM7 satın alma ve satış sonrası desteğini, Levent deneyimini ve TM095146 kodunu inceleyin.",
+  "description": "Yetkili Satış Danışmanı Harun Bey’in Thermomix TM7 satın alma ve satış sonrası desteğini, Tanıtım Evi deneyimini ve TM095146 kodunu inceleyin.",
   "crumb": "Danışman Hakkında",
   "h1": "Karar vermeniz için ihtiyaç duyduğunuz bilgiyi sade ve şeffaf biçimde paylaşmak.",
   "intro": "Thermo Robotum, Yetkili Satış Danışmanı Harun Bey’in TM095146 danışman kodu için hazırlanan bağımsız bilgilendirme sitesidir. Amaç, TM7’yi değerlendirirken doğru soruları sormanıza ve resmî siparişte güvenle ilerlemenize yardımcı olmaktır.",
   "published": "2026-09-14",
   "modified": "2026-09-15",
-  "short": "Destek; ürünle ilgili soruları netleştirme, güncel kampanya bilgisi, resmî sipariş adımları ve satın alım sonrası Levent Tanıtım Evi planlamasını kapsar. Ödeme veya kart bilgisi alınmaz.",
+  "short": "Destek; ürünle ilgili soruları netleştirme, güncel kampanya bilgisi, resmî sipariş adımları ve satın alım sonrası İstanbul Avrupa Bölgesi Tanıtım Evi planlamasını kapsar. Ödeme veya kart bilgisi alınmaz.",
   "summary": "code",
   "sections": [
    {
@@ -129,7 +129,7 @@
       "t": "ul",
       "v": [
        "TM7’nin günlük kullanımınıza uygunluğu",
-       "Satın alım sonrası Levent Tanıtım Evi planlaması",
+       "Satın alım sonrası İstanbul Avrupa Bölgesi Tanıtım Evi planlaması",
        "Cookidoo ve rehberli tarif deneyimi",
        "Güncel kampanya ve taksit bilgisini okuma",
        "Resmî siparişte danışman kodu adımı"
@@ -651,7 +651,7 @@
  {
   "path": "/sik-sorulanlar",
   "title": "Thermomix Sık Sorulan Sorular | TM7 Satın Alma Yanıtları",
-  "description": "Thermomix TM7 fiyatı, kapasitesi, Cookidoo, danışman kodu, taksit, resmî satın alma ve Levent Tanıtım Evi hakkında kısa yanıtlar.",
+  "description": "Thermomix TM7 fiyatı, kapasitesi, Cookidoo, danışman kodu, taksit, resmî satın alma ve İstanbul Avrupa Bölgesi Tanıtım Evi hakkında kısa yanıtlar.",
   "crumb": "Sık Sorulanlar",
   "h1": "Thermomix TM7 hakkında en çok sorulan soruları tek yerde yanıtladık.",
   "intro": "Fiyat, kapasite, üyelik, danışman desteği, satın alım sonrası deneyim ve sipariş gibi temel konularda kısa yanıtlarla başlayın; ayrıntı gerektiğinde ilgili rehbere geçin.",
@@ -703,7 +703,7 @@
    },
    {
     "q": "İstanbul’da Thermomix tanıtımı talep edebilir miyim?",
-    "a": "Satın alım sonrasında ve uygunluk durumuna göre Levent Tanıtım Evi konsept organizasyonu talep edebilirsiniz."
+    "a": "Satın alım sonrasında ve uygunluk durumuna göre İstanbul Avrupa Bölgesi Tanıtım Evi konsept organizasyonu talep edebilirsiniz."
    }
   ],
   "sources": [
@@ -866,7 +866,7 @@
     "blocks": [
      {
       "t": "p",
-      "v": "WhatsApp’tan sorunuzu iletebilir ve karar verdiğinizde TM095146 kodunu kopyalayabilirsiniz. Satın alım sonrasında, uygunluğa göre Levent’teki Tanıtım Evi’nde konsept organizasyon planlanabilir. Sipariş ve ödeme yalnızca resmî mağazada tamamlanır."
+      "v": "WhatsApp’tan sorunuzu iletebilir ve karar verdiğinizde TM095146 kodunu kopyalayabilirsiniz. Satın alım sonrasında, uygunluğa göre İstanbul Avrupa Bölgesi Tanıtım Evi’nde konsept organizasyon planlanabilir. Sipariş ve ödeme yalnızca resmî mağazada tamamlanır."
      }
     ]
    }
@@ -914,18 +914,18 @@
  },
  {
   "path": "/thermomix-demo",
-  "title": "Thermomix Demo İstanbul | Levent Tanıtım Evi",
-  "description": "Thermomix TM7 satın alımından sonra Levent Tanıtım Evi’nde planlanabilen konsept organizasyonun kapsamını ve talep adımlarını öğrenin.",
+  "title": "Thermomix Demo İstanbul | Avrupa Bölgesi Tanıtım Evi",
+  "description": "Thermomix TM7 satın alımından sonra İstanbul Avrupa Bölgesi Tanıtım Evi’nde planlanabilen konsept organizasyonun kapsamını ve talep adımlarını öğrenin.",
   "crumb": "Thermomix Tanıtım Evi",
-  "h1": "Thermomix TM7’nizi Levent’teki Tanıtım Evimizde konsept bir organizasyonla keşfedin.",
-  "intro": "TM7 satın alımınızı tamamladıktan sonra, uygunluk durumuna göre Levent’teki Tanıtım Evimizde size özel bir konsept organizasyon planlayabiliriz. Bu buluşma cihazı günlük hayatınıza uyarlamanıza ve ilk kullanım sorularınızı uygulamalı biçimde netleştirmenize yardımcı olur.",
+  "h1": "Thermomix TM7’nizi İstanbul Avrupa Bölgesi Tanıtım Evimizde konsept bir organizasyonla keşfedin.",
+  "intro": "TM7 satın alımınızı tamamladıktan sonra, uygunluk durumuna göre İstanbul Avrupa Bölgesi Tanıtım Evimizde size özel bir konsept organizasyon planlayabiliriz. Bu buluşma cihazı günlük hayatınıza uyarlamanıza ve ilk kullanım sorularınızı uygulamalı biçimde netleştirmenize yardımcı olur.",
   "published": "2026-09-14",
   "modified": "2026-09-15",
   "short": "Konsept organizasyon yalnızca satın alım sonrasında planlanır. Uygun günleri, katılım bilgilerini ve ele almak istediğiniz kullanım senaryosunu Yetkili Satış Danışmanı Harun Bey ile WhatsApp üzerinden paylaşabilirsiniz.",
   "summary": "code",
   "sections": [
    {
-    "h2": "Levent Tanıtım Evi organizasyonunda neleri ele alabiliriz?",
+    "h2": "İstanbul Avrupa Bölgesi Tanıtım Evi organizasyonunda neleri ele alabiliriz?",
     "blocks": [
      {
       "t": "p",
@@ -970,11 +970,11 @@
   "faqs": [
    {
     "q": "Thermomix demo ne zaman yapılır?",
-    "a": "Thermo Robotum üzerinden sunulan Levent Tanıtım Evi konsept organizasyonu, TM7 satın alımından sonra ve uygunluk durumuna göre planlanır."
+    "a": "Thermo Robotum üzerinden sunulan İstanbul Avrupa Bölgesi Tanıtım Evi konsept organizasyonu, TM7 satın alımından sonra ve uygunluk durumuna göre planlanır."
    },
    {
     "q": "Thermomix demo nerede yapılır?",
-    "a": "Konsept organizasyon Levent’teki Tanıtım Evimizde yapılır. Açık adres ve saat, randevu kesinleştiğinde paylaşılır."
+    "a": "Konsept organizasyon İstanbul Avrupa Bölgesi Tanıtım Evimizde yapılır. Açık adres ve saat, randevu kesinleştiğinde paylaşılır."
    },
    {
     "q": "Organizasyonda hangi konuları işleyebiliriz?",
@@ -1006,13 +1006,13 @@
  {
   "path": "/thermomix-istanbul",
   "title": "Thermomix İstanbul | TM7 Satış Danışmanı Desteği",
-  "description": "İstanbul’da Thermomix TM7 danışman desteği alın; resmî sipariş adımlarını ve satın alım sonrası Levent Tanıtım Evi deneyimini öğrenin.",
+  "description": "İstanbul’da Thermomix TM7 danışman desteği alın; resmî sipariş adımlarını ve satın alım sonrası İstanbul Avrupa Bölgesi Tanıtım Evi deneyimini öğrenin.",
   "crumb": "Thermomix İstanbul",
   "h1": "İstanbul’da Thermomix TM7’yi tanıyın, sorularınızı karar vermeden önce netleştirin.",
   "intro": "Thermomix İstanbul aramasında çoğu kişi yalnızca bir satış bağlantısı değil; cihazı görme, doğru soruları sorma ve resmî sipariş sürecini anlama desteği arıyor.",
   "published": "2026-09-14",
   "modified": "2026-09-15",
-  "short": "İstanbul için danışman desteği; ürünün kullanımınıza uygunluğunu değerlendirme, güncel kampanya bilgisi, resmî sipariş adımları ve satın alım sonrası Levent Tanıtım Evi planlamasını kapsar.",
+  "short": "İstanbul için danışman desteği; ürünün kullanımınıza uygunluğunu değerlendirme, güncel kampanya bilgisi, resmî sipariş adımları ve satın alım sonrası İstanbul Avrupa Bölgesi Tanıtım Evi planlamasını kapsar.",
   "summary": "code",
   "sections": [
    {
@@ -1024,7 +1024,7 @@
      },
      {
       "t": "p",
-      "v": "Satın alım sonrasında Levent’teki Tanıtım Evi’nde konsept organizasyon yapılabilir. Tarih, içerik ve katılım ayrıntıları karşılıklı uygunluğa göre Yetkili Satış Danışmanı Harun Bey ile netleştirilir."
+      "v": "Satın alım sonrasında İstanbul Avrupa Bölgesi Tanıtım Evi’nde konsept organizasyon yapılabilir. Tarih, içerik ve katılım ayrıntıları karşılıklı uygunluğa göre Yetkili Satış Danışmanı Harun Bey ile netleştirilir."
      }
     ]
    },
@@ -1051,7 +1051,7 @@
   "faqs": [
    {
     "q": "İstanbul’da Thermomix tanıtımı talep edebilir miyim?",
-    "a": "Satın alım sonrasında, uygunluk durumuna göre Levent’teki Tanıtım Evi için konsept organizasyon talebinizi WhatsApp üzerinden iletebilirsiniz."
+    "a": "Satın alım sonrasında, uygunluk durumuna göre İstanbul Avrupa Bölgesi Tanıtım Evi için konsept organizasyon talebinizi WhatsApp üzerinden iletebilirsiniz."
    },
    {
     "q": "İstanbul’un hangi ilçelerine destek veriliyor?",
@@ -1233,7 +1233,7 @@
     "blocks": [
      {
       "t": "p",
-      "v": "Cihazın günlük kullanımınıza uygunluğu, kampanyanın geçerlilik tarihi, ilk kullanım desteği ve satın alım sonrası Levent Tanıtım Evi deneyimi hakkında bilgi isteyebilirsiniz. Kesin fiyat, stok ve ödeme koşullarında her zaman resmî mağaza ekranını esas alın."
+      "v": "Cihazın günlük kullanımınıza uygunluğu, kampanyanın geçerlilik tarihi, ilk kullanım desteği ve satın alım sonrası İstanbul Avrupa Bölgesi Tanıtım Evi deneyimi hakkında bilgi isteyebilirsiniz. Kesin fiyat, stok ve ödeme koşullarında her zaman resmî mağaza ekranını esas alın."
      }
     ]
    }
@@ -1820,7 +1820,7 @@
      },
      {
       "t": "p",
-      "v": "Kalabalık sofraları çok sık hazırlıyorsanız 2,2 litrelik kabın kapasitesini kendi porsiyon düzeninizle karşılaştırın. Satın alma öncesinde kullanım alışkanlıklarınızı danışmanla konuşabilir; satın alım sonrasında Levent’teki Tanıtım Evi’nde planlanabilen konsept organizasyonda cihazın kullanımını deneyimleyebilirsiniz."
+      "v": "Kalabalık sofraları çok sık hazırlıyorsanız 2,2 litrelik kabın kapasitesini kendi porsiyon düzeninizle karşılaştırın. Satın alma öncesinde kullanım alışkanlıklarınızı danışmanla konuşabilir; satın alım sonrasında İstanbul Avrupa Bölgesi Tanıtım Evi’nde planlanabilen konsept organizasyonda cihazın kullanımını deneyimleyebilirsiniz."
      }
     ]
    },
@@ -1846,7 +1846,7 @@
    },
    {
     "q": "TM7 için tanıtım yapılabiliyor mu?",
-    "a": "Thermo Robotum üzerinden planlanan Levent Tanıtım Evi konsept organizasyonu, satın alım sonrasında ve uygunluk durumuna göre gerçekleştirilir."
+    "a": "Thermo Robotum üzerinden planlanan İstanbul Avrupa Bölgesi Tanıtım Evi konsept organizasyonu, satın alım sonrasında ve uygunluk durumuna göre gerçekleştirilir."
    }
   ],
   "sources": [

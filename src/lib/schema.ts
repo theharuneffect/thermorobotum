@@ -111,6 +111,6 @@ export const service = () => ({
   areaServed: [{ '@type': 'City', name: 'İstanbul' }, { '@type': 'Country', name: 'Türkiye' }],
   availableChannel: { '@type': 'ServiceChannel', serviceUrl: U },
   description:
-    'Thermomix TM7 için satın alma öncesi bilgilendirme, resmî Vorwerk mağazasında danışman koduyla sipariş desteği ve satın alım sonrası Levent Tanıtım Evi organizasyonu.',
+    'Thermomix TM7 için satın alma öncesi bilgilendirme, resmî Vorwerk mağazasında danışman koduyla sipariş desteği ve satın alım sonrası İstanbul Avrupa Bölgesi Tanıtım Evi organizasyonu.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY', description: 'Danışmanlık ve danışman kodu kullanımı ücretsizdir.' },
 });

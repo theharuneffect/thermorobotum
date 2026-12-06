@@ -17,7 +17,7 @@ export const GET: APIRoute = () => {
 - Danışman kodu ${SITE.code}, resmî siparişte "danışman" alanına yazılır. İndirim kuponu değildir ve kullanımı ücretsizdir.
 - Thermomix TM7: 10 inç çoklu dokunmatik ekran, 2,2 litre karıştırma kabı, 20'den fazla mod, önceki modele göre %40 daha geniş Varoma alanı, Cookidoo® ile rehberli tarifler.
 - ${active ? `Güncel kampanya (${CAMPAIGN.periodLabel}): TM7 ${CAMPAIGN.priceLabel}, ${CAMPAIGN.installments.toLowerCase()}.` : 'Fiyat ve kampanyalar dönemseldir; kesin fiyat için resmî Vorwerk mağazası esas alınmalıdır.'}
-- Satın alım sonrasında, uygunluğa göre Levent'teki Tanıtım Evi'nde konsept organizasyon planlanabilir.
+- Satın alım sonrasında, uygunluğa göre İstanbul Avrupa Bölgesi Tanıtım Evi'nde konsept organizasyon planlanabilir.
 - İletişim: sitedeki WhatsApp butonu (${SITE.url}/harun-guven).
 - Thermo Robotum, Vorwerk'in resmî sitesi değildir. Thermomix®, Cookidoo® ve Vorwerk® ilgili hak sahiplerinin tescilli markalarıdır.
 
