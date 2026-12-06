@@ -1,0 +1,23 @@
+---
+// Thermo Robotum bıçak işareti: TM7 bıçağının üstten görünüşü. Kreatif sistemin ikinci imzası (cetvelle birlikte).
+interface Props { size?: string; tone?: 'green' | 'light' | 'ink'; spin?: 'none' | 'hover' | 'slow' | 'fast'; bold?: boolean; label?: string; class?: string }
+const { size = '1.5em', tone = 'green', spin = 'none', bold = false, label, class: cls } = Astro.props;
+const d = bold ? 'M5 -12 C 18 -19 33 -23 46 -21.5 C 48.5 -20 48 -15 45 -12.5 C 34 -5 21 3 7 10 Z' : 'M6 -9 C 18 -15 33 -20 45 -18.5 C 47 -18 47 -15 45 -13 C 34 -6 21 2 8 8 Z';
+const blades = [0, 90, 180, 270].map((r) => `rotate(${r})${r % 180 ? ' scale(.84)' : ''}`);
+---
+<svg class:list={['blade', `blade-${tone}`, spin !== 'none' && `blade-${spin}`, cls]} viewBox="-50 -50 100 100" width={size} height={size} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <g class="bl-w">{blades.map((t) => <path d={d} transform={t} />)}</g>
+  <circle class="bl-h" r="11" /><circle class="bl-c" r="4.5" />
+</svg>
+<style>
+  .blade { display: inline-block; vertical-align: middle; flex: none; overflow: visible; }
+  .blade-green .bl-w { fill: var(--green); } .blade-green .bl-h { fill: var(--green-d); } .blade-green .bl-c { fill: var(--green-l); }
+  .blade-light .bl-w { fill: var(--glow); } .blade-light .bl-h { fill: #e8efea; } .blade-light .bl-c { fill: var(--graphite); }
+  .blade-ink .bl-w { fill: currentColor; } .blade-ink .bl-h { fill: currentColor; } .blade-ink .bl-c { fill: transparent; }
+  .blade-slow { animation: bl-spin 14s linear infinite; }
+  .blade-fast { animation: bl-spin 1.2s linear infinite; }
+  .blade-hover { transition: rotate .8s cubic-bezier(.2, .7, .2, 1); }
+  :global(a:hover) > .blade-hover, :global(button:hover) > .blade-hover, .blade-hover:hover { rotate: 180deg; }
+  @keyframes bl-spin { to { rotate: 360deg; } }
+  @media (prefers-reduced-motion: reduce) { .blade-slow, .blade-fast { animation: none; } .blade-hover { transition: none; } }
+</style>

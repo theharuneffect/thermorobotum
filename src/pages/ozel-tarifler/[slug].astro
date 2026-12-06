@@ -5,6 +5,7 @@ import BookSoon from '../../components/BookSoon.astro';
 import CodeTape from '../../components/CodeTape.astro';
 import Icon from '../../components/Icon.astro';
 import Scale from '../../components/Scale.astro';
+import Blade from '../../components/Blade.astro';
 import { RECIPES, CATS, type Recipe } from '../../data/recipes';
 import { SITE } from '../../data/site';
 import { breadcrumb, ids } from '../../lib/schema';
@@ -133,7 +134,7 @@ const graph = [
                     {s.s.mode && <span class="set-mode">{s.s.mode}</span>}
                     {s.s.time && <span><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5" /><path d="M12 9v4l2.5 1.5M9.5 3h5" /></svg>{s.s.time}</span>}
                     {s.s.temp && <span><svg viewBox="0 0 24 24"><path d="M10 4a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z" /><path d="M12 10v6" /></svg>{s.s.temp}</span>}
-                    {s.s.speed && <span><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0" /><path d="m12 16 4-5" /></svg>Hız {s.s.speed}</span>}
+                    {s.s.speed && <span><Blade size="14px" bold tone="light" />Hız {s.s.speed}</span>}
                     {s.s.rev && <span><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7" /><path d="M4 4v4h4" /></svg>Ters dönüş</span>}
                   </div>
                 )}

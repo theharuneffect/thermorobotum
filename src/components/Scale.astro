@@ -1,4 +1,5 @@
 ---
+import Blade from './Blade.astro';
 // Thermo Robotum cetvel sistemi: TM7 ekranındaki ölçeklerden ilham alan ince çizgili cetvel.
 // Sıcaklık, süre, gün gibi her türlü aralığı aynı görsel dille gösterir.
 type Item = { t: string; href?: string; c?: string };
@@ -29,6 +30,7 @@ const edge = (v: number) => (pos(v) < 6 ? 'start' : pos(v) > 94 ? 'end' : 'mid')
   <div class="scl-track">
     <div class="scl-ticks" aria-hidden="true">{ticks.map((t) => <i class:list={[t.maj && 'maj']} style={`left:${t.p}%`}></i>)}</div>
     <span class="scl-fill" aria-hidden="true"></span>
+    <span class="scl-knob" aria-hidden="true"><Blade size="20px" bold tone={tone === 'dark' ? 'light' : 'green'} /></span>
     <ul class="scl-marks" aria-label={srLabel}>
       {marks.map((m) => (
         <li class:list={['scl-mark', `e-${edge(m.v)}`, m.hideMobile && 'hm']} style={`left:${pos(m.v)}%`}>
@@ -65,6 +67,9 @@ const edge = (v: number) => (pos(v) < 6 ? 'start' : pos(v) > 94 ? 'end' : 'mid')
   .scl-ticks i.maj { height: 15px; background: var(--tick-maj); }
   .scl-fill { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; border-radius: 2px; background: var(--grad); transform-origin: left; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); }
   .scl.on .scl-fill { transform: scaleX(var(--fill)); }
+  .scl-knob { position: absolute; left: 0; bottom: 0; width: 20px; height: 20px; margin: 0 0 -10px -10px; z-index: 2; transition: left 1.6s cubic-bezier(.2, .7, .2, 1), rotate 1.6s cubic-bezier(.2, .7, .2, 1); }
+  .scl-knob :global(svg) { display: block; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .18)); }
+  .scl.on .scl-knob { left: calc(var(--fill) * 100%); rotate: 720deg; }
   .scl-marks { list-style: none; margin: 0; padding: 0; }
   .scl-mark { position: absolute; top: 100%; translate: -50% 0; display: grid; justify-items: center; text-align: center; padding-top: .55rem; }
   .scl-mark::before { content: ''; position: absolute; top: -20px; left: 50%; width: 2px; height: 21px; margin-left: -1px; border-radius: 2px; background: var(--pin); }
@@ -85,7 +90,7 @@ const edge = (v: number) => (pos(v) < 6 ? 'start' : pos(v) > 94 ? 'end' : 'mid')
     .scl-mark.e-start small, .scl-mark.e-end small { display: block; }
     /* Dikey liste: cetvel sola yatar, öğeler satır satır okunur */
     .scl-list .scl-track, .scl-list:has(.scl-items) .scl-track { height: auto; margin: 0 0 1rem; }
-    .scl-list .scl-ticks, .scl-list .scl-fill { display: none; }
+    .scl-list .scl-ticks, .scl-list .scl-fill, .scl-list .scl-knob { display: none; }
     .scl-list .scl-marks { display: grid; gap: 1rem; border-left: 2px solid var(--tick); }
     .scl-list .scl-mark, .scl-list .scl-mark.e-start, .scl-list .scl-mark.e-end { position: relative; left: auto !important; top: auto; translate: none; display: grid; grid-template-columns: 4.25rem 1fr; justify-items: start; text-align: left; padding: 0 0 0 1.25rem; }
     .scl-list .scl-mark::before { top: .6em; left: 0; right: auto; width: 10px; height: 2px; margin: 0; }
@@ -94,5 +99,5 @@ const edge = (v: number) => (pos(v) < 6 ? 'start' : pos(v) > 94 ? 'end' : 'mid')
     .scl-list .scl-items { margin: 0; max-width: none; grid-column: 2; grid-row: 1 / span 2; }
     .scl-list .scl-items a, .scl-list .scl-items span { font-size: .95rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .scl-fill { transition: none; } .scl .scl-fill { transform: scaleX(var(--fill)); } }
+  @media (prefers-reduced-motion: reduce) { .scl-fill, .scl-knob { transition: none; } .scl .scl-fill { transform: scaleX(var(--fill)); } .scl .scl-knob { left: calc(var(--fill) * 100%); } }
 </style>
