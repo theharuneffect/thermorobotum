@@ -4,7 +4,7 @@ const U = SITE.url;
 export const ids = {
   website: `${U}/#website`,
   org: `${U}/#organization`,
-  person: `${U}/#harun-guven`,
+  person: `${U}/#harun-bey`,
 };
 
 export const baseGraph = () => [
@@ -31,7 +31,7 @@ export const baseGraph = () => [
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
-      url: `${U}/harun-guven`,
+      url: `${U}/harun-bey`,
       availableLanguage: ['tr'],
       areaServed: 'TR',
     },
@@ -42,7 +42,7 @@ export const baseGraph = () => [
     name: SITE.consultant,
     alternateName: 'Harun Bey',
     jobTitle: 'Yetkili Satış Danışmanı',
-    url: `${U}/harun-guven`,
+    url: `${U}/harun-bey`,
     identifier: { '@type': 'PropertyValue', name: 'Thermomix danışman kodu', value: SITE.code },
     worksFor: { '@id': ids.org },
     areaServed: { '@type': 'City', name: 'İstanbul' },

@@ -69,7 +69,7 @@ export const FOOTER_GROUPS = [
   {
     title: 'Thermo Robotum',
     links: [
-      { href: '/harun-guven', label: 'Danışman hakkında' },
+      { href: '/harun-bey', label: 'Danışman hakkında' },
       { href: '/sik-sorulanlar', label: 'Sık sorulanlar' },
       { href: '/ozel-tarifler', label: 'Özel tarifler' },
       { href: '/cookidoo', label: 'Cookidoo nedir?' },

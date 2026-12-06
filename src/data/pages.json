@@ -94,7 +94,7 @@
   "schema": "Article"
  },
  {
-  "path": "/harun-guven",
+  "path": "/harun-bey",
   "title": "Yetkili Satış Danışmanı Harun Bey | Thermomix TM7",
   "description": "Yetkili Satış Danışmanı Harun Bey’in Thermomix TM7 satın alma ve satış sonrası desteğini, Tanıtım Evi deneyimini ve TM095146 kodunu inceleyin.",
   "crumb": "Danışman Hakkında",
@@ -815,7 +815,7 @@
     "label": "Thermomix İstanbul"
    },
    {
-    "href": "/harun-guven",
+    "href": "/harun-bey",
     "label": "Danışman Hakkında"
    }
   ],
@@ -1074,7 +1074,7 @@
     "label": "Thermomix Tanıtım Evi"
    },
    {
-    "href": "/harun-guven",
+    "href": "/harun-bey",
     "label": "Danışman Hakkında"
    },
    {
