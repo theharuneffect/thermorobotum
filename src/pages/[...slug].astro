@@ -11,6 +11,7 @@ import { SITE, whatsappUrl } from '../data/site';
 import { CAMPAIGN, campaignActive } from '../data/campaign';
 import { breadcrumb, faqPage, product, ids } from '../lib/schema';
 import tm7 from '../assets/tm7-product.png';
+import campImg from '../assets/aralik-kampanyasi.jpg';
 
 type Block = { t: string; v: any };
 type Page = (typeof pages)[number];
@@ -30,8 +31,7 @@ const isGuide = page.path.startsWith('/rehberler/');
 const crumbs = isGuide ? [{ name: 'Rehberler', path: '/rehberler' }, { name: page.crumb!, path: page.path }] : [{ name: page.crumb!, path: page.path }];
 const byPath = Object.fromEntries(pages.map((p) => [p.path, p]));
 const related = page.related.map((r) => ({ ...r, desc: byPath[r.href]?.description ?? '' }));
-const mentionsNovember = JSON.stringify(page).includes('Kasım');
-const showExpired = !active && mentionsNovember;
+const showExpired = !active && ['/thermomix-kampanyalari', '/thermomix-taksit', '/thermomix-tm7-fiyat'].includes(page.path);
 const showProductImg = page.schema === 'Product';
 
 const webPage: any = {
@@ -111,7 +111,7 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
 
     {showExpired && (
       <div class="wrap">
-        <p class="expired" role="note"><b>Bilgi:</b> Bu sayfada anlatılan {CAMPAIGN.name} ({CAMPAIGN.periodLabel}) sona erdi. Bu ayki fiyat ve kampanyayı resmî mağazada görebilir ya da <a href={whatsappUrl('Merhaba, Thermomix TM7 için bu ayki fiyat ve kampanyayı öğrenmek istiyorum.')} target="_blank" rel="noopener">danışmana sorabilirsiniz</a>.</p>
+        <p class="expired" role="note"><b>Bilgi:</b> Bu sayfada anlatılan {CAMPAIGN.monthLabel} kampanyası ({CAMPAIGN.periodLabel}) sona erdi. Bu ayki fiyat ve kampanyayı resmî mağazada görebilir ya da <a href={whatsappUrl('Merhaba, Thermomix TM7 için bu ayki fiyat ve kampanyayı öğrenmek istiyorum.')} target="_blank" rel="noopener">danışmana sorabilirsiniz</a>.</p>
       </div>
     )}
 
@@ -164,12 +164,13 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
         <div class="rail-box">
           {showProductImg && <Image src={tm7} alt="Thermomix TM7" widths={[240, 400]} sizes="240px" class="rail-img" />}
           <h2>Siparişte kullanacağınız kod</h2>
-          <CodeTape />
+          <CodeTape size="lg" />
           <p>Kodu kopyalayın; resmî mağazada sipariş sırasında danışman alanına yazın.</p>
-          <a class="btn btn-primary" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağazaya git</a>
+          <a class="btn btn-go" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağazaya git</a>
           <small>Ödeme yalnızca Vorwerk Türkiye’nin resmî mağazasında yapılır.</small>
         </div>
         {page.summary === 'campaign' && <PriceCard />}
+        {active && page.path === '/thermomix-kampanyalari' && <Image src={campImg} alt={CAMPAIGN.imageAlt} widths={[340, 680]} sizes="340px" class="rail-camp" />}
         <a class="rail-wa" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" /><span><b>Sorunuz mu var?</b> Danışmana WhatsApp’tan yazın</span></a>
       </aside>
     </div>
@@ -189,63 +190,65 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
 </Base>
 
 <style>
-  .ihero { padding: 2rem 0 clamp(2.5rem, 2rem + 2vw, 4rem); border-bottom: 1px solid var(--line); }
-  .crumbs ol { list-style: none; padding: 0; margin: 0 0 clamp(1.5rem, 1rem + 2vw, 2.75rem); display: flex; flex-wrap: wrap; gap: .4rem; font-size: .92rem; color: var(--ink-mute); }
-  .crumbs li + li::before { content: '/'; margin-right: .4rem; color: #a9b5ae; }
-  .crumbs a { color: var(--ink-soft); }
-  .ihero-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem 4rem; align-items: end; }
-  .ihero h1 { font-size: clamp(2.1rem, 1.3rem + 3vw, 3.6rem); max-width: 20ch; }
-  .intro { font-size: 1.2rem; color: var(--ink-soft); max-width: 58ch; }
-  .byline { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-size: .92rem; color: var(--ink-mute); margin: 1.5rem 0 0; }
-  .byline a { font-weight: 700; }
-  .short { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--leaf); border-radius: var(--r-m); padding: 1.4rem 1.5rem; }
-  .short h2 { font-family: var(--f-body); font-size: .95rem; font-weight: 800; color: var(--basil); letter-spacing: 0; margin-bottom: .5rem; }
-  .short p { margin: 0; font-size: 1.05rem; }
+  .ihero { padding: 1.75rem 0 clamp(2.5rem, 2rem + 2vw, 4rem); background: linear-gradient(180deg, var(--mist), #fff); }
+  .crumbs ol { list-style: none; padding: 0; margin: 0 0 clamp(1.75rem, 1rem + 2vw, 3rem); display: flex; flex-wrap: wrap; gap: .4rem; font-size: .9rem; color: var(--ink-3); }
+  .crumbs li + li::before { content: '›'; margin-right: .4rem; color: #a9b5ae; }
+  .crumbs a { color: var(--ink-2); text-decoration: none; }
+  .crumbs a:hover { color: var(--green-d); }
+  .ihero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; }
+  .ihero h1 { font-size: clamp(2.1rem, 1.3rem + 3vw, 3.5rem); max-width: 20ch; }
+  .intro { font-size: 1.2rem; color: var(--ink-2); max-width: 58ch; }
+  .byline { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-size: .92rem; color: var(--ink-3); margin: 1.5rem 0 0; }
+  .byline a { font-weight: 650; color: var(--ink); }
+  .short { background: var(--graphite); color: #e3e9e5; border-radius: var(--r-l); padding: 1.5rem 1.6rem; box-shadow: var(--shadow); }
+  .short h2 { display: flex; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 650; color: var(--glow); letter-spacing: 0; margin-bottom: .6rem; }
+  .short h2::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 10px var(--glow); }
+  .short p { margin: 0; font-size: 1.07rem; line-height: 1.55; }
 
-  .expired { margin: 1.5rem 0 0; padding: 1rem 1.25rem; border-radius: var(--r-m); background: var(--saffron-soft); border: 1px solid #f0d9a2; }
+  .expired { margin: 1.5rem 0 0; padding: 1rem 1.25rem; border-radius: var(--r-m); background: var(--tomato-l); }
 
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 3rem 5rem; padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); align-items: start; }
-  .toc { border: 1px solid var(--line); border-radius: var(--r-m); padding: 1.25rem 1.5rem; margin-bottom: 3rem; background: var(--paper); }
-  .toc h2 { font-family: var(--f-body); font-size: .95rem; font-weight: 800; letter-spacing: 0; margin-bottom: .6rem; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 3rem 5rem; padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); align-items: start; }
+  .toc { border-radius: var(--r-m); padding: 1.25rem 1.5rem; margin-bottom: 3rem; background: var(--mist); }
+  .toc h2 { font-size: .95rem; font-weight: 700; letter-spacing: 0; margin-bottom: .6rem; }
   .toc ol { margin: 0; padding-left: 1.2em; display: grid; gap: .35rem; }
-  .toc a { color: var(--ink); }
-  .toc a:hover { color: var(--basil); }
-  .prose { max-width: 68ch; margin-bottom: 2.75rem; }
+  .toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .toc a:hover { color: var(--green-d); border-color: var(--glow); }
+  .prose { max-width: 68ch; margin-bottom: 3rem; }
   .prose h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
-  .prose p, .prose li { color: #2c3631; font-size: 1.08rem; line-height: 1.72; }
-  .prose ul { list-style: none; padding: 0; margin: 1.25rem 0; border-top: 1px solid var(--line); }
-  .prose ul li { padding: .7rem 0 .7rem 1.9rem; border-bottom: 1px solid var(--line); position: relative; }
-  .prose ul li::before { content: ''; position: absolute; left: .2rem; top: 1.05rem; width: 1rem; height: .55rem; border-left: 2px solid var(--basil); border-bottom: 2px solid var(--basil); transform: rotate(-45deg); }
-  .ifaq { margin-top: 3.5rem; max-width: 72ch; }
+  .prose p, .prose li { color: #2f3633; font-size: 1.08rem; line-height: 1.72; }
+  .prose ul { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: .5rem; }
+  .prose ul li { padding: .8rem 1rem .8rem 3rem; background: var(--mist); border-radius: var(--r-s); position: relative; }
+  .prose ul li::before { content: ''; position: absolute; left: 1rem; top: 1.05rem; width: 20px; height: 20px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 6.2 2 2 4-4.2' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat; }
+  .ifaq { margin-top: 3.5rem; max-width: 74ch; }
   .ifaq h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
-  .sources { margin-top: 3rem; padding: 1.5rem; background: #e7ece8; border-radius: var(--r-m); max-width: 72ch; font-size: .95rem; }
-  .sources h2 { font-family: var(--f-body); font-size: 1rem; font-weight: 800; letter-spacing: 0; }
-  .sources p { color: var(--ink-soft); }
+  .sources { margin-top: 3rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--r-m); max-width: 74ch; font-size: .95rem; }
+  .sources h2 { font-size: 1rem; font-weight: 700; letter-spacing: 0; }
+  .sources p { color: var(--ink-2); }
   .sources ul { margin: 0; padding-left: 1.1em; }
 
   .rail { position: sticky; top: calc(var(--header-h) + 1.5rem); display: grid; gap: 1rem; }
-  .rail-box { display: grid; gap: .9rem; justify-items: start; padding: 1.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-l); }
-  .rail-box h2 { font-family: var(--f-body); font-size: 1rem; font-weight: 800; letter-spacing: 0; margin: 0; }
-  .rail-box :global(.tape) { --tape-size: 1.7rem; }
-  .rail-box p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+  .rail-box { display: grid; gap: 1rem; justify-items: start; padding: 1.6rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow); }
+  .rail-box h2 { font-size: 1rem; font-weight: 700; letter-spacing: 0; margin: 0; }
+  .rail-box p { margin: 0; color: var(--ink-2); font-size: .95rem; }
   .rail-box .btn { width: 100%; }
-  .rail-box small { color: var(--ink-mute); font-size: .82rem; }
-  .rail-img { width: 150px; justify-self: center; margin-bottom: .25rem; }
-  .rail-wa { display: flex; gap: .75rem; align-items: center; padding: 1rem 1.25rem; border-radius: var(--r-m); background: var(--leaf-soft); color: var(--ink); text-decoration: none; font-size: .95rem; }
-  .rail-wa :global(svg) { width: 1.6rem; height: 1.6rem; color: var(--basil); flex: none; }
+  .rail-box small { color: var(--ink-3); font-size: .82rem; }
+  .rail-img { width: 150px; justify-self: center; }
+  .rail-camp { border-radius: var(--r-m); width: 100%; }
+  .rail-wa { display: flex; gap: .75rem; align-items: center; padding: 1rem 1.25rem; border-radius: var(--r-m); background: var(--green-l); color: var(--ink); text-decoration: none; font-size: .95rem; }
+  .rail-wa :global(svg) { width: 1.6rem; height: 1.6rem; color: var(--green-d); flex: none; }
   .rail-wa:hover { background: #cdeed7; color: var(--ink); }
 
-  .related { padding-block: clamp(3rem, 2.5rem + 2vw, 4.5rem); border-top: 1px solid var(--line); }
+  .related { padding-block: clamp(3rem, 2.5rem + 2vw, 4.5rem); background: var(--mist); }
   .related h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); margin-bottom: 1.5rem; }
-  .related ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .related a { display: grid; gap: .5rem; height: 100%; padding: 1.4rem 1.5rem; border-radius: var(--r-m); background: var(--paper); border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: border-color .2s; }
-  .related a:hover { border-color: var(--basil); }
-  .related strong { font-family: var(--f-display); font-size: 1.3rem; font-weight: 600; letter-spacing: -.01em; }
-  .related span { color: var(--ink-soft); font-size: .93rem; }
+  .related ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .related a { display: grid; gap: .5rem; height: 100%; padding: 1.5rem; border-radius: var(--r-m); background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+  .related a:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .related strong { font-size: 1.2rem; font-weight: 650; letter-spacing: -.01em; }
+  .related span { color: var(--ink-2); font-size: .93rem; }
 
   @media (max-width: 960px) {
-    .ihero-grid, .layout { grid-template-columns: 1fr; }
+    .ihero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
     .rail { position: static; }
-    .related ul { grid-template-columns: 1fr; }
+    .related ul { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

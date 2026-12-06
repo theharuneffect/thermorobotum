@@ -14,23 +14,24 @@ const {
       <h2>{title}</h2>
       <p>{text}</p>
       <div class="closing-actions">
-        <a class="btn btn-primary" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp’tan yazın</a>
-        <a class="btn btn-ghost" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağaza</a>
+        <a class="btn btn-go" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp’tan yazın</a>
+        <a class="btn btn-line" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağaza</a>
       </div>
     </div>
     <div class="closing-code">
       <span>Siparişte kullanacağınız kod</span>
-      <CodeTape />
+      <CodeTape size="lg" />
     </div>
   </div>
 </section>
 
 <style>
-  .closing { padding-block: clamp(3.5rem, 3rem + 3vw, 5.5rem); background: var(--paper); border-top: 1px solid var(--line); }
+  .closing { padding-block: clamp(3.5rem, 3rem + 3vw, 5.5rem); background: #fff; border-top: 1px solid var(--line); }
   .closing-in { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem 4rem; align-items: center; }
-  .closing p { color: var(--ink-soft); font-size: 1.1rem; max-width: 52ch; }
+  .closing p { color: var(--ink-2); font-size: 1.1rem; max-width: 52ch; }
   .closing-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
-  .closing-code { display: grid; gap: .75rem; justify-items: start; padding: 2rem; border-radius: var(--r-l); background: var(--leaf-soft); }
-  .closing-code span { font-weight: 700; color: var(--basil); }
-  @media (max-width: 860px) { .closing-in { grid-template-columns: 1fr; } .closing-code :global(.tape) { --tape-size: 1.8rem; } }
+  .closing-code { display: grid; gap: .75rem; justify-items: start; padding: 2rem; border-radius: var(--r-l); background: var(--green-l); }
+  .closing h2 { max-width: 18ch; }
+  .closing-code span { font-weight: 700; color: var(--green-d); }
+  @media (max-width: 860px) { .closing-in { grid-template-columns: 1fr; }  }
 </style>

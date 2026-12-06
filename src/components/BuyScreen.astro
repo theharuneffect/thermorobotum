@@ -1,0 +1,154 @@
+---
+// TM7 ekranı gibi çalışan "satın alma tarifi". Ana sayfanın imza öğesi.
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+const steps = [
+  { t: 'Danışman kodunu kopyalayın', d: 'Koda dokunun; panonuza kopyalanır ve sonraki adıma geçersiniz.' },
+  { t: 'Resmî mağazayı açın', d: 'Adres çubuğunda thermomix.vorwerk.com.tr yazdığından emin olun ve TM7’yi sepete ekleyin.' },
+  { t: 'Danışman alanına yapıştırın', d: `Sipariş adımlarındaki danışman alanına ${SITE.code} yazın, sipariş özetinde kontrol edin.` },
+];
+const C = 2 * Math.PI * 52;
+---
+<div class="scr" data-step="0" data-area="hero-screen" role="group" aria-roledescription="adım adım rehber" aria-label="Thermomix TM7 satın alma tarifi">
+  <div class="scr-bezel">
+    <div class="scr-top">
+      <span class="scr-app"><i></i>Satın alma tarifi</span>
+      <span class="scr-count" aria-live="polite">Adım <b data-n>1</b> / 3</span>
+    </div>
+    <div class="scr-body">
+      <div class="scr-steps">
+        {steps.map((s, i) => (
+          <section class="scr-step" data-i={i} hidden={i !== 0} aria-label={`Adım ${i + 1}: ${s.t}`}>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+            {i === 0 && (
+              <button type="button" class="scr-code" data-copy={SITE.code} data-advance aria-label={`Danışman kodunu kopyala: ${SITE.code}`}>
+                <span>{SITE.code}</span><Icon name="copy" />
+              </button>
+            )}
+            {i === 1 && (
+              <div class="scr-url"><Icon name="shield" /><span>thermomix.vorwerk.com.tr</span><a href={SITE.storeUrl} target="_blank" rel="noopener" data-advance>Mağazayı aç</a></div>
+            )}
+            {i === 2 && (
+              <div class="scr-field">
+                <label for="scr-input">Danışman kodu</label>
+                <div class="scr-input" id="scr-input"><span data-type>{SITE.code}</span><i></i></div>
+                <span class="scr-ok"><Icon name="check" />Kod eşleşti, ödeme resmî mağazada</span>
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+      <div class="scr-dial" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" class="d-track" />
+          <circle cx="60" cy="60" r="52" class="d-fill" style={`stroke-dasharray:${C};stroke-dashoffset:${C * (2 / 3)}`} data-c={C} />
+          {[0, 1, 2].map((i) => {
+            const a = -Math.PI / 2 + (i + 1) * (2 * Math.PI / 3);
+            return <circle cx={60 + 52 * Math.cos(a)} cy={60 + 52 * Math.sin(a)} r="3.5" class="d-tick" />;
+          })}
+        </svg>
+        <div class="d-center"><b data-n>1</b><small>/ 3</small></div>
+      </div>
+    </div>
+    <div class="scr-nav">
+      <button type="button" class="scr-btn" data-prev disabled>Geri</button>
+      <div class="scr-dots" role="tablist" aria-label="Adımlar">
+        {steps.map((s, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-label={`Adım ${i + 1}: ${s.t}`} data-go={i}></button>)}
+      </div>
+      <button type="button" class="scr-btn scr-next" data-next>İleri</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .scr { --s: #121413; width: 100%; max-width: 560px; filter: drop-shadow(0 40px 50px rgb(27 30 29 / .32)); }
+  .scr-bezel { background: linear-gradient(160deg, #2c302e, #101211 60%); border-radius: 30px; padding: 12px; }
+  .scr-bezel > * { background: var(--s); }
+  .scr-top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem .5rem; border-radius: 20px 20px 0 0; color: #9aa59f; font-size: .85rem; }
+  .scr-app { display: inline-flex; align-items: center; gap: .5rem; color: #e9efeb; font-weight: 600; }
+  .scr-app i { width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 10px var(--glow); }
+  .scr-count b { color: #fff; }
+  .scr-body { display: grid; grid-template-columns: 1fr 132px; gap: 1rem; padding: .75rem 1.25rem 1.25rem; min-height: 230px; align-items: center; }
+  .scr-step h3 { color: #fff; font-size: clamp(1.2rem, 1rem + .8vw, 1.5rem); margin-bottom: .35rem; }
+  .scr-step p { color: #a9b4ae; font-size: .95rem; margin-bottom: 1.1rem; }
+  .scr-step:not([hidden]) { animation: stepIn .35s ease-out; }
+  @keyframes stepIn { from { opacity: 0; transform: translateX(10px); } }
+  .scr-code { display: inline-flex; align-items: center; gap: .9rem; border: 1.5px solid #2f3532; background: #1a1d1c; color: var(--glow); border-radius: 16px; padding: .7rem .8rem .7rem 1.1rem; font: 700 clamp(1.5rem, 1.1rem + 1.4vw, 2rem)/1 var(--f); letter-spacing: .1em; cursor: pointer; transition: border-color .2s; }
+  .scr-code:hover { border-color: var(--glow); }
+  .scr-code :global(svg) { width: 22px; height: 22px; color: #fff; }
+  .scr-url { display: flex; align-items: center; gap: .6rem; background: #1a1d1c; border: 1.5px solid #2f3532; border-radius: 14px; padding: .45rem .45rem .45rem .9rem; color: #e9efeb; font-size: .95rem; flex-wrap: wrap; }
+  .scr-url :global(svg) { width: 18px; height: 18px; color: var(--glow); flex: none; }
+  .scr-url span { flex: 1 1 100%; overflow-wrap: anywhere; }
+  .scr-url a { background: var(--green); color: #fff; text-decoration: none; font-weight: 650; padding: .55rem .9rem; border-radius: 10px; font-size: .9rem; }
+  .scr-url a:hover { background: var(--green-d); color: #fff; }
+  .scr-field label { display: block; font-size: .8rem; color: #9aa59f; margin-bottom: .35rem; }
+  .scr-input { display: flex; align-items: center; background: #fff; color: var(--ink); border-radius: 12px; padding: .7rem .9rem; font-weight: 700; letter-spacing: .08em; font-size: 1.15rem; max-width: 260px; }
+  .scr-input i { width: 2px; height: 1.2em; background: var(--green); margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .scr-ok { display: inline-flex; align-items: center; gap: .4rem; margin-top: .7rem; color: var(--glow); font-size: .88rem; font-weight: 600; }
+  .scr-ok :global(svg) { width: 16px; height: 16px; }
+
+  .scr-dial { position: relative; width: 132px; aspect-ratio: 1; }
+  .scr-dial svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .d-track { fill: none; stroke: #262a28; stroke-width: 10; }
+  .d-fill { fill: none; stroke: var(--tomato); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset .6s cubic-bezier(.3,.7,.2,1); }
+  .d-tick { fill: #3a403d; }
+  .d-center { position: absolute; inset: 22px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #2e3331, #151817); display: grid; place-content: center; text-align: center; box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 6px 14px rgb(0 0 0 / .5); }
+  .d-center b { color: #fff; font-size: 2.2rem; line-height: 1; font-weight: 700; }
+  .d-center small { color: #7f8a85; font-size: .8rem; }
+
+  .scr-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem 1rem; border-radius: 0 0 20px 20px; border-top: 1px solid #222624; }
+  .scr-btn { min-height: 44px; min-width: 88px; padding: 0 1.1rem; border-radius: 12px; border: 1.5px solid #2f3532; background: transparent; color: #e9efeb; font: 600 .95rem var(--f); cursor: pointer; }
+  .scr-btn:disabled { opacity: .35; cursor: default; }
+  .scr-next { background: var(--green); border-color: var(--green); color: #fff; }
+  .scr-next:hover { background: var(--green-d); }
+  .scr-dots { display: flex; gap: .4rem; }
+  .scr-dots button { width: 28px; height: 28px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .scr-dots button::before { content: ''; width: 8px; height: 8px; border-radius: 99px; background: #3a403d; transition: width .3s, background-color .3s; }
+  .scr-dots button[aria-selected='true']::before { width: 22px; background: var(--tomato); }
+
+  @media (max-width: 520px) {
+    .scr-body { grid-template-columns: 1fr; min-height: 0; }
+    .scr-dial { display: none; }
+    .scr-bezel { border-radius: 24px; padding: 8px; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.scr').forEach((root) => {
+    const steps = [...root.querySelectorAll<HTMLElement>('.scr-step')];
+    const fill = root.querySelector<SVGCircleElement>('.d-fill');
+    const C = Number(fill?.dataset.c || 0);
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-next]');
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-go]')];
+    const type = root.querySelector<HTMLElement>('[data-type]');
+    const code = type?.textContent || '';
+    let cur = 0; let timer: number | undefined;
+    const typeIt = () => {
+      if (!type) return; clearInterval(timer); let k = 0; type.textContent = '';
+      timer = window.setInterval(() => { type.textContent = code.slice(0, ++k); if (k >= code.length) clearInterval(timer); }, 90);
+    };
+    const go = (i: number) => {
+      cur = Math.max(0, Math.min(steps.length - 1, i));
+      steps.forEach((s, k) => (s.hidden = k !== cur));
+      root.querySelectorAll('[data-n]').forEach((n) => (n.textContent = String(cur + 1)));
+      dots.forEach((d, k) => d.setAttribute('aria-selected', String(k === cur)));
+      if (fill) fill.style.strokeDashoffset = String(C * (1 - (cur + 1) / steps.length));
+      if (prev) prev.disabled = cur === 0;
+      if (next) next.textContent = cur === steps.length - 1 ? 'Baştan' : 'İleri';
+      if (cur === 2) typeIt();
+      root.dataset.step = String(cur);
+    };
+    prev?.addEventListener('click', () => go(cur - 1));
+    next?.addEventListener('click', () => go(cur === steps.length - 1 ? 0 : cur + 1));
+    dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.go))));
+    root.querySelectorAll('[data-advance]').forEach((el) => el.addEventListener('click', () => setTimeout(() => go(cur + 1), 650)));
+    root.addEventListener('keydown', (e) => {
+      if ((e.target as HTMLElement).closest('a,input')) return;
+      if (e.key === 'ArrowRight') go(cur + 1);
+      if (e.key === 'ArrowLeft') go(cur - 1);
+    });
+  });
+</script>

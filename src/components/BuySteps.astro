@@ -18,7 +18,7 @@ import { SITE } from '../data/site';
       <li>
         <h3>Resmî mağazaya geçin</h3>
         <p>Adres çubuğunda <b>thermomix.vorwerk.com.tr</b> yazdığından emin olun ve TM7’yi sepete ekleyin.</p>
-        <a class="btn btn-light" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağazayı açın</a>
+        <a class="btn btn-white" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağazayı açın</a>
       </li>
       <li>
         <h3>Danışman alanına yazın</h3>
@@ -30,19 +30,19 @@ import { SITE } from '../data/site';
 </section>
 
 <style>
-  .buy { background: var(--basil-deep); color: #e6efe9; padding-block: clamp(4rem, 3rem + 4vw, 6.5rem); }
+  .buy { background: var(--graphite); color: #e6efe9; padding-block: clamp(4rem, 3rem + 4vw, 6.5rem); }
   .buy h2 { color: #fff; }
   .buy-head { max-width: 44rem; margin-bottom: 3rem; }
   .buy-head p { color: #b7c9be; font-size: 1.1rem; }
   .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; counter-reset: s; }
   .steps li { counter-increment: s; position: relative; padding-top: 4.2rem; border-top: 1px solid #2b5a43; }
-  .steps li::before { content: counter(s); position: absolute; top: 1rem; left: 0; font-family: var(--f-display); font-size: 2.4rem; font-weight: 300; color: var(--leaf); line-height: 1; }
+  .steps li::before { content: counter(s); position: absolute; top: 1rem; left: 0; font-family: var(--f); font-size: 2.4rem; font-weight: 300; color: var(--glow); line-height: 1; }
   .steps h3 { color: #fff; font-size: 1.4rem; }
   .steps p { color: #b7c9be; }
   .steps b { color: #fff; }
   .steps :global(.tape) { --tape: #13724a; margin-top: .25rem; }
   .steps :global(.tape:hover) { --tape: #178a59; }
-  .buy-link { color: var(--leaf); font-weight: 700; }
+  .buy-link { color: var(--glow); font-weight: 700; }
   .buy-link:hover { color: #fff; }
   @media (max-width: 860px) { .steps { grid-template-columns: 1fr; gap: 2rem; } }
 </style>

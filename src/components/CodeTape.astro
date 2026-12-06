@@ -1,10 +1,10 @@
 ---
 import Icon from './Icon.astro';
 import { SITE } from '../data/site';
-interface Props { size?: 'large' | 'small'; label?: string }
-const { size = 'large', label = 'Danışman kodunu kopyala' } = Astro.props;
+interface Props { size?: 'lg' | 'md' | 'sm'; label?: string }
+const { size = 'md', label = 'Danışman kodu' } = Astro.props;
 ---
-<button type="button" class:list={['tape', size === 'small' && 'tape-small']} data-copy={SITE.code} aria-label={`${label}: ${SITE.code}`}>
-  <span class="tape-code">{SITE.code}</span>
-  <span class="tape-act"><Icon name="copy" class="i-copy" /></span>
+<button type="button" class:list={['code', size === 'lg' && 'code-lg', size === 'sm' && 'code-sm']} data-copy={SITE.code} aria-label={`Danışman kodunu kopyala: ${SITE.code}`}>
+  <span class="code-k"><small>{label}</small><b>{SITE.code}</b></span>
+  <span class="code-i"><Icon name="copy" /></span>
 </button>

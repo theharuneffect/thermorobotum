@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
           <div><dt>Danışman kodu</dt><dd>{SITE.code}</dd></div>
           <div><dt>Hizmet bölgesi</dt><dd>İstanbul, Levent Tanıtım Evi</dd></div>
         </dl>
-        <a class="btn btn-light" href={whatsappUrl()} rel="noopener" target="_blank"><Icon name="whatsapp" /> WhatsApp’tan yazın</a>
+        <a class="btn btn-white" href={whatsappUrl()} rel="noopener" target="_blank"><Icon name="whatsapp" /> WhatsApp’tan yazın</a>
       </div>
       {FOOTER_GROUPS.map((g) => (
         <nav class="footer-col" aria-label={g.title}>
@@ -35,18 +35,18 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .footer { background: var(--ink); color: #c7d1cb; padding: clamp(3.5rem, 3rem + 3vw, 5.5rem) 0 calc(2rem + 76px); font-size: .97rem; }
-  @media (min-width: 861px) { .footer { padding-bottom: 2rem; } }
+  .footer { background: var(--graphite); color: #c7d1cb; padding: clamp(3.5rem, 3rem + 3vw, 5.5rem) 0 calc(2rem + 96px); font-size: .97rem; }
+  @media (min-width: 901px) { .footer { padding-bottom: 2rem; } }
   .footer a { color: #e8efea; text-decoration: none; }
-  .footer a:hover { color: var(--leaf); }
-  .footer a.btn-light, .footer a.btn-light:hover { color: var(--basil-deep); }
+  .footer a:hover { color: var(--glow); }
+  .footer a.btn-white, .footer a.btn-white:hover { color: var(--graphite); }
   .footer-top { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 2.5rem 2rem; }
   .footer-brand p { margin: 1.25rem 0; max-width: 40ch; }
   .footer-facts { display: grid; gap: .6rem; margin: 0 0 1.5rem; }
   .footer-facts div { display: flex; gap: .6rem; }
   .footer-facts dt { color: #8f9c95; }
   .footer-facts dd { margin: 0; color: #fff; font-weight: 700; }
-  .footer-col h2 { font-family: var(--f-body); font-size: .95rem; font-weight: 700; color: #fff; letter-spacing: 0; margin-bottom: 1rem; }
+  .footer-col h2 { font-family: var(--f); font-size: .95rem; font-weight: 700; color: #fff; letter-spacing: 0; margin-bottom: 1rem; }
   .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
   .footer-bottom { margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid #2c3832; display: flex; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; font-size: .87rem; color: #8f9c95; }
   .footer-bottom p { max-width: 70ch; margin: 0; }

@@ -1,6 +1,6 @@
 ---
 import { CAMPAIGN, campaignActive } from '../data/campaign';
-import { SITE, whatsappUrl } from '../data/site';
+import { whatsappUrl } from '../data/site';
 const active = campaignActive();
 ---
 {active ? (
@@ -8,10 +8,11 @@ const active = campaignActive();
     <span class="price-tag">{CAMPAIGN.name}, {CAMPAIGN.periodLabel}</span>
     <strong class="price-num">{CAMPAIGN.priceLabel}</strong>
     <span class="price-sub">Thermomix TM7, {CAMPAIGN.installments.toLowerCase()}</span>
+    <span class="price-offer">Termal Servis Kâsesi + 3 yıl garanti <s>{CAMPAIGN.offer.was}</s> <b>{CAMPAIGN.offer.now}</b></span>
     <a href="/thermomix-kampanyalari">Kampanya koşulları</a>
   </div>
 ) : (
-  <div class="price price-off">
+  <div class="price">
     <span class="price-tag">Güncel fiyat</span>
     <strong class="price-word">Fiyat ve kampanya dönemsel olarak değişir.</strong>
     <span class="price-sub">Son tutarı resmî mağazada görürsünüz; bu ayın kampanyasını danışmana sorabilirsiniz.</span>
@@ -20,10 +21,13 @@ const active = campaignActive();
 )}
 
 <style>
-  .price { display: grid; gap: .3rem; background: var(--saffron-soft); border: 1px solid #f0d9a2; border-radius: var(--r-m); padding: 1.2rem 1.3rem; }
-  .price-tag { font-size: .88rem; font-weight: 700; color: #7a5410; }
-  .price-num { font-family: var(--f-display); font-size: 2.4rem; line-height: 1; letter-spacing: -.03em; font-weight: 700; }
-  .price-word { font-family: var(--f-display); font-size: 1.3rem; line-height: 1.2; font-weight: 650; }
-  .price-sub { color: var(--ink-soft); font-size: .95rem; }
-  .price a { font-weight: 700; margin-top: .35rem; color: var(--ink); }
+  .price { display: grid; gap: .35rem; background: var(--tomato-l); border-radius: var(--r-l); padding: 1.4rem 1.5rem; }
+  .price-tag { font-size: .88rem; font-weight: 650; color: #a8321f; }
+  .price-num { font-size: 2.5rem; line-height: 1; letter-spacing: -.035em; font-weight: 750; }
+  .price-word { font-size: 1.3rem; line-height: 1.2; font-weight: 650; }
+  .price-sub { color: var(--ink-2); font-size: .95rem; }
+  .price-offer { font-size: .9rem; color: var(--ink-2); padding-top: .6rem; margin-top: .3rem; border-top: 1px solid #f3c9bf; }
+  .price-offer s { color: var(--ink-3); }
+  .price-offer b { color: #fff; background: var(--tomato); padding: .1rem .45rem; border-radius: 6px; }
+  .price a { font-weight: 650; margin-top: .4rem; color: var(--ink); }
 </style>
