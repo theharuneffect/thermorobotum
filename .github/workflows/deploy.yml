@@ -43,7 +43,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          server-dir: ${{ secrets.FTP_DIR || 'public_html/' }}
+          server-dir: domains/thermorobotum.com/public_html/
       - name: 'Arama motorlarına güncellemeyi bildir (IndexNow, Bing ve Yandex)'
         if: github.event_name == 'push'
         run: |
