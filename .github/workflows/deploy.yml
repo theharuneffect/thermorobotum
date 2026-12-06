@@ -36,7 +36,18 @@ jobs:
       # Hostinger'a FTP ile yükleme. FTP_SERVER, FTP_USERNAME ve FTP_PASSWORD
       # repo ayarlarına (Settings > Secrets > Actions) girilene kadar atlanır.
       - name: 'Hostinger public_html klasörüne FTP ile yükle'
+        id: ftp
         if: env.FTP_SERVER != ''
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: /domains/thermorobotum.com/public_html/
+      - name: 'FTP bağlantısı koptuysa yüklemeyi tekrar dene'
+        if: steps.ftp.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
