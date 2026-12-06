@@ -4,6 +4,7 @@ import RecipeArt from '../../components/RecipeArt.astro';
 import BookSoon from '../../components/BookSoon.astro';
 import CodeTape from '../../components/CodeTape.astro';
 import Icon from '../../components/Icon.astro';
+import Scale from '../../components/Scale.astro';
 import { RECIPES, CATS, type Recipe } from '../../data/recipes';
 import { SITE } from '../../data/site';
 import { breadcrumb, ids } from '../../lib/schema';
@@ -26,6 +27,17 @@ const line = (i: { q?: number; u?: string; n: string }) => [fmt(i.q), i.u, i.n].
 const related = RECIPES.filter((x) => x.cat === r.cat && x.slug !== r.slug);
 const setText = (s: NonNullable<Recipe['steps'][number]['s']>) => [s.mode, s.time, s.temp, s.speed && `hız ${s.speed}`, s.rev && 'ters dönüş'].filter(Boolean).join(', ');
 
+// Isı profili: adımlardaki sıcaklıklar cetvel üzerinde (Varoma ≈ 120 °C)
+const heat = new Map<number, { varoma: boolean; steps: number[] }>();
+r.steps.forEach((st, i) => {
+  const t = st.s?.temp; if (!t) return;
+  const v = /varoma/i.test(t) ? 120 : parseInt(t, 10); if (!v) return;
+  const g = heat.get(v) ?? { varoma: false, steps: [] }; g.varoma ||= /varoma/i.test(t); g.steps.push(i + 1); heat.set(v, g);
+});
+const heatMarks = [...heat.entries()].sort((a, b) => a[0] - b[0]).map(([v, g]) => ({
+  v, b: `${v}°`, l: g.varoma ? 'Varoma' : undefined,
+  items: g.steps.map((n) => ({ t: `Adım ${n}`, href: `#adim-${n}`, c: cat.ink })),
+}));
 const graph = [
   { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: `${r.title} | Thermomix TM7 Tarifi`, inLanguage: 'tr-TR', isPartOf: { '@id': ids.website }, breadcrumb: { '@id': `${url}#breadcrumb` } },
   breadcrumb(path, [{ name: 'Özel Tarifler', path: '/ozel-tarifler' }, { name: r.title, path }]),
@@ -105,6 +117,11 @@ const graph = [
 
       <div class="steps">
         <h2>Hazırlanışı</h2>
+        {heatMarks.length > 0 && (
+          <div class="heat">
+            <Scale min={30} max={160} minor={2} major={10} marks={heatMarks} fillTo={Math.max(...heatMarks.map((m) => m.v))} list caption="Bu tarifte TM7’nin kullandığı sıcaklıklar" srLabel="Adımlara göre sıcaklıklar" />
+          </div>
+        )}
         <ol>
           {r.steps.map((s, i) => (
             <li id={`adim-${i + 1}`}>
@@ -174,6 +191,7 @@ const graph = [
 </Base>
 
 <style>
+  .heat { margin: .5rem 0 1.5rem; padding: 1.25rem 1.25rem .25rem; border: 1px solid var(--line); border-radius: 18px; }
   .rp-hero { background: linear-gradient(180deg, var(--bg), #fff); padding: 1.5rem 0 clamp(2.5rem, 2rem + 3vw, 4.5rem); }
   .crumbs { display: flex; flex-wrap: wrap; gap: .45rem; font-size: .9rem; color: var(--ink-3); margin-bottom: clamp(1.75rem, 1rem + 2vw, 3rem); }
   .crumbs a { color: var(--ink-2); text-decoration: none; }

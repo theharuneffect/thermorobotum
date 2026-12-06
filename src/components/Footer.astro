@@ -1,19 +1,17 @@
 ---
 import Logo from './Logo.astro';
+import Scale from './Scale.astro';
 import { SITE, FOOTER_GROUPS, whatsappUrl } from '../data/site';
 const year = new Date().getFullYear();
 
-// TM7 sıcaklık cetveli: 30–160 °C. İşaretler cihazın gerçek mod aralıklarından.
-const MIN = 30, MAX = 160;
-const pos = (t: number) => ((t - MIN) / (MAX - MIN)) * 100;
+// TM7 sıcaklık cetveli: işaretler cihazın gerçek mod sıcaklıkları.
 const MARKS = [
-  { t: 40, l: 'Fermantasyon' },
-  { t: 65, l: 'Vakumda pişirme' },
-  { t: 90, l: 'Yavaş pişirme' },
-  { t: 120, l: 'Varoma® buhar' },
-  { t: 160, l: 'Esmerleştirme' },
+  { v: 40, b: '40°', l: 'Fermantasyon' },
+  { v: 65, b: '65°', l: 'Vakumda pişirme', hideMobile: true },
+  { v: 90, b: '90°', l: 'Yavaş pişirme' },
+  { v: 120, b: '120°', l: 'Varoma® buhar' },
+  { v: 160, b: '160°', l: 'Esmerleştirme' },
 ];
-const TICKS = Array.from({ length: (MAX - MIN) / 2 + 1 }, (_, i) => MIN + i * 2);
 ---
 <footer class="footer">
   <div class="wrap">
@@ -47,21 +45,9 @@ const TICKS = Array.from({ length: (MAX - MIN) / 2 + 1 }, (_, i) => MIN + i * 2)
       </div>
     </div>
 
-    <figure class="scale" data-scale>
-      <figcaption>TM7 tek kapta fermantasyondan esmerleştirmeye, 160 °C’ye kadar çıkar.</figcaption>
-      <div class="scale-track" aria-hidden="true">
-        <div class="scale-ticks">
-          {TICKS.map((t) => <i class:list={[t % 10 === 0 && 'maj']} style={`left:${pos(t)}%`}></i>)}
-        </div>
-        <span class="scale-fill"></span>
-        {MARKS.map((m, i) => (
-          <span class:list={['scale-mark', i === 0 && 'first']} style={`left:${pos(m.t)}%`}>
-            <b>{m.t}°</b><small>{m.l}</small>
-          </span>
-        ))}
-      </div>
-      <ul class="sr-only">{MARKS.map((m) => <li>{m.l}: {m.t} °C</li>)}</ul>
-    </figure>
+    <div class="ft-scale">
+      <Scale min={30} max={160} minor={2} major={10} marks={MARKS} caption="TM7 tek kapta fermantasyondan esmerleştirmeye, 160 °C’ye kadar çıkar." srLabel="TM7 modlarının sıcaklıkları" />
+    </div>
 
     <div class="ft-bottom">
       <p>© {year} Thermo Robotum. Thermomix®, Cookidoo® ve Vorwerk® hak sahiplerinin tescilli markalarıdır. Bu site Vorwerk’in kurumsal sitesi değildir.</p>
@@ -74,15 +60,6 @@ const TICKS = Array.from({ length: (MAX - MIN) / 2 + 1 }, (_, i) => MIN + i * 2)
   </div>
 </footer>
 
-<script>
-  const el = document.querySelector('[data-scale]');
-  if (el && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { el.classList.add('on'); io.disconnect(); }
-    }, { threshold: 0.6 });
-    io.observe(el);
-  } else el?.classList.add('on');
-</script>
 
 <style>
   .footer { background: var(--mist); color: var(--ink-2); border-top: 1px solid var(--line); padding: clamp(3rem, 2.25rem + 2.5vw, 4.5rem) 0 calc(1.75rem + 88px); font-size: .95rem; }
@@ -103,21 +80,8 @@ const TICKS = Array.from({ length: (MAX - MIN) / 2 + 1 }, (_, i) => MIN + i * 2)
 
   .ft-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.5rem; padding-block: clamp(2rem, 1.5rem + 1.5vw, 2.75rem); }
 
-  .scale { margin: 0; padding: 1.75rem 0 3.25rem; border-top: 1px solid var(--line); }
-  .scale figcaption { font-size: .9rem; color: var(--ink-3); margin-bottom: 1.4rem; }
-  .scale-track { position: relative; height: 26px; }
-  .scale-ticks i { position: absolute; bottom: 0; width: 1px; height: 8px; background: #c3ccc7; }
-  .scale-ticks i.maj { height: 16px; background: #9aa6a0; }
-  .scale-fill { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; border-radius: 2px; background: linear-gradient(90deg, #8fd9ab, var(--green) 55%, var(--tomato)); transform-origin: left; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); }
-  .scale.on .scale-fill { transform: scaleX(1); }
-  .scale-mark { position: absolute; top: 100%; translate: -50% 0; display: grid; justify-items: center; padding-top: .55rem; white-space: nowrap; }
-  .scale-mark::before { content: ''; position: absolute; top: -21px; width: 2px; height: 22px; border-radius: 2px; background: var(--ink); }
-  .scale-mark b { font-size: .95rem; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .scale-mark small { font-size: .78rem; color: var(--ink-3); }
-  .scale-mark:last-child { translate: -100% 0; justify-items: end; }
-  .scale-mark:last-child::before { right: 0; }
-  @media (max-width: 720px) { .scale-mark.first { translate: -6px 0; justify-items: start; } .scale-mark.first::before { left: 5px; } }
 
+  .ft-scale { padding: 1.75rem 0 1.5rem; border-top: 1px solid var(--line); }
   .ft-bottom { display: flex; justify-content: space-between; gap: 1rem 3rem; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .84rem; color: var(--ink-3); }
   .ft-bottom p { margin: 0; max-width: 72ch; }
   .ft-meta { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
@@ -128,9 +92,5 @@ const TICKS = Array.from({ length: (MAX - MIN) / 2 + 1 }, (_, i) => MIN + i * 2)
   @media (max-width: 1080px) { .ft-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 720px) {
     .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .scale-mark small { display: none; }
-    .scale-mark:nth-child(3) small, .scale-mark:last-child small { display: block; }
-  }
-  @media (max-width: 420px) { .scale-mark:nth-child(4) { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .scale-fill { transition: none; transform: none; } }
+      }
 </style>

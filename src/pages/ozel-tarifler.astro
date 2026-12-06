@@ -4,6 +4,7 @@ import RecipeArt from '../components/RecipeArt.astro';
 import BookSoon from '../components/BookSoon.astro';
 import Closing from '../components/Closing.astro';
 import Icon from '../components/Icon.astro';
+import Scale from '../components/Scale.astro';
 import { RECIPES, CATS } from '../data/recipes';
 import { SITE } from '../data/site';
 import { breadcrumb, ids } from '../lib/schema';
@@ -16,26 +17,48 @@ const graph = [
   breadcrumb(path, [{ name: 'Özel Tarifler', path }]),
   { '@type': 'ItemList', '@id': `${SITE.url}${path}#list`, itemListElement: RECIPES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}${path}/${r.slug}`, name: r.title })) },
 ];
+const SHORT: Record<string, string> = {
+  'esmerlestirilmis-tavuklu-kinoa-kasesi': 'Tavuklu kinoa kasesi',
+  'yulafli-muzlu-protein-pankek': 'Protein pankek',
+  'yuksek-proteinli-kakaolu-puding': 'Kakaolu puding',
+  'varomada-levrek-ve-limonlu-bulgur': 'Varoma’da levrek',
+  'kabak-corbasi-ve-buharda-hindi-kofte': 'Kabak çorbası ve köfte',
+  'haftalik-hazirlik-tavuk-pirinc-sebze': 'Haftalık hazırlık',
+  'tek-kapta-domatesli-feslegenli-makarna': 'Tek kapta makarna',
+  '25-dakikada-mercimek-corbasi': 'Mercimek çorbası',
+  '5-dakikada-humus': 'Humus',
+};
+const times = [...new Set(RECIPES.map((r) => r.total))].sort((a, b) => a - b);
+const timeMarks = times.map((t) => ({
+  v: t,
+  b: `${t} dk`,
+  items: RECIPES.filter((r) => r.total === t).map((r) => ({ t: SHORT[r.slug] ?? r.title, href: `/ozel-tarifler/${r.slug}`, c: CATS[r.cat].ink })),
+}));
 const cats = Object.entries(CATS) as [keyof typeof CATS, (typeof CATS)[keyof typeof CATS]][];
 ---
 <Base title={title} description={description} path={path} graph={graph}>
   <section class="rh">
-    <div class="wrap rh-in">
-      <nav class="crumbs" aria-label="Sayfa konumu"><a href="/">Ana sayfa</a><span>›</span><span aria-current="page">Özel Tarifler</span></nav>
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Sayfa konumu"><a href="/">Ana sayfa</a><span aria-hidden="true">›</span><span aria-current="page">Özel Tarifler</span></nav>
       <div class="rh-grid">
         <div>
-          <span class="rh-tag">Yalnızca Thermorobotum’da</span>
           <h1>Cookidoo’da olmayan tarifleri biz yazıyoruz.</h1>
-          <p class="lead">Thermomix TM7 için hazırladığımız özel tarifler. Her adımda süre, sıcaklık, hız ve kullanılacak mod yazılı; esmerleştirmeden Varoma’ya TM7’nin yeteneklerini gerçekten kullanan tarifler.</p>
-          <div class="rh-stats">
-            <div><b>{RECIPES.length}</b><span>tarif</span></div>
-            <div><b>3</b><span>kategori</span></div>
-            <div><b>5–40</b><span>dakika</span></div>
-          </div>
+          <p class="lead">Thermomix TM7 için hazırladığımız özel tarifler. Her adımda süre, sıcaklık, hız ve mod yazılı; esmerleştirmeden Varoma’ya TM7’nin yeteneklerini gerçekten kullanır.</p>
         </div>
-        <div class="rh-stack" aria-hidden="true">
-          {RECIPES.slice(0, 3).map((r, i) => <div class="rh-card" style={`--i:${i}`}><RecipeArt colors={r.colors} bg={CATS[r.cat].bg} /><b>{r.title}</b></div>)}
-        </div>
+        <ul class="rh-cats" aria-label="Kategoriler">
+          {cats.map(([k, c]) => (
+            <li>
+              <a href={`#${k}`} data-jump={k} style={`--c:${c.ink}`}>
+                <span class="rh-dot" aria-hidden="true"></span>
+                <span class="rh-ct"><b>{c.t}</b><small>{c.d}</small></span>
+                <span class="rh-n">{RECIPES.filter((r) => r.cat === k).length} tarif</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rh-scale">
+        <Scale min={0} max={45} minor={1} major={5} marks={timeMarks} list caption="Masaya kaç dakikada? Tarifler toplam süreye göre dizildi." srLabel="Tarifler ve toplam süreleri" gradient="linear-gradient(90deg, #8fd9ab, var(--green))" />
       </div>
     </div>
   </section>
@@ -90,22 +113,23 @@ const cats = Object.entries(CATS) as [keyof typeof CATS, (typeof CATS)[keyof typ
 </Base>
 
 <style>
-  .rh { background: var(--graphite); color: #b8c2bd; padding: 1.5rem 0 clamp(3rem, 2rem + 4vw, 6rem); overflow: hidden; position: relative; }
-  .rh::after { content: ''; position: absolute; right: -10%; top: -20%; width: 60%; aspect-ratio: 1; background: radial-gradient(closest-side, rgb(43 210 95 / .22), transparent); pointer-events: none; }
-  .crumbs { display: flex; gap: .5rem; font-size: .9rem; margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); color: #7f8a85; }
-  .crumbs a { color: #b8c2bd; text-decoration: none; }
-  .rh-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
-  .rh-tag { display: inline-block; font-size: .85rem; font-weight: 650; color: var(--graphite); background: var(--glow); padding: .35rem .85rem; border-radius: 999px; margin-bottom: 1.25rem; }
-  .rh h1 { color: #fff; font-size: var(--t-xl); letter-spacing: -.045em; max-width: 14ch; }
-  .rh .lead { color: #b8c2bd; }
-  .rh-stats { display: flex; gap: .6rem; margin-top: 2rem; flex-wrap: wrap; }
-  .rh-stats div { display: grid; padding: .9rem 1.2rem; border-radius: 20px; background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .1); }
-  .rh-stats b { color: #fff; font-size: 1.6rem; letter-spacing: -.03em; }
-  .rh-stats span { font-size: .85rem; }
-  .rh-stack { position: relative; height: 420px; }
-  .rh-card { position: absolute; width: 62%; padding: .75rem .75rem 1rem; border-radius: 28px; background: #fff; box-shadow: 0 40px 60px -30px #000; left: calc(var(--i) * 18%); top: calc(var(--i) * 18%); transform: rotate(calc(-6deg + var(--i) * 6deg)); transition: transform .4s; }
-  .rh-stack:hover .rh-card { transform: rotate(calc(-9deg + var(--i) * 9deg)) translateY(calc(var(--i) * -6px)); }
-  .rh-card b { display: block; color: var(--ink); padding: .75rem .4rem 0; font-size: 1rem; letter-spacing: -.01em; }
+  .rh { padding: 1.5rem 0 clamp(2rem, 1.5rem + 2vw, 3rem); border-bottom: 1px solid var(--line); }
+  .crumbs { display: flex; gap: .4rem; font-size: .9rem; margin-bottom: clamp(1.75rem, 1rem + 2vw, 3rem); color: var(--ink-3); }
+  .crumbs a { color: var(--ink-2); text-decoration: none; }
+  .crumbs a:hover { color: var(--green-d); }
+  .rh-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2rem clamp(2.5rem, 1rem + 4vw, 5rem); align-items: end; }
+  .rh h1 { font-size: clamp(2.1rem, 1.3rem + 2.9vw, 3.6rem); line-height: 1.04; letter-spacing: -.04em; max-width: 17ch; text-wrap: balance; }
+  .rh .lead { font-size: 1.125rem; line-height: 1.6; color: var(--ink-2); max-width: 56ch; margin: 1.25rem 0 0; }
+  .rh-cats { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rh-cats li { border-bottom: 1px solid var(--line); }
+  .rh-cats a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; padding: .95rem .25rem; color: var(--ink); text-decoration: none; transition: background .2s, padding .2s; border-radius: 10px; }
+  .rh-cats a:hover { background: var(--mist); padding-inline: .75rem; }
+  .rh-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .rh-ct { display: grid; gap: .1rem; }
+  .rh-ct b { font-weight: 650; font-size: 1.02rem; }
+  .rh-ct small { font-size: .84rem; color: var(--ink-3); line-height: 1.45; }
+  .rh-n { font-size: .85rem; font-weight: 600; color: var(--c); white-space: nowrap; }
+  .rh-scale { margin-top: clamp(2.25rem, 1.5rem + 2.5vw, 3.75rem); }
 
   .filter-wrap { position: sticky; top: calc(var(--header-h) + 8px); z-index: 30; padding: 1rem 0; pointer-events: none; }
   .filter { pointer-events: auto; display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .35rem; border-radius: 999px; background: rgb(255 255 255 / .85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); box-shadow: var(--shadow); }
@@ -135,8 +159,8 @@ const cats = Object.entries(CATS) as [keyof typeof CATS, (typeof CATS)[keyof typ
   .note-in { max-width: 70ch; }
   .note-in p { color: var(--ink-2); }
 
-  @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rh-grid { grid-template-columns: minmax(0, 1fr); } .rh-stack { height: 320px; max-width: 460px; } }
-  @media (max-width: 640px) { .cards { grid-template-columns: minmax(0, 1fr); } .filter { display: flex; flex-wrap: nowrap; overflow-x: auto; border-radius: 22px; } .filter button { white-space: nowrap; } .rh-stack { height: 260px; } }
+  @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rh-grid { grid-template-columns: minmax(0, 1fr); align-items: start; } }
+  @media (max-width: 640px) { .cards { grid-template-columns: minmax(0, 1fr); } .filter { display: flex; flex-wrap: nowrap; overflow-x: auto; border-radius: 22px; } .filter button { white-space: nowrap; } }
 </style>
 
 <script>
@@ -147,5 +171,6 @@ const cats = Object.entries(CATS) as [keyof typeof CATS, (typeof CATS)[keyof typ
     cats.forEach((c) => (c.hidden = f !== 'all' && c.dataset.cat !== f));
   };
   btns.forEach((b) => b.addEventListener('click', () => { apply(b.dataset.f!); history.replaceState(null, '', b.dataset.f === 'all' ? location.pathname : '#' + b.dataset.f); }));
+  document.querySelectorAll('[data-jump]').forEach((a) => a.addEventListener('click', () => apply('all')));
   const h = location.hash.slice(1); if (cats.some((c) => c.dataset.cat === h)) apply(h);
 </script>

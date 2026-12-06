@@ -2,12 +2,23 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import CodeTape from './CodeTape.astro';
+import Scale from './Scale.astro';
 import { SITE, whatsappUrl } from '../data/site';
 import { CAMPAIGN } from '../data/campaign';
 import campImg from '../assets/aralik-kampanyasi.jpg';
 interface Props { heading?: 'h2' | 'h3' }
 const { heading = 'h2' } = Astro.props;
 const H = heading;
+// Kampanya takvimi: site her gece yeniden derlendiği için 'bugün' güncel kalır
+const today = +new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', day: 'numeric' }).format(new Date());
+const startD = +CAMPAIGN.start.slice(8, 10), endD = +CAMPAIGN.end.slice(8, 10);
+const mon = CAMPAIGN.monthLabel;
+const inRange = today >= startD && today <= endD;
+const dayMarks = [
+  { v: startD, b: `${startD} ${mon}`, l: 'Başlangıç' },
+  ...(inRange && today - startD > 3 && endD - today > 3 ? [{ v: today, b: 'Bugün', l: `${today} ${mon}`, hideMobile: true }] : []),
+  { v: endD, b: `${endD} ${mon}`, l: 'Son gün' },
+];
 const monthly = Math.round(CAMPAIGN.price / 6).toLocaleString('tr-TR');
 ---
 <div class="cb" data-area="campaign">
@@ -21,6 +32,9 @@ const monthly = Math.round(CAMPAIGN.price / 6).toLocaleString('tr-TR');
       <div><b data-u="h">--</b><span>saat</span></div>
       <div><b data-u="m">--</b><span>dakika</span></div>
       <div><b data-u="s">--</b><span>saniye</span></div>
+    </div>
+    <div class="cb-scale">
+      <Scale min={startD} max={endD} minor={1} major={5} marks={dayMarks} fillTo={inRange ? today : endD} tone="dark" gradient="linear-gradient(90deg, var(--glow), #f5b544 70%, var(--tomato))" srLabel="Kampanya takvimi" />
     </div>
   </div>
 
@@ -85,6 +99,8 @@ const monthly = Math.round(CAMPAIGN.price / 6).toLocaleString('tr-TR');
   .cd b { font-size: 1.9rem; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
   .cd span { font-size: .72rem; color: #a9b4ae; margin-top: .3rem; }
 
+  .cb-scale { flex: 1 0 100%; position: relative; z-index: 1; padding-top: .5rem; }
+  .cb-scale :global(.scl-track) { margin-bottom: 2.5rem; }
   .cb-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; }
   .cb-grid > * { padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem); }
   .cb-grid > * + * { border-left: 1px solid var(--line); }

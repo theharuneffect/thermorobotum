@@ -1,0 +1,98 @@
+---
+// Thermo Robotum cetvel sistemi: TM7 ekranındaki ölçeklerden ilham alan ince çizgili cetvel.
+// Sıcaklık, süre, gün gibi her türlü aralığı aynı görsel dille gösterir.
+type Item = { t: string; href?: string; c?: string };
+type Mark = { v: number; b: string; l?: string; items?: Item[]; hideMobile?: boolean };
+interface Props {
+  min: number;
+  max: number;
+  minor?: number;
+  major?: number;
+  marks: Mark[];
+  fillTo?: number;
+  caption?: string;
+  tone?: 'light' | 'dark';
+  gradient?: string;
+  list?: boolean; // dar ekranda dikey liste olarak göster
+  srLabel?: string;
+}
+const { min, max, minor = 1, major = 5, marks, fillTo = max, caption, tone = 'light', gradient, list = false, srLabel } = Astro.props;
+const span = max - min;
+const pos = (v: number) => ((v - min) / span) * 100;
+const ticks: { p: number; maj: boolean }[] = [];
+for (let v = min; v <= max + 1e-9; v += minor) ticks.push({ p: pos(v), maj: Math.abs((v - min) % major) < 1e-9 || Math.abs(((v - min) % major) - major) < 1e-9 });
+const fill = Math.max(0, Math.min(1, (fillTo - min) / span));
+const edge = (v: number) => (pos(v) < 6 ? 'start' : pos(v) > 94 ? 'end' : 'mid');
+---
+<figure class:list={['scl', `scl-${tone}`, list && 'scl-list']} data-scl style={`--fill:${fill};${gradient ? `--grad:${gradient}` : ''}`}>
+  {caption && <figcaption>{caption}</figcaption>}
+  <div class="scl-track">
+    <div class="scl-ticks" aria-hidden="true">{ticks.map((t) => <i class:list={[t.maj && 'maj']} style={`left:${t.p}%`}></i>)}</div>
+    <span class="scl-fill" aria-hidden="true"></span>
+    <ul class="scl-marks" aria-label={srLabel}>
+      {marks.map((m) => (
+        <li class:list={['scl-mark', `e-${edge(m.v)}`, m.hideMobile && 'hm']} style={`left:${pos(m.v)}%`}>
+          <b>{m.b}</b>
+          {m.l && <small>{m.l}</small>}
+          {m.items && (
+            <span class="scl-items">
+              {m.items.map((it) => it.href
+                ? <a href={it.href} style={it.c ? `--c:${it.c}` : ''}>{it.t}</a>
+                : <span style={it.c ? `--c:${it.c}` : ''}>{it.t}</span>)}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</figure>
+
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-scl]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.4 });
+    els.forEach((el) => io.observe(el));
+  } else els.forEach((el) => el.classList.add('on'));
+</script>
+
+<style>
+  .scl { --tick: #c3ccc7; --tick-maj: #9aa6a0; --pin: var(--ink); --t1: var(--ink); --t2: var(--ink-3); --grad: linear-gradient(90deg, #8fd9ab, var(--green) 55%, var(--tomato)); margin: 0; }
+  .scl-dark { --tick: #3a413d; --tick-maj: #5d6762; --pin: #fff; --t1: #fff; --t2: #93a09a; }
+  .scl figcaption { font-size: .9rem; color: var(--t2); margin-bottom: 1.25rem; }
+  .scl-track { position: relative; height: 24px; margin-bottom: 3rem; }
+  .scl:has(.scl-items) .scl-track { margin-bottom: 7rem; }
+  .scl-ticks i { position: absolute; bottom: 0; width: 1px; height: 8px; background: var(--tick); }
+  .scl-ticks i.maj { height: 15px; background: var(--tick-maj); }
+  .scl-fill { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; border-radius: 2px; background: var(--grad); transform-origin: left; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); }
+  .scl.on .scl-fill { transform: scaleX(var(--fill)); }
+  .scl-marks { list-style: none; margin: 0; padding: 0; }
+  .scl-mark { position: absolute; top: 100%; translate: -50% 0; display: grid; justify-items: center; text-align: center; padding-top: .55rem; }
+  .scl-mark::before { content: ''; position: absolute; top: -20px; left: 50%; width: 2px; height: 21px; margin-left: -1px; border-radius: 2px; background: var(--pin); }
+  .scl-mark.e-start { translate: -6px 0; justify-items: start; text-align: left; }
+  .scl-mark.e-start::before { left: 6px; }
+  .scl-mark.e-end { translate: calc(-100% + 6px) 0; justify-items: end; text-align: right; }
+  .scl-mark.e-end::before { left: auto; right: 5px; }
+  .scl-mark b { font-size: .95rem; font-weight: 650; color: var(--t1); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .scl-mark small { font-size: .78rem; color: var(--t2); white-space: nowrap; }
+  .scl-items { display: grid; gap: .3rem; margin-top: .45rem; width: max-content; max-width: 132px; }
+  .scl-items a, .scl-items span { position: relative; padding-left: .8rem; font-size: .82rem; line-height: 1.3; color: var(--t1); text-decoration: none; text-align: left; }
+  .scl-items a::before, .scl-items span::before { content: ''; position: absolute; left: 0; top: .42em; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--green)); }
+  .scl-items a:hover { color: var(--green-d); text-decoration: underline; text-underline-offset: .2em; }
+  .scl a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 3px; }
+
+  @media (max-width: 720px) {
+    .scl-mark.hm b, .scl-mark small { display: none; }
+    .scl-mark.e-start small, .scl-mark.e-end small { display: block; }
+    /* Dikey liste: cetvel sola yatar, öğeler satır satır okunur */
+    .scl-list .scl-track, .scl-list:has(.scl-items) .scl-track { height: auto; margin: 0 0 1rem; }
+    .scl-list .scl-ticks, .scl-list .scl-fill { display: none; }
+    .scl-list .scl-marks { display: grid; gap: 1rem; border-left: 2px solid var(--tick); }
+    .scl-list .scl-mark, .scl-list .scl-mark.e-start, .scl-list .scl-mark.e-end { position: relative; left: auto !important; top: auto; translate: none; display: grid; grid-template-columns: 4.25rem 1fr; justify-items: start; text-align: left; padding: 0 0 0 1.25rem; }
+    .scl-list .scl-mark::before { top: .6em; left: 0; right: auto; width: 10px; height: 2px; margin: 0; }
+    .scl-list .scl-mark b { display: block; }
+    .scl-list .scl-mark small { display: block; grid-column: 1; }
+    .scl-list .scl-items { margin: 0; max-width: none; grid-column: 2; grid-row: 1 / span 2; }
+    .scl-list .scl-items a, .scl-list .scl-items span { font-size: .95rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .scl-fill { transition: none; } .scl .scl-fill { transform: scaleX(var(--fill)); } }
+</style>

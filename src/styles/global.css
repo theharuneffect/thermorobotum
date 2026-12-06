@@ -140,3 +140,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @keyframes slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Yüzen menü: ilk bölümün zemini menünün arkasına kadar uzanır, menüyle zemin arasında bant oluşmaz */
+:root { --hdr: 76px; }
+@media (max-width: 900px) { :root { --hdr: 66px; } }
+main > :first-child { margin-top: calc(-1 * var(--hdr)); border-top: var(--hdr) solid transparent; background-origin: border-box; }
+main > article:first-child { margin-top: 0; border-top: 0; }
+main > article:first-child > :first-child { margin-top: calc(-1 * var(--hdr)); border-top: var(--hdr) solid transparent; background-origin: border-box; }
