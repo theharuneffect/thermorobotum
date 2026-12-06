@@ -79,8 +79,8 @@ const edge = (v: number) => (pos(v) < 6 ? 'start' : pos(v) > 94 ? 'end' : 'mid')
   .scl-mark.e-end::before { left: auto; right: 5px; }
   .scl-mark b { font-size: .95rem; font-weight: 650; color: var(--t1); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .scl-mark small { font-size: .78rem; color: var(--t2); white-space: nowrap; }
-  .scl-items { display: grid; gap: .3rem; margin-top: .45rem; width: max-content; max-width: 132px; }
-  .scl-items a, .scl-items span { position: relative; padding-left: .8rem; font-size: .82rem; line-height: 1.3; color: var(--t1); text-decoration: none; text-align: left; }
+  .scl-items { display: grid; gap: .3rem; margin-top: .45rem; width: max-content; max-width: 92px; }
+  .scl-items a, .scl-items span { position: relative; padding-left: .8rem; font-size: .78rem; line-height: 1.3; color: var(--t1); text-decoration: none; text-align: left; }
   .scl-items a::before, .scl-items span::before { content: ''; position: absolute; left: 0; top: .42em; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--green)); }
   .scl-items a:hover { color: var(--green-d); text-decoration: underline; text-underline-offset: .2em; }
   .scl a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 3px; }

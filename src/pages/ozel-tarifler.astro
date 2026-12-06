@@ -18,7 +18,9 @@ const graph = [
   { '@type': 'ItemList', '@id': `${SITE.url}${path}#list`, itemListElement: RECIPES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}${path}/${r.slug}`, name: r.title })) },
 ];
 const SHORT: Record<string, string> = {
-  'esmerlestirilmis-tavuklu-kinoa-kasesi': 'Tavuklu kinoa kasesi',
+  'ricottali-citir-kuruyemis-kasesi': 'Ricottalı kuruyemiş',
+  'esmerlestirilmis-tavuk-varomada-brokoli': 'Tavuk ve brokoli',
+  'yavas-pisen-kusbasi-et-mantar-biber': 'Yavaş pişen kuşbaşı',
   'yulafli-muzlu-protein-pankek': 'Protein pankek',
   'yuksek-proteinli-kakaolu-puding': 'Kakaolu puding',
   'varomada-levrek-ve-limonlu-bulgur': 'Varoma’da levrek',
@@ -28,11 +30,13 @@ const SHORT: Record<string, string> = {
   '25-dakikada-mercimek-corbasi': 'Mercimek çorbası',
   '5-dakikada-humus': 'Humus',
 };
-const times = [...new Set(RECIPES.map((r) => r.total))].sort((a, b) => a - b);
+const CAP = 60;
+const bucket = (t: number) => Math.min(t, CAP);
+const times = [...new Set(RECIPES.map((r) => bucket(r.total)))].sort((a, b) => a - b);
 const timeMarks = times.map((t) => ({
   v: t,
-  b: `${t} dk`,
-  items: RECIPES.filter((r) => r.total === t).map((r) => ({ t: SHORT[r.slug] ?? r.title, href: `/ozel-tarifler/${r.slug}`, c: CATS[r.cat].ink })),
+  b: t === CAP ? '1 sa+' : `${t} dk`,
+  items: RECIPES.filter((r) => bucket(r.total) === t).map((r) => ({ t: SHORT[r.slug] ?? r.title, href: `/ozel-tarifler/${r.slug}`, c: CATS[r.cat].ink })),
 }));
 const cats = Object.entries(CATS) as [keyof typeof CATS, (typeof CATS)[keyof typeof CATS]][];
 ---
@@ -58,7 +62,7 @@ const cats = Object.entries(CATS) as [keyof typeof CATS, (typeof CATS)[keyof typ
         </ul>
       </div>
       <div class="rh-scale">
-        <Scale min={0} max={45} minor={1} major={5} marks={timeMarks} list caption="Masaya kaç dakikada? Tarifler toplam süreye göre dizildi." srLabel="Tarifler ve toplam süreleri" gradient="linear-gradient(90deg, #8fd9ab, var(--green))" />
+        <Scale min={0} max={60} minor={1} major={5} marks={timeMarks} list caption="Masaya kaç dakikada? Tarifler toplam süreye göre dizildi." srLabel="Tarifler ve toplam süreleri" gradient="linear-gradient(90deg, #8fd9ab, var(--green))" />
       </div>
     </div>
   </section>

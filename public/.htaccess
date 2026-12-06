@@ -22,6 +22,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^og\.png$ /og.jpg [L,R=301]
   RewriteRule ^index\.html$ / [L,R=301]
 RewriteRule ^harun-guven(\.html)?/?$ /harun-bey [L,R=301]
+RewriteRule ^ozel-tarifler/esmerlestirilmis-tavuklu-kinoa-kasesi(\.html)?/?$ /ozel-tarifler/esmerlestirilmis-tavuk-varomada-brokoli [L,R=301]
   RewriteRule ^kasim-kampanyasi-(desktop|kare)\.jpeg$ /thermomix-kampanyalari [L,R=301]
   RewriteRule ^tm7-product\.png$ /og.jpg [L,R=301]
   RewriteRule ^api/media/ /icon-512.png [L,R=301]

@@ -6,6 +6,7 @@ import CodeTape from '../../components/CodeTape.astro';
 import Icon from '../../components/Icon.astro';
 import Scale from '../../components/Scale.astro';
 import Blade from '../../components/Blade.astro';
+import { fmtQty } from '../../lib/qty';
 import { RECIPES, CATS, type Recipe } from '../../data/recipes';
 import { SITE } from '../../data/site';
 import { breadcrumb, ids } from '../../lib/schema';
@@ -17,14 +18,8 @@ const { r } = Astro.props as { r: Recipe };
 const cat = CATS[r.cat];
 const path = `/ozel-tarifler/${r.slug}`;
 const url = SITE.url + path;
-const fmt = (q?: number) => {
-  if (q === undefined) return '';
-  const frac: Record<string, string> = { '0.5': '½', '0.25': '¼', '0.75': '¾' };
-  const whole = Math.floor(q); const rest = +(q - whole).toFixed(2);
-  if (frac[String(rest)]) return (whole ? whole + ' ' : '') + frac[String(rest)];
-  return (Math.round(q * 10) / 10).toLocaleString('tr-TR');
-};
-const line = (i: { q?: number; u?: string; n: string }) => [fmt(i.q), i.u, i.n].filter(Boolean).join(' ');
+const fmt = (q?: number, u?: string) => fmtQty(q, u);
+const line = (i: { q?: number; u?: string; n: string }) => [fmt(i.q, i.u), i.u, i.n].filter(Boolean).join(' ');
 const related = RECIPES.filter((x) => x.cat === r.cat && x.slug !== r.slug);
 const setText = (s: NonNullable<Recipe['steps'][number]['s']>) => [s.mode, s.time, s.temp, s.speed && `hız ${s.speed}`, s.rev && 'ters dönüş'].filter(Boolean).join(', ');
 
@@ -108,7 +103,7 @@ const graph = [
             {g.group && <h3>{g.group}</h3>}
             <ul>
               {g.items.map((i) => (
-                <li><label><input type="checkbox" /><span class="ib" aria-hidden="true"></span><span><b data-q={i.q ?? ''}>{fmt(i.q)}</b> {i.u} {i.n}</span></label></li>
+                <li><label><input type="checkbox" /><span class="ib" aria-hidden="true"></span><span><b data-q={i.q ?? ''} data-u={i.u ?? ''}>{fmt(i.q, i.u)}</b> {i.u} {i.n}</span></label></li>
               ))}
             </ul>
           </div>
@@ -282,23 +277,18 @@ const graph = [
 </style>
 
 <script>
+  import { fmtQty } from '../../lib/qty';
   // Porsiyon ölçekleyici
   const ing = document.querySelector<HTMLElement>('[data-ing]');
   if (ing) {
     const base = Number(ing.dataset.base); let n = base;
     const out = ing.querySelector<HTMLElement>('[data-n]');
     const qs = [...ing.querySelectorAll<HTMLElement>('[data-q]')];
-    const frac: Record<string, string> = { '0.5': '½', '0.25': '¼', '0.75': '¾' };
-    const fmt = (q: number) => {
-      const whole = Math.floor(q); const rest = +(q - whole).toFixed(2);
-      if (frac[String(rest)]) return (whole ? whole + ' ' : '') + frac[String(rest)];
-      return q >= 10 ? String(Math.round(q)) : (Math.round(q * 10) / 10).toLocaleString('tr-TR');
-    };
     ing.querySelectorAll<HTMLButtonElement>('[data-d]').forEach((b) => b.addEventListener('click', () => {
-      n = Math.min(base * 3, Math.max(1, n + Number(b.dataset.d)));
+      n = Math.min(base * 3, Math.max(Math.ceil(base / 2), n + Number(b.dataset.d)));
       if (out) out.textContent = String(n);
       const n2 = ing.querySelector('[data-n2]'); if (n2) n2.textContent = String(n);
-      qs.forEach((el) => { const q = Number(el.dataset.q); if (q) el.textContent = fmt((q * n) / base); });
+      qs.forEach((el) => { const q = Number(el.dataset.q); if (q) el.textContent = fmtQty((q * n) / base, el.dataset.u); });
     }));
   }
 
