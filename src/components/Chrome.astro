@@ -56,6 +56,10 @@ import { SITE, whatsappUrl } from '../data/site';
 </style>
 
 <script>
+  // Bölüm girişleri: tek, sakin bir hareket
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
   // Kopyalama
   const toast = document.querySelector<HTMLElement>('.toast');
   let tt: number | undefined;

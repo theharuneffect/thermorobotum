@@ -23,6 +23,7 @@ const year = new Date().getFullYear();
         </nav>
       ))}
     </div>
+    <p class="footer-word" aria-hidden="true">thermo<b>robotum</b></p>
     <div class="footer-bottom">
       <p>© {year} Thermo Robotum. Thermomix®, Cookidoo® ve Vorwerk® ilgili hak sahiplerinin tescilli markalarıdır. Thermo Robotum, Vorwerk’in kurumsal sitesi değildir.</p>
       <div class="footer-meta">
@@ -48,7 +49,9 @@ const year = new Date().getFullYear();
   .footer-facts dd { margin: 0; color: #fff; font-weight: 700; }
   .footer-col h2 { font-family: var(--f); font-size: .95rem; font-weight: 700; color: #fff; letter-spacing: 0; margin-bottom: 1rem; }
   .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
-  .footer-bottom { margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid #2c3832; display: flex; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; font-size: .87rem; color: #8f9c95; }
+  .footer-word { margin: 4rem 0 0; font-size: clamp(3.5rem, 1rem + 12vw, 13rem); line-height: .8; letter-spacing: -.06em; font-weight: 400; color: #2c322f; white-space: nowrap; overflow: hidden; user-select: none; }
+  .footer-word b { font-weight: 800; color: #313835; }
+  .footer-bottom { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid #2c3832; display: flex; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; font-size: .87rem; color: #8f9c95; }
   .footer-bottom p { max-width: 70ch; margin: 0; }
   .footer-meta { display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center; }
   .footer-meta button { background: none; border: 0; padding: 0; color: #e8efea; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }

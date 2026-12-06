@@ -115,17 +115,16 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
       </div>
     )}
 
+    <div class="progress" aria-hidden="true"><i data-progress></i></div>
     <div class="wrap layout">
+      <nav class="toc" aria-label="Bu sayfada" data-toc>
+        <h2>Bu sayfada</h2>
+        <ol>
+          {sections.map((s) => <li><a href={`#${s.id}`}>{s.h2}</a></li>)}
+          {page.faqs.length > 0 && <li><a href="#sss">Sık sorulanlar</a></li>}
+        </ol>
+      </nav>
       <div class="body">
-        {sections.length > 1 && (
-          <nav class="toc" aria-label="Bu sayfada">
-            <h2>Bu sayfada</h2>
-            <ol>
-              {sections.map((s) => <li><a href={`#${s.id}`}>{s.h2}</a></li>)}
-              {page.faqs.length > 0 && <li><a href="#sss">Sık sorulanlar</a></li>}
-            </ol>
-          </nav>
-        )}
 
         {sections.map((s) => (
           <section id={s.id} class="prose">
@@ -164,7 +163,7 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
         <div class="rail-box">
           {showProductImg && <Image src={tm7} alt="Thermomix TM7" widths={[240, 400]} sizes="240px" class="rail-img" />}
           <h2>Siparişte kullanacağınız kod</h2>
-          <CodeTape size="lg" />
+          <CodeTape />
           <p>Kodu kopyalayın; resmî mağazada sipariş sırasında danışman alanına yazın.</p>
           <a class="btn btn-go" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağazaya git</a>
           <small>Ödeme yalnızca Vorwerk Türkiye’nin resmî mağazasında yapılır.</small>
@@ -207,12 +206,15 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
 
   .expired { margin: 1.5rem 0 0; padding: 1rem 1.25rem; border-radius: var(--r-m); background: var(--tomato-l); }
 
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 3rem 5rem; padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); align-items: start; }
-  .toc { border-radius: var(--r-m); padding: 1.25rem 1.5rem; margin-bottom: 3rem; background: var(--mist); }
-  .toc h2 { font-size: .95rem; font-weight: 700; letter-spacing: 0; margin-bottom: .6rem; }
-  .toc ol { margin: 0; padding-left: 1.2em; display: grid; gap: .35rem; }
-  .toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
-  .toc a:hover { color: var(--green-d); border-color: var(--glow); }
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr) 340px; gap: 3rem 4rem; padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); align-items: start; }
+  .progress { position: sticky; top: 0; z-index: 41; height: 3px; background: transparent; }
+  .progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--glow)); }
+  .toc { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .toc h2 { font-size: .85rem; font-weight: 650; color: var(--ink-3); letter-spacing: 0; margin-bottom: .75rem; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; border-left: 2px solid var(--line); }
+  .toc a { display: block; color: var(--ink-3); text-decoration: none; font-size: .92rem; line-height: 1.35; padding: .45rem 0 .45rem 1rem; margin-left: -2px; border-left: 2px solid transparent; transition: color .2s, border-color .2s; }
+  .toc a[aria-current='true'] { color: var(--ink); border-left-color: var(--green); font-weight: 600; }
+  .toc a:hover { color: var(--ink); }
   .prose { max-width: 68ch; margin-bottom: 3rem; }
   .prose h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
   .prose p, .prose li { color: #2f3633; font-size: 1.08rem; line-height: 1.72; }
@@ -230,7 +232,7 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
   .rail-box { display: grid; gap: 1rem; justify-items: start; padding: 1.6rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow); }
   .rail-box h2 { font-size: 1rem; font-weight: 700; letter-spacing: 0; margin: 0; }
   .rail-box p { margin: 0; color: var(--ink-2); font-size: .95rem; }
-  .rail-box .btn { width: 100%; }
+  .rail-box .btn, .rail-box :global(.code) { width: 100%; justify-content: space-between; }
   .rail-box small { color: var(--ink-3); font-size: .82rem; }
   .rail-img { width: 150px; justify-self: center; }
   .rail-camp { border-radius: var(--r-m); width: 100%; }
@@ -246,9 +248,34 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
   .related strong { font-size: 1.2rem; font-weight: 650; letter-spacing: -.01em; }
   .related span { color: var(--ink-2); font-size: .93rem; }
 
+  @media (max-width: 1180px) {
+    .layout { grid-template-columns: minmax(0, 1fr) 320px; }
+    .toc { display: none; }
+  }
   @media (max-width: 960px) {
     .ihero-grid, .layout { grid-template-columns: minmax(0, 1fr); }
     .rail { position: static; }
     .related ul { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-progress]');
+  const body = document.querySelector<HTMLElement>('.layout');
+  const onS = () => {
+    if (!bar || !body) return;
+    const r = body.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    bar.style.width = `${p * 100}%`;
+  };
+  addEventListener('scroll', onS, { passive: true }); onS();
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')];
+  const targets = links.map((a) => document.querySelector(a.hash)).filter(Boolean) as Element[];
+  const spy = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.setAttribute('aria-current', String(a.hash === '#' + e.target.id)));
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  targets.forEach((t) => spy.observe(t));
+</script>

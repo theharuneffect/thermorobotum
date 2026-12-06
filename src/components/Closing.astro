@@ -9,29 +9,39 @@ const {
 } = Astro.props;
 ---
 <section class="closing" data-area="closing">
-  <div class="wrap closing-in">
-    <div>
-      <h2>{title}</h2>
-      <p>{text}</p>
-      <div class="closing-actions">
-        <a class="btn btn-go" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp’tan yazın</a>
-        <a class="btn btn-line" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağaza</a>
+  <div class="wrap">
+    <div class="closing-card reveal">
+      <div class="closing-glow" aria-hidden="true"></div>
+      <div class="closing-copy">
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <div class="closing-actions">
+          <a class="btn btn-go btn-big" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağazada satın al</a>
+          <a class="btn btn-ghost-dark btn-big" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp’tan yazın</a>
+        </div>
       </div>
-    </div>
-    <div class="closing-code">
-      <span>Siparişte kullanacağınız kod</span>
-      <CodeTape size="lg" />
+      <div class="closing-code">
+        <span>Siparişte kullanacağınız kod</span>
+        <CodeTape size="lg" />
+        <small>Danışman alanına yapıştırın. Kod ücretsizdir, indirim kuponu değildir.</small>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .closing { padding-block: clamp(3.5rem, 3rem + 3vw, 5.5rem); background: #fff; border-top: 1px solid var(--line); }
-  .closing-in { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem 4rem; align-items: center; }
-  .closing p { color: var(--ink-2); font-size: 1.1rem; max-width: 52ch; }
-  .closing-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
-  .closing-code { display: grid; gap: .75rem; justify-items: start; padding: 2rem; border-radius: var(--r-l); background: var(--green-l); }
-  .closing h2 { max-width: 18ch; }
-  .closing-code span { font-weight: 700; color: var(--green-d); }
-  @media (max-width: 860px) { .closing-in { grid-template-columns: 1fr; }  }
+  .closing { padding-block: clamp(3rem, 2.5rem + 3vw, 6rem); }
+  .closing-card { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; padding: clamp(2rem, 1.5rem + 3vw, 4.5rem); border-radius: 40px; background: var(--graphite); color: #b8c2bd; }
+  .closing-glow { position: absolute; width: 60%; aspect-ratio: 1; right: -15%; top: -40%; background: radial-gradient(closest-side, rgb(43 210 95 / .3), transparent); z-index: -1; }
+  .closing h2 { color: #fff; font-size: var(--t-xl); letter-spacing: -.04em; max-width: 16ch; }
+  .closing p { font-size: 1.15rem; max-width: 50ch; }
+  .closing-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+  .btn-big { min-height: 56px; padding-inline: 1.5rem; }
+  .btn-ghost-dark { background: transparent; color: #fff; border-color: #3a403d; }
+  .btn-ghost-dark:hover { border-color: #fff; color: #fff; }
+  .closing-code { display: grid; gap: .9rem; justify-items: start; padding: 1.75rem; border-radius: 28px; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .1); }
+  .closing-code span { font-weight: 650; color: #fff; }
+  .closing-code small { color: #8f9b95; font-size: .88rem; }
+  .closing-code :global(.code) { background: #000; }
+  @media (max-width: 900px) { .closing-card { grid-template-columns: minmax(0, 1fr); border-radius: 32px; } }
 </style>

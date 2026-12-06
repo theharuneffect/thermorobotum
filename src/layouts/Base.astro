@@ -64,6 +64,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [...baseGraph(), ...gra
   <link rel="alternate" type="text/plain" title="LLM özeti" href="/llms.txt" />
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
 
+  <script is:inline>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 
   <script is:inline define:vars={{ gaId: SITE.gaId }}>

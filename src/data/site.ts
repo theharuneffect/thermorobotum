@@ -37,7 +37,8 @@ export const FOOTER_GROUPS = [
   {
     title: 'Thermomix TM7',
     links: [
-      { href: '/thermomix-tm7', label: 'TM7 nedir?' },
+      { href: '/thermomix-nedir', label: 'Thermomix nedir?' },
+      { href: '/thermomix-tm7', label: 'TM7 rehberi' },
       { href: '/thermomix-tm7-ozellikleri', label: 'Özellikler' },
       { href: '/thermomix-tm7-modlari', label: 'Modlar' },
       { href: '/thermomix-tm7-fiyat', label: 'Güncel fiyat' },

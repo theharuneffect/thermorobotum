@@ -25,7 +25,7 @@ export const GET: APIRoute = () => {
 ${group((p) => /satin-al|danisman|istanbul|demo|kampanya|taksit|fiyat/.test(p.path))}
 
 ## Thermomix TM7 ve Cookidoo
-${group((p) => /^\/(thermomix-tm7(-ozellikleri|-modlari)?|cookidoo)$/.test(p.path))}
+${group((p) => /^\/(thermomix-nedir|thermomix-tm7(-ozellikleri|-modlari)?|cookidoo)$/.test(p.path))}
 
 ## Karar rehberleri
 ${group((p) => p.path.startsWith('/rehberler'))}

@@ -31,3 +31,9 @@ jobs:
           publish_branch: deploy
           force_orphan: true
           commit_message: 'Site derlemesi'
+      - name: Arama motorlarına güncellemeyi bildir (IndexNow: Bing, Yandex)
+        if: github.event_name == 'push'
+        run: |
+          URLS=$(grep -o '<loc>[^<]*</loc>' dist/sitemap-0.xml | sed 's/<[^>]*>//g' | jq -R . | jq -s .)
+          curl -s -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' \
+            -d "{\"host\":\"thermorobotum.com\",\"key\":\"4faf8dd1712f0c548c947c001b1e5aef\",\"keyLocation\":\"https://thermorobotum.com/4faf8dd1712f0c548c947c001b1e5aef.txt\",\"urlList\":$URLS}" || true

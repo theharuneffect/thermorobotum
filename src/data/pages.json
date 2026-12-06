@@ -1714,5 +1714,116 @@
    }
   ],
   "schema": "Product"
+ },
+ {
+  "path": "/thermomix-nedir",
+  "title": "Thermomix Nedir, Ne İşe Yarar? TM7 Rehberi 2026",
+  "description": "Thermomix nedir, ne işe yarar, nasıl çalışır? Thermomix TM7’nin özellikleri, Cookidoo, fiyatı ve Türkiye’de nereden satın alınacağı tek sayfada.",
+  "crumb": "Thermomix Nedir?",
+  "h1": "Thermomix nedir, ne işe yarar?",
+  "intro": "Thermomix, mutfaktaki birçok işi tek cihazda toplayan bir mutfak robotudur. Bu rehber Thermomix’in ne yaptığını, en yeni model TM7’nin neler sunduğunu ve Türkiye’de nasıl satın alındığını sade biçimde anlatır.",
+  "published": "2026-12-06",
+  "modified": "2026-12-06",
+  "short": "Thermomix, Vorwerk’in tartma, doğrama, karıştırma, yoğurma ve buharda pişirme gibi işleri tek cihazda yapan mutfak robotudur. En yeni model Thermomix TM7; 10 inç dokunmatik ekranı, 2,2 litrelik kabı ve Cookidoo® tarifleriyle adımları ekranda gösterir.",
+  "summary": "code",
+  "schema": "Article",
+  "sections": [
+   {
+    "h2": "Thermomix ne işe yarar?",
+    "blocks": [
+     {
+      "t": "p",
+      "v": "Bir tarif için ayrı ayrı tartı, doğrayıcı, mikser ve pişirme kabı kullanmak yerine adımların büyük bölümünü aynı cihazda sürdürebilirsiniz. Ekrandaki yönlendirmeler miktarı, süreyi ve sıcaklığı adım adım gösterir."
+     },
+     {
+      "t": "ul",
+      "v": [
+       "Tartma, doğrama ve karıştırma",
+       "Hamur yoğurma ve kontrollü karıştırma",
+       "Buharda ve yavaş pişirme, sıcaklık kontrolü",
+       "Cookidoo® ile rehberli tarif, haftalık plan ve alışveriş listesi"
+      ]
+     }
+    ]
+   },
+   {
+    "h2": "Thermomix TM7’nin öne çıkan özellikleri",
+    "blocks": [
+     {
+      "t": "p",
+      "v": "TM7, Thermomix’in en yeni modelidir. 10 inç çoklu dokunmatik ekran, 2,2 litrelik yalıtımlı karıştırma kabı, 20’den fazla mod ve TM6’ya göre yüzde 40 daha geniş Varoma alanı sunar. 2,2 litrelik kap sayesinde TM5 ve TM6 tarifleri uyumludur."
+     },
+     {
+      "t": "p",
+      "v": "TM7 her ihtiyaca otomatik cevap veren bir cihaz değildir; porsiyon ihtiyacı, mutfak alışkanlığı ve Cookidoo kullanım isteği satın alma kararında birlikte değerlendirilmelidir."
+     }
+    ]
+   },
+   {
+    "h2": "Thermomix Türkiye’de nereden satın alınır?",
+    "blocks": [
+     {
+      "t": "p",
+      "v": "Thermomix Türkiye’de raf ürünü olarak satılmaz. Sipariş ve ödeme Vorwerk Türkiye’nin resmî çevrim içi mağazasında (thermomix.vorwerk.com.tr) tamamlanır. Bağımsız bir danışmanla ilerlemek için siparişteki danışman alanına danışmanın kodunu yazarsınız; İstanbul’daki Yetkili Satış Danışmanı Harun Bey’in kodu TM095146’dır."
+     },
+     {
+      "t": "p",
+      "v": "Kampanyalarda satın alma sırasında danışmanı belirtmek çoğu zaman koşuldur. Danışman kodu bir indirim kuponu değildir ve kullanımı ücretsizdir."
+     }
+    ]
+   },
+   {
+    "h2": "Thermomix kimler için uygun?",
+    "blocks": [
+     {
+      "t": "p",
+      "v": "Hafta içi yemek planını hızlandırmak isteyenler, aynı tarifi tutarlı biçimde tekrar etmek isteyenler ve yeni tarifleri ekrandan takip etmeyi sevenler Thermomix’ten daha fazla fayda görebilir. Kalabalık sofraları çok sık hazırlıyorsanız 2,2 litrelik kabın kapasitesini kendi porsiyon düzeninizle karşılaştırın."
+     }
+    ]
+   }
+  ],
+  "faqTitle": "Thermomix hakkında kısa yanıtlar",
+  "faqs": [
+   {
+    "q": "Thermomix ne demek?",
+    "a": "Thermomix, Alman Vorwerk şirketinin çok işlevli mutfak robotunun marka adıdır. Tartma, doğrama, karıştırma, yoğurma ve pişirme işlerini tek cihazda toplar."
+   },
+   {
+    "q": "Thermomix’in en yeni modeli hangisi?",
+    "a": "En yeni model Thermomix TM7’dir. 10 inç dokunmatik ekran, 2,2 litrelik kap ve 20’den fazla mod sunar."
+   },
+   {
+    "q": "Thermomix pişirme yapar mı?",
+    "a": "Evet. Buharda pişirme, yavaş pişirme ve sıcaklığı belirli aralıkta tutan işlemler yapar; Varoma ile katmanlı buharda pişirme mümkündür."
+   },
+   {
+    "q": "Thermomix nereden alınır?",
+    "a": "Vorwerk Türkiye’nin resmî mağazasından, siparişte danışman kodu yazılarak alınır. Thermo Robotum ödeme almaz."
+   }
+  ],
+  "sources": [
+   {
+    "text": "Vorwerk Türkiye · Thermomix TM7",
+    "href": "https://thermomix.vorwerk.com.tr/tr/c/home/urunler/thermomix/tm7"
+   },
+   {
+    "text": "Cookidoo® Türkiye",
+    "href": "https://cookidoo.com.tr/"
+   }
+  ],
+  "related": [
+   {
+    "href": "/thermomix-tm7",
+    "label": "Thermomix TM7"
+   },
+   {
+    "href": "/thermomix-satin-al",
+    "label": "Thermomix Satın Al"
+   },
+   {
+    "href": "/thermomix-tm7-fiyat",
+    "label": "TM7 Fiyatı"
+   }
+  ]
  }
 ]
