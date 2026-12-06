@@ -31,7 +31,7 @@ jobs:
           publish_branch: deploy
           force_orphan: true
           commit_message: 'Site derlemesi'
-      - name: Arama motorlarına güncellemeyi bildir (IndexNow: Bing, Yandex)
+      - name: 'Arama motorlarına güncellemeyi bildir (IndexNow, Bing ve Yandex)'
         if: github.event_name == 'push'
         run: |
           URLS=$(grep -o '<loc>[^<]*</loc>' dist/sitemap-0.xml | sed 's/<[^>]*>//g' | jq -R . | jq -s .)
