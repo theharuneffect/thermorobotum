@@ -15,6 +15,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,6 +33,17 @@ jobs:
           publish_branch: deploy
           force_orphan: true
           commit_message: 'Site derlemesi'
+      # Hostinger'a FTP ile yükleme. FTP_SERVER, FTP_USERNAME ve FTP_PASSWORD
+      # repo ayarlarına (Settings > Secrets > Actions) girilene kadar atlanır.
+      - name: 'Hostinger public_html klasörüne FTP ile yükle'
+        if: env.FTP_SERVER != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_DIR || 'public_html/' }}
       - name: 'Arama motorlarına güncellemeyi bildir (IndexNow, Bing ve Yandex)'
         if: github.event_name == 'push'
         run: |
