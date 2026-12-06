@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+interface Props { size?: 'large' | 'small'; label?: string }
+const { size = 'large', label = 'Danışman kodunu kopyala' } = Astro.props;
+---
+<button type="button" class:list={['tape', size === 'small' && 'tape-small']} data-copy={SITE.code} aria-label={`${label}: ${SITE.code}`}>
+  <span class="tape-code">{SITE.code}</span>
+  <span class="tape-act"><Icon name="copy" class="i-copy" /></span>
+</button>

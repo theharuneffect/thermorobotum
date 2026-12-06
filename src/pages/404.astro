@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Sayfa bulunamadı | Thermo Robotum" description="Aradığınız sayfa taşınmış veya kaldırılmış olabilir." path="/404" noindex>
+  <div class="wrap nf">
+    <h1>Bu sayfa burada değil.</h1>
+    <p>Bağlantı eski olabilir ya da adres yanlış yazılmış olabilir. Aşağıdaki sayfalardan devam edebilirsiniz.</p>
+    <ul>
+      <li><a href="/">Ana sayfa</a></li>
+      <li><a href="/thermomix-tm7">Thermomix TM7 nedir?</a></li>
+      <li><a href="/thermomix-satin-al">Satın alma rehberi</a></li>
+      <li><a href="/sik-sorulanlar">Sık sorulanlar</a></li>
+    </ul>
+  </div>
+</Base>
+<style>
+  .nf { padding-block: 5rem 7rem; max-width: 60ch; }
+  .nf ul { display: grid; gap: .5rem; font-weight: 700; font-size: 1.1rem; }
+</style>

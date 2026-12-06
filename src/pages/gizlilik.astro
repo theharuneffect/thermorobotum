@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, whatsappUrl } from '../data/site';
+import { breadcrumb } from '../lib/schema';
+const path = '/gizlilik';
+---
+<Base title="Gizlilik ve Çerez Politikası | Thermo Robotum" description="Thermo Robotum hangi verileri işler, hangi çerezleri kullanır ve tercihlerinizi nasıl değiştirirsiniz? Kısa ve açık gizlilik bilgisi." path={path} graph={[breadcrumb(path, [{ name: 'Gizlilik ve çerezler', path }])]}>
+  <div class="wrap legal">
+    <nav class="crumbs" aria-label="Sayfa konumu"><a href="/">Ana sayfa</a> / Gizlilik ve çerezler</nav>
+    <h1>Gizlilik ve çerezler</h1>
+    <p class="lead">Thermo Robotum bir bilgilendirme sitesidir. Ödeme almaz, üyelik açmaz ve form aracılığıyla kişisel veri toplamaz.</p>
+
+    <h2>Hangi bilgiler işlenir?</h2>
+    <p>Siteyi ziyaret ettiğinizde, yalnızca izin vermeniz hâlinde Google Analytics aracılığıyla anonim kullanım istatistikleri (görüntülenen sayfalar, cihaz türü, yaklaşık konum, danışman kodunun kopyalanması gibi etkileşimler) toplanır. İzin vermezseniz analitik çerez yerleştirilmez.</p>
+    <p>Çerez tercihiniz tarayıcınızın yerel depolamasında saklanır; bu bilgi yalnızca tercihinizi hatırlamak için kullanılır.</p>
+
+    <h2>Ödeme ve sipariş bilgileri</h2>
+    <p>Thermomix TM7 siparişi ve ödemesi Vorwerk Türkiye’nin resmî mağazasında yapılır. Kart, fatura, kimlik veya adres bilgilerinizi bu siteye ya da WhatsApp üzerinden kimseyle paylaşmayın. Resmî mağazadaki veri işleme Vorwerk Türkiye’nin kendi politikalarına tabidir.</p>
+
+    <h2>WhatsApp ile iletişim</h2>
+    <p>WhatsApp düğmesine dokunduğunuzda WhatsApp uygulamasına yönlendirilirsiniz. Bu yazışmada paylaştığınız bilgiler yalnızca sorunuzu yanıtlamak ve satın alım sonrası destek planlamak için kullanılır.</p>
+
+    <h2>Tercihinizi değiştirme</h2>
+    <p>Çerez tercihinizi istediğiniz zaman sayfanın altındaki “Çerez tercihleri” bağlantısından değiştirebilirsiniz.</p>
+    <button type="button" class="btn btn-ghost" data-cookie-open>Çerez tercihlerini aç</button>
+
+    <h2>İletişim</h2>
+    <p>Kişisel verilerinizle ilgili talepleriniz için <a href={whatsappUrl('Merhaba, kişisel verilerimle ilgili bir talebim var.')} target="_blank" rel="noopener">WhatsApp</a> üzerinden {SITE.consultant} ile iletişime geçebilirsiniz.</p>
+    <p class="updated">Son güncelleme: 6 Aralık 2026</p>
+  </div>
+</Base>
+
+<style>
+  .legal { max-width: 72ch; padding-block: 2rem 5rem; }
+  .crumbs { font-size: .92rem; color: var(--ink-mute); margin-bottom: 2rem; }
+  .legal h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.4rem); }
+  .legal h2 { font-size: 1.5rem; margin-top: 2.5rem; }
+  .lead { font-size: 1.2rem; color: var(--ink-soft); }
+  .updated { margin-top: 3rem; color: var(--ink-mute); font-size: .9rem; }
+</style>

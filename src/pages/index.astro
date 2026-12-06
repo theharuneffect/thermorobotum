@@ -1,0 +1,278 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CodeTape from '../components/CodeTape.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import BuySteps from '../components/BuySteps.astro';
+import Closing from '../components/Closing.astro';
+import PriceCard from '../components/PriceCard.astro';
+import { SITE } from '../data/site';
+import { CAMPAIGN, campaignActive } from '../data/campaign';
+import { faqPage, product } from '../lib/schema';
+import tm7 from '../assets/tm7-product.png';
+import campWide from '../assets/kasim-kampanyasi-desktop.jpeg';
+
+const active = campaignActive();
+const faqs = [
+  { q: 'Danışman kodu ne işe yarar?', a: 'Danışman kodu, resmî siparişinizde danışman desteğini tanımlar. Kod bir indirim kuponu değildir; sipariş sırasında danışman alanına yazılır.' },
+  { q: 'Thermomix TM7’yi nereden satın alırım?', a: 'Ödemenizi yalnızca Vorwerk Türkiye’nin resmî mağazasında tamamlarsınız. Thermo Robotum kart veya ödeme bilgisi toplamaz.' },
+  { q: 'Sipariş verirken kodu nereye yazacağım?', a: 'Resmî mağazadaki sipariş akışında yer alan danışman alanına TM095146 kodunu girin. Kodu bu sayfadaki etikete dokunarak tek seferde kopyalayabilirsiniz.' },
+  { q: 'Cookidoo® nasıl yardımcı olur?', a: 'Tarif seçme, haftalık plan hazırlama, alışveriş listesi oluşturma ve TM7 ekranından rehberli tarifleri adım adım takip etme imkânı sunar.' },
+];
+const recipes = [
+  { t: 'Hızlı akşam yemeği', d: 'Çorba, makarna sosu ve tek kapta hazırlanan pratik ana yemekler.' },
+  { t: 'Gün sofraları', d: 'Meze, hamur işi ve tatlı hazırlığını aynı menüde planlayın.' },
+  { t: 'Protein odaklı', d: 'Buharda sebze, balık ve tavuk tarifleriyle dengeli tabaklar.' },
+  { t: 'Tek kişilik', d: 'Porsiyonu kolay ayarlanan çorba, sos ve günlük öğün fikirleri.' },
+  { t: 'Yeni tatlar', d: 'Dünya mutfaklarından adım adım anlatılan farklı tarifler.' },
+];
+const paths = [
+  { href: '/thermomix-tm7-fiyat', k: 'Güncel bilgi', t: 'Thermomix TM7 fiyatını inceleyin' },
+  { href: '/thermomix-satin-al', k: 'Resmî sipariş', t: 'Satın alma adımlarını görün' },
+  { href: '/thermomix-danismani-bul', k: 'Karar desteği', t: 'Doğru danışmanı nasıl seçersiniz?' },
+  { href: '/thermomix-demo', k: 'Satın alım sonrası', t: 'Levent Tanıtım Evi deneyimi' },
+  { href: '/rehberler/thermomix-alinir-mi', k: 'Rehber', t: 'Thermomix alınır mı?' },
+  { href: '/rehberler/tm6-tm7-farki', k: 'Rehber', t: 'TM6 ve TM7 arasındaki farklar' },
+];
+const graph = [
+  {
+    '@type': 'WebPage',
+    '@id': `${SITE.url}/#webpage`,
+    url: SITE.url,
+    name: 'Thermomix TM7 Satın Al | İstanbul Thermomix Danışmanı',
+    description: SITE.description,
+    inLanguage: 'tr-TR',
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    about: { '@id': `${SITE.url}/#product` },
+    primaryImageOfPage: `${SITE.url}/og.jpg`,
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.hero h1', '.hero-lead', '.answer'] },
+  },
+  product('/', {
+    description: 'TM7; 10 inç dokunmatik ekranı, 2,2 litrelik karıştırma kabı, 20’den fazla modu ve Cookidoo® üzerindeki rehberli tariflerle mutfak işlerini tek akışta toplar.',
+    price: active ? CAMPAIGN.price : undefined,
+    validThrough: active ? CAMPAIGN.end : undefined,
+  }),
+  {
+    '@type': 'HowTo',
+    '@id': `${SITE.url}/#howto`,
+    name: 'Thermomix TM7 danışman koduyla nasıl satın alınır?',
+    totalTime: 'PT10M',
+    step: [
+      { '@type': 'HowToStep', position: 1, name: 'Kodu kopyalayın', text: `${SITE.code} danışman kodunu kopyalayın.` },
+      { '@type': 'HowToStep', position: 2, name: 'Resmî mağazaya geçin', text: 'thermomix.vorwerk.com.tr adresindeki resmî mağazada TM7’yi sepete ekleyin.', url: SITE.storeUrl },
+      { '@type': 'HowToStep', position: 3, name: 'Danışman alanına yazın', text: `Sipariş adımlarındaki danışman alanına ${SITE.code} yazın ve siparişi resmî mağazada tamamlayın.` },
+    ],
+  },
+  faqPage('/', faqs),
+];
+---
+<Base
+  title="Thermomix TM7 Satın Al | İstanbul Thermomix Danışmanı"
+  ogTitle="Thermomix TM7 ve İstanbul Danışman Desteği | Thermo Robotum"
+  description={SITE.description}
+  path="/"
+  graph={graph}
+>
+  <section class="hero" data-area="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="hero-kicker">Thermomix TM7 danışmanlığı, İstanbul</p>
+        <h1>Mutfakta daha az telaş. Kendinize daha çok zaman.</h1>
+        <p class="hero-lead">Thermomix TM7’nin günlük hayatınıza nasıl uyacağını keşfedin. Resmî siparişinizde danışman kodunu kullanın; kampanya ve satın alma adımlarını kolayca takip edin.</p>
+        <div class="hero-code">
+          <CodeTape />
+          <p>Danışman kodu. Resmî siparişte danışman alanına yazın.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağazaya git</a>
+          <a class="btn btn-ghost" href="/thermomix-tm7">TM7’yi tanıyın</a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <div class="plate" aria-hidden="true"></div>
+        <Image src={tm7} alt="Siyah gövdeli Thermomix TM7 mutfak robotu ve dokunmatik ekranı" widths={[320, 535]} sizes="(max-width: 860px) 70vw, 460px" loading="eager" fetchpriority="high" class="hero-img" />
+        <ul class="specs" aria-label="TM7 öne çıkan özellikler">
+          <li><b>10″</b> dokunmatik ekran</li>
+          <li><b>2,2 L</b> karıştırma kabı</li>
+          <li><b>20+</b> pişirme modu</li>
+        </ul>
+      </figure>
+    </div>
+    <div class="wrap">
+      <ul class="assure">
+        <li><Icon name="shield" /><span><b>Resmî mağazada güvenli ödeme.</b> Ödeme yalnızca Vorwerk Türkiye’de yapılır.</span></li>
+        <li><Icon name="leaf" /><span><b>Danışman koduyla kolay sipariş.</b> Kod tek dokunuşla kopyalanır.</span></li>
+        <li><Icon name="clock" /><span><b>Öncesinde ve sonrasında destek.</b> Sorularınızı WhatsApp’tan sorun.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  {active && (
+    <section class="section camp" id="kampanya" aria-labelledby="camp-title">
+      <div class="wrap camp-in">
+        <a href="/thermomix-kampanyalari" class="camp-img">
+          <Image src={campWide} alt="Thermomix TM7 güncel fiyat ve kampanya görseli" widths={[640, 1000, 1600]} sizes="(max-width: 860px) 100vw, 640px" />
+        </a>
+        <div>
+          <span class="kicker">{CAMPAIGN.name}, {CAMPAIGN.periodLabel}</span>
+          <h2 id="camp-title">{CAMPAIGN.headline}</h2>
+          <p class="camp-price"><strong>{CAMPAIGN.priceLabel}</strong> {CAMPAIGN.installments}</p>
+          <ul class="camp-list">{CAMPAIGN.bullets.map((b) => <li>{b}</li>)}</ul>
+          <p class="camp-terms">{CAMPAIGN.terms}</p>
+          <a class="btn btn-ghost" href="/thermomix-kampanyalari">Kampanya koşullarını inceleyin</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section tm7" id="tm7" aria-labelledby="tm7-title">
+    <div class="wrap tm7-in">
+      <div class="section-head">
+        <span class="kicker">Thermomix TM7</span>
+        <h2 id="tm7-title">Mutfakta birçok işi tek bir yerde yönetin.</h2>
+        <p>TM7; tartma, doğrama, karıştırma, yoğurma, buharda pişirme ve daha pek çok işlemi bir araya getirir. Büyük dokunmatik ekranı ve rehberli tarifleriyle sıradaki adımı net biçimde gösterir.</p>
+      </div>
+      <div class="tm7-grid">
+        <dl class="spec-table">
+          <div><dt>Ekran</dt><dd>10 inç çoklu dokunmatik</dd></div>
+          <div><dt>Karıştırma kabı</dt><dd>2,2 litre, yalıtımlı dış yüzey</dd></div>
+          <div><dt>Modlar</dt><dd>20’den fazla pişirme ve hazırlık modu</dd></div>
+          <div><dt>Buharda pişirme</dt><dd>Varoma alanı önceki modele göre %40 daha geniş</dd></div>
+          <div><dt>Tarifler</dt><dd>Cookidoo® ile ekranda adım adım</dd></div>
+        </dl>
+        <div class="tm7-side">
+          <PriceCard />
+          <nav class="tm7-links" aria-label="TM7 rehberleri">
+            <a href="/thermomix-tm7-ozellikleri">Özellikleri günlük kullanımla okuyun</a>
+            <a href="/thermomix-tm7-modlari">Hangi mod ne işe yarar?</a>
+            <a href="/rehberler/thermomix-kac-kisilik">Kaç kişilik yemek yapar?</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <BuySteps />
+
+  <section class="section recipes" id="tarifler" aria-labelledby="rec-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Cookidoo® ile tarifler</span>
+        <h2 id="rec-title">“Bugün ne pişirsem?” sorusuna yeni cevaplar.</h2>
+        <p>Cookidoo® tarif platformunda farklı öğünlere, mutfaklara ve beslenme tercihlerine uygun seçenekleri keşfedin.</p>
+      </div>
+      <ul class="rec-list">
+        {recipes.map((r) => <li><h3>{r.t}</h3><p>{r.d}</p></li>)}
+      </ul>
+      <div class="rec-actions">
+        <a class="btn btn-ghost" href="/cookidoo">Cookidoo® nedir?</a>
+        <a class="ext rec-ext" href={SITE.cookidooUrl} target="_blank" rel="noopener">Resmî tarif platformunu açın</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paths" aria-labelledby="paths-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="paths-title">Karar vermeden önce</h2>
+        <p>Fiyat, sipariş ve kullanım sorularının her biri için ayrı, kısa bir rehber hazırladık.</p>
+      </div>
+      <ul class="path-grid">
+        {paths.map((p) => <li><a href={p.href}><span>{p.k}</span><strong>{p.t}</strong></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section faq-sec" id="sss" aria-labelledby="faq-title">
+    <div class="wrap faq-in">
+      <div>
+        <h2 id="faq-title">Satın almadan önce bilmeniz gerekenler</h2>
+        <a href="/sik-sorulanlar">Tüm soruları görün</a>
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <Closing title="Danışman kodunuz burada. Sonraki adım resmî mağazada." text="Kodu kopyalayın ve alışverişinizi thermomix.vorwerk.com.tr üzerinden güvenle tamamlayın. Aklınıza takılan bir şey olursa önce yazın." />
+</Base>
+
+<style>
+  .hero { padding: clamp(2.5rem, 1.5rem + 4vw, 5rem) 0 clamp(2.5rem, 2rem + 2vw, 4rem); overflow: hidden; }
+  .hero-in { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem 3rem; align-items: center; }
+  .hero-kicker { font-weight: 700; color: var(--basil); margin-bottom: 1.1rem; }
+  .hero h1 { max-width: 13ch; margin-bottom: 1.5rem; }
+  .hero-lead { font-size: 1.2rem; color: var(--ink-soft); max-width: 50ch; }
+  .hero-code { margin: 2rem 0 1.75rem; display: grid; gap: .6rem; justify-items: start; }
+  .hero-code :global(.tape) { --tape-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.7rem); transform: rotate(-1.2deg); transform-origin: left center; }
+  .hero-code p { font-size: .95rem; color: var(--ink-mute); margin: 0; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+  .hero-visual { position: relative; margin: 0; display: grid; place-items: center; min-height: 460px; }
+  .plate { position: absolute; width: min(100%, 470px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #fff 0 38%, #e2ece4 39% 62%, #d3e3d7 63%); }
+  .hero-img { position: relative; width: min(88%, 460px); filter: drop-shadow(0 35px 30px rgb(23 32 28 / .28)); }
+  .specs { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; pointer-events: none; }
+  .specs li { position: absolute; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .45rem .9rem; font-size: .9rem; color: var(--ink-soft); box-shadow: 0 10px 24px -14px rgb(23 32 28 / .35); white-space: nowrap; }
+  .specs b { font-family: var(--f-display); color: var(--ink); font-size: 1.05rem; margin-right: .2rem; }
+  .specs li:nth-child(1) { top: 9%; left: 0; }
+  .specs li:nth-child(2) { top: 46%; right: -2%; }
+  .specs li:nth-child(3) { bottom: 8%; left: 6%; }
+
+  .assure { list-style: none; margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 2rem; }
+  .assure li { display: flex; gap: .8rem; align-items: flex-start; color: var(--ink-soft); font-size: .97rem; }
+  .assure b { color: var(--ink); }
+  .assure :global(svg) { width: 1.5rem; height: 1.5rem; color: var(--basil); flex: none; margin-top: .1rem; }
+
+  .camp { background: var(--paper); border-block: 1px solid var(--line); }
+  .camp-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem 4rem; align-items: center; }
+  .camp-img img { border-radius: var(--r-l); width: 100%; }
+  .camp-price { font-size: 1.1rem; }
+  .camp-price strong { font-family: var(--f-display); font-size: 2.2rem; letter-spacing: -.03em; margin-right: .5rem; }
+  .camp-list { padding-left: 1.1em; }
+  .camp-list li { margin-bottom: .5rem; }
+  .camp-terms { font-size: .85rem; color: var(--ink-mute); }
+
+  .tm7-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.5rem 4rem; align-items: start; }
+  .spec-table { margin: 0; border-top: 2px solid var(--ink); }
+  .spec-table div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .spec-table dt { font-weight: 700; }
+  .spec-table dd { margin: 0; color: var(--ink-soft); }
+  .tm7-side { display: grid; gap: 1.5rem; }
+  .tm7-links { display: grid; }
+  .tm7-links a { padding: .9rem 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; display: flex; justify-content: space-between; }
+  .tm7-links a::after { content: '›'; color: var(--basil); font-size: 1.3rem; line-height: 1; }
+  .tm7-links a:hover { color: var(--basil); }
+
+  .rec-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--ink); }
+  .rec-list li { padding: 1.4rem 1.25rem 1.25rem 0; border-right: 1px solid var(--line); margin-right: 1.25rem; }
+  .rec-list li:last-child { border-right: 0; margin-right: 0; }
+  .rec-list h3 { font-size: 1.25rem; }
+  .rec-list p { color: var(--ink-soft); font-size: .97rem; margin: 0; }
+  .rec-actions { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; margin-top: 2.5rem; }
+  .rec-ext { font-weight: 700; }
+
+  .paths { background: var(--paper); border-top: 1px solid var(--line); }
+  .path-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-m); overflow: hidden; }
+  .path-grid a { display: grid; gap: .4rem; height: 100%; padding: 1.6rem 1.5rem 1.8rem; background: var(--paper); text-decoration: none; color: var(--ink); transition: background-color .2s; }
+  .path-grid a:hover { background: var(--leaf-soft); }
+  .path-grid span { font-size: .88rem; font-weight: 700; color: var(--basil); }
+  .path-grid strong { font-family: var(--f-display); font-size: 1.35rem; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+
+  .faq-in { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem 4rem; align-items: start; }
+  .faq-in > div:first-child a { font-weight: 700; }
+
+  @media (max-width: 1000px) {
+    .rec-list { grid-template-columns: repeat(2, 1fr); }
+    .rec-list li { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line); padding-right: 1.25rem; }
+  }
+  @media (max-width: 860px) {
+    .hero-in, .camp-in, .tm7-grid, .faq-in { grid-template-columns: 1fr; }
+    .hero-visual { min-height: 0; max-width: 360px; justify-self: center; width: 100%; padding: 1rem 0 0; }
+    .specs li { font-size: .8rem; }
+    .assure { grid-template-columns: 1fr; }
+    .path-grid { grid-template-columns: 1fr; }
+    .spec-table div { grid-template-columns: 1fr; gap: .2rem; }
+  }
+  @media (max-width: 560px) { .rec-list { grid-template-columns: 1fr; } .hero-visual { max-width: 320px; } }
+</style>

@@ -1,0 +1,251 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CodeTape from '../components/CodeTape.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import Closing from '../components/Closing.astro';
+import PriceCard from '../components/PriceCard.astro';
+import pages from '../data/pages.json';
+import { SITE, whatsappUrl } from '../data/site';
+import { CAMPAIGN, campaignActive } from '../data/campaign';
+import { breadcrumb, faqPage, product, ids } from '../lib/schema';
+import tm7 from '../assets/tm7-product.png';
+
+type Block = { t: string; v: any };
+type Page = (typeof pages)[number];
+
+export function getStaticPaths() {
+  return pages.map((p) => ({ params: { slug: p.path.slice(1) }, props: { page: p } }));
+}
+
+const { page } = Astro.props as { page: Page };
+const active = campaignActive();
+const U = SITE.url;
+const url = U + page.path;
+const fmt = (d?: string | null) => (d ? new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d)) : '');
+const slugify = (s: string) => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const sections = page.sections.map((s) => ({ ...s, id: slugify(s.h2) }));
+const isGuide = page.path.startsWith('/rehberler/');
+const crumbs = isGuide ? [{ name: 'Rehberler', path: '/rehberler' }, { name: page.crumb!, path: page.path }] : [{ name: page.crumb!, path: page.path }];
+const byPath = Object.fromEntries(pages.map((p) => [p.path, p]));
+const related = page.related.map((r) => ({ ...r, desc: byPath[r.href]?.description ?? '' }));
+const mentionsNovember = JSON.stringify(page).includes('Kasım');
+const showExpired = !active && mentionsNovember;
+const showProductImg = page.schema === 'Product';
+
+const webPage: any = {
+  '@type': page.schema === 'Person' ? 'ProfilePage' : page.path === '/sik-sorulanlar' ? ['WebPage', 'FAQPage'] : 'WebPage',
+  '@id': `${url}#webpage`,
+  url,
+  name: page.title,
+  description: page.description,
+  inLanguage: 'tr-TR',
+  isPartOf: { '@id': ids.website },
+  breadcrumb: { '@id': `${url}#breadcrumb` },
+  datePublished: page.published,
+  dateModified: page.modified,
+  primaryImageOfPage: `${U}/og.jpg`,
+  speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.short p'] },
+};
+const graph: any[] = [webPage, breadcrumb(page.path, crumbs)];
+if (page.schema === 'Article' || page.schema === 'WebPage') {
+  graph.push({
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: page.h1,
+    description: page.description,
+    abstract: page.short,
+    author: { '@id': ids.person },
+    publisher: { '@id': ids.org },
+    datePublished: page.published,
+    dateModified: page.modified,
+    image: `${U}/og.jpg`,
+    inLanguage: 'tr-TR',
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    about: [{ '@type': 'Thing', name: 'Thermomix TM7' }],
+  });
+}
+if (page.schema === 'Product') {
+  graph.push(product(page.path, { description: page.short ?? page.description, price: active ? CAMPAIGN.price : undefined, validThrough: active ? CAMPAIGN.end : undefined }));
+  webPage.about = { '@id': `${url}#product` };
+}
+if (page.schema === 'Person') { webPage.mainEntity = { '@id': ids.person }; }
+if (page.path === '/thermomix-satin-al') {
+  graph.push({
+    '@type': 'HowTo',
+    '@id': `${url}#howto`,
+    name: 'Thermomix TM7 nasıl satın alınır?',
+    step: (sections[0].blocks.find((b: Block) => b.t === 'ul')?.v ?? []).map((t: string, i: number) => ({ '@type': 'HowToStep', position: i + 1, text: t })),
+  });
+}
+if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
+---
+<Base title={page.title} description={page.description} path={page.path} type="article" published={page.published ?? undefined} modified={page.modified ?? undefined} graph={graph}>
+  <article>
+    <header class="ihero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Sayfa konumu">
+          <ol>
+            <li><a href="/">Ana sayfa</a></li>
+            {isGuide && <li><a href="/rehberler">Rehberler</a></li>}
+            <li aria-current="page">{page.crumb}</li>
+          </ol>
+        </nav>
+        <div class="ihero-grid">
+          <div>
+            <h1>{page.h1}</h1>
+            <p class="intro">{page.intro}</p>
+            <p class="byline">
+              <span>Hazırlayan <a href="/harun-guven" rel="author">{SITE.consultant}</a></span>
+              <span>Son kontrol <time datetime={page.modified}>{fmt(page.modified)}</time></span>
+            </p>
+          </div>
+          <aside class="short" aria-labelledby="short-title">
+            <h2 id="short-title">Kısa yanıt</h2>
+            <p>{page.short}</p>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    {showExpired && (
+      <div class="wrap">
+        <p class="expired" role="note"><b>Bilgi:</b> Bu sayfada anlatılan {CAMPAIGN.name} ({CAMPAIGN.periodLabel}) sona erdi. Bu ayki fiyat ve kampanyayı resmî mağazada görebilir ya da <a href={whatsappUrl('Merhaba, Thermomix TM7 için bu ayki fiyat ve kampanyayı öğrenmek istiyorum.')} target="_blank" rel="noopener">danışmana sorabilirsiniz</a>.</p>
+      </div>
+    )}
+
+    <div class="wrap layout">
+      <div class="body">
+        {sections.length > 1 && (
+          <nav class="toc" aria-label="Bu sayfada">
+            <h2>Bu sayfada</h2>
+            <ol>
+              {sections.map((s) => <li><a href={`#${s.id}`}>{s.h2}</a></li>)}
+              {page.faqs.length > 0 && <li><a href="#sss">Sık sorulanlar</a></li>}
+            </ol>
+          </nav>
+        )}
+
+        {sections.map((s) => (
+          <section id={s.id} class="prose">
+            <h2>{s.h2}</h2>
+            {s.blocks.map((b: Block) =>
+              b.t === 'p' ? <p>{b.v}</p>
+              : b.t === 'ul' ? <ul>{b.v.map((li: string) => <li>{li}</li>)}</ul>
+              : b.t === 'ol' ? <ol>{b.v.map((li: string) => <li>{li}</li>)}</ol>
+              : b.t === 'h3' ? <h3>{b.v}</h3>
+              : null
+            )}
+          </section>
+        ))}
+
+        {page.faqs.length > 0 && (
+          <section id="sss" class="ifaq">
+            <h2>{page.faqTitle ?? 'Sık sorulanlar'}</h2>
+            <Faq items={page.faqs} openFirst={false} />
+          </section>
+        )}
+
+        {page.sources.length > 0 && (
+          <section class="sources">
+            <h2>Kaynaklar ve doğrulama</h2>
+            <p>Ürün, fiyat ve üyelik gibi değişebilen bilgilerde resmî kaynaklar esas alınmıştır. Kesin satın alma koşullarını işlem anında yeniden kontrol edin.</p>
+            <ul>
+              {page.sources.map((s) => (
+                <li><a href={s.href} class={s.href.startsWith('http') ? 'ext' : undefined} target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener' : undefined}>{s.text}</a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      <aside class="rail" data-area="rail">
+        <div class="rail-box">
+          {showProductImg && <Image src={tm7} alt="Thermomix TM7" widths={[240, 400]} sizes="240px" class="rail-img" />}
+          <h2>Siparişte kullanacağınız kod</h2>
+          <CodeTape />
+          <p>Kodu kopyalayın; resmî mağazada sipariş sırasında danışman alanına yazın.</p>
+          <a class="btn btn-primary" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağazaya git</a>
+          <small>Ödeme yalnızca Vorwerk Türkiye’nin resmî mağazasında yapılır.</small>
+        </div>
+        {page.summary === 'campaign' && <PriceCard />}
+        <a class="rail-wa" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" /><span><b>Sorunuz mu var?</b> Danışmana WhatsApp’tan yazın</span></a>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <nav class="related" aria-labelledby="rel-title">
+        <div class="wrap">
+          <h2 id="rel-title">İlgili rehberlerle devam edin</h2>
+          <ul>
+            {related.map((r) => <li><a href={r.href}><strong>{r.label}</strong><span>{r.desc}</span></a></li>)}
+          </ul>
+        </div>
+      </nav>
+    )}
+  </article>
+  <Closing />
+</Base>
+
+<style>
+  .ihero { padding: 2rem 0 clamp(2.5rem, 2rem + 2vw, 4rem); border-bottom: 1px solid var(--line); }
+  .crumbs ol { list-style: none; padding: 0; margin: 0 0 clamp(1.5rem, 1rem + 2vw, 2.75rem); display: flex; flex-wrap: wrap; gap: .4rem; font-size: .92rem; color: var(--ink-mute); }
+  .crumbs li + li::before { content: '/'; margin-right: .4rem; color: #a9b5ae; }
+  .crumbs a { color: var(--ink-soft); }
+  .ihero-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem 4rem; align-items: end; }
+  .ihero h1 { font-size: clamp(2.1rem, 1.3rem + 3vw, 3.6rem); max-width: 20ch; }
+  .intro { font-size: 1.2rem; color: var(--ink-soft); max-width: 58ch; }
+  .byline { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-size: .92rem; color: var(--ink-mute); margin: 1.5rem 0 0; }
+  .byline a { font-weight: 700; }
+  .short { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--leaf); border-radius: var(--r-m); padding: 1.4rem 1.5rem; }
+  .short h2 { font-family: var(--f-body); font-size: .95rem; font-weight: 800; color: var(--basil); letter-spacing: 0; margin-bottom: .5rem; }
+  .short p { margin: 0; font-size: 1.05rem; }
+
+  .expired { margin: 1.5rem 0 0; padding: 1rem 1.25rem; border-radius: var(--r-m); background: var(--saffron-soft); border: 1px solid #f0d9a2; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 3rem 5rem; padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); align-items: start; }
+  .toc { border: 1px solid var(--line); border-radius: var(--r-m); padding: 1.25rem 1.5rem; margin-bottom: 3rem; background: var(--paper); }
+  .toc h2 { font-family: var(--f-body); font-size: .95rem; font-weight: 800; letter-spacing: 0; margin-bottom: .6rem; }
+  .toc ol { margin: 0; padding-left: 1.2em; display: grid; gap: .35rem; }
+  .toc a { color: var(--ink); }
+  .toc a:hover { color: var(--basil); }
+  .prose { max-width: 68ch; margin-bottom: 2.75rem; }
+  .prose h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
+  .prose p, .prose li { color: #2c3631; font-size: 1.08rem; line-height: 1.72; }
+  .prose ul { list-style: none; padding: 0; margin: 1.25rem 0; border-top: 1px solid var(--line); }
+  .prose ul li { padding: .7rem 0 .7rem 1.9rem; border-bottom: 1px solid var(--line); position: relative; }
+  .prose ul li::before { content: ''; position: absolute; left: .2rem; top: 1.05rem; width: 1rem; height: .55rem; border-left: 2px solid var(--basil); border-bottom: 2px solid var(--basil); transform: rotate(-45deg); }
+  .ifaq { margin-top: 3.5rem; max-width: 72ch; }
+  .ifaq h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
+  .sources { margin-top: 3rem; padding: 1.5rem; background: #e7ece8; border-radius: var(--r-m); max-width: 72ch; font-size: .95rem; }
+  .sources h2 { font-family: var(--f-body); font-size: 1rem; font-weight: 800; letter-spacing: 0; }
+  .sources p { color: var(--ink-soft); }
+  .sources ul { margin: 0; padding-left: 1.1em; }
+
+  .rail { position: sticky; top: calc(var(--header-h) + 1.5rem); display: grid; gap: 1rem; }
+  .rail-box { display: grid; gap: .9rem; justify-items: start; padding: 1.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-l); }
+  .rail-box h2 { font-family: var(--f-body); font-size: 1rem; font-weight: 800; letter-spacing: 0; margin: 0; }
+  .rail-box :global(.tape) { --tape-size: 1.7rem; }
+  .rail-box p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+  .rail-box .btn { width: 100%; }
+  .rail-box small { color: var(--ink-mute); font-size: .82rem; }
+  .rail-img { width: 150px; justify-self: center; margin-bottom: .25rem; }
+  .rail-wa { display: flex; gap: .75rem; align-items: center; padding: 1rem 1.25rem; border-radius: var(--r-m); background: var(--leaf-soft); color: var(--ink); text-decoration: none; font-size: .95rem; }
+  .rail-wa :global(svg) { width: 1.6rem; height: 1.6rem; color: var(--basil); flex: none; }
+  .rail-wa:hover { background: #cdeed7; color: var(--ink); }
+
+  .related { padding-block: clamp(3rem, 2.5rem + 2vw, 4.5rem); border-top: 1px solid var(--line); }
+  .related h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); margin-bottom: 1.5rem; }
+  .related ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .related a { display: grid; gap: .5rem; height: 100%; padding: 1.4rem 1.5rem; border-radius: var(--r-m); background: var(--paper); border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: border-color .2s; }
+  .related a:hover { border-color: var(--basil); }
+  .related strong { font-family: var(--f-display); font-size: 1.3rem; font-weight: 600; letter-spacing: -.01em; }
+  .related span { color: var(--ink-soft); font-size: .93rem; }
+
+  @media (max-width: 960px) {
+    .ihero-grid, .layout { grid-template-columns: 1fr; }
+    .rail { position: static; }
+    .related ul { grid-template-columns: 1fr; }
+  }
+</style>
