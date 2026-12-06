@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import CodeTape from './CodeTape.astro';
+import { SITE, whatsappUrl } from '../data/site';
+import { CAMPAIGN } from '../data/campaign';
+import campImg from '../assets/aralik-kampanyasi.jpg';
+interface Props { heading?: 'h2' | 'h3' }
+const { heading = 'h2' } = Astro.props;
+const H = heading;
+const monthly = Math.round(CAMPAIGN.price / 6).toLocaleString('tr-TR');
+---
+<div class="cb" data-area="campaign">
+  <div class="cb-head">
+    <div>
+      <span class="cb-tag"><span class="dot" aria-hidden="true"></span>{CAMPAIGN.periodLabel}, resmî Vorwerk kampanyası</span>
+      <H id="camp-h" class="cb-title">{CAMPAIGN.name}</H>
+    </div>
+    <div class="cd" data-end={CAMPAIGN.end} role="timer" aria-label="Kampanyanın bitmesine kalan süre">
+      <div><b data-u="d">--</b><span>gün</span></div>
+      <div><b data-u="h">--</b><span>saat</span></div>
+      <div><b data-u="m">--</b><span>dakika</span></div>
+      <div><b data-u="s">--</b><span>saniye</span></div>
+    </div>
+  </div>
+
+  <div class="cb-grid">
+    <figure class="cb-img">
+      <Image src={campImg} alt={CAMPAIGN.imageAlt} widths={[420, 640, 1080]} sizes="(max-width: 1000px) 90vw, 380px" />
+    </figure>
+
+    <div class="cb-receipt">
+      <h4>Ne alıyorsunuz?</h4>
+      <ul>
+        <li><span><b>Thermomix TM7</b><small>{CAMPAIGN.installments}</small></span><strong>{CAMPAIGN.priceLabel}</strong></li>
+        <li class="hl"><span><b>Termal Servis Kâsesi + 3 yıl uzatılmış garanti</b><small>Kupon koduyla</small></span><strong><s>{CAMPAIGN.offer.was}</s>{CAMPAIGN.offer.now}</strong></li>
+        <li><span><b>Cookidoo® 3 aylık üyelik</b><small>Daha önce yıllık abonelik almamış hesaplar</small></span><strong class="free">Ücretsiz</strong></li>
+      </ul>
+      <div class="cb-sum">
+        <div><small>Kuponla avantaj</small><b>11.790 TL</b></div>
+        <div><small>Aylık taksit</small><b>6 × ≈{monthly} TL</b></div>
+      </div>
+      <p class="cb-note">Taksit tutarı yaklaşıktır; kesin tutarı resmî ödeme ekranında görürsünüz.</p>
+    </div>
+
+    <div class="cb-steps">
+      <h4>Nasıl yararlanırsınız?</h4>
+      <ol>
+        <li>
+          <b>Bir tanıtıma katılın</b>
+          <p>Kampanya, satın almadan önce bir Thermomix tanıtımına katılanlar için geçerli.</p>
+          <a href={whatsappUrl('Merhaba, Aralık kampanyası için Thermomix TM7 tanıtımı planlamak istiyorum.')} target="_blank" rel="noopener" class="cb-link"><Icon name="whatsapp" />Tanıtım planlayın</a>
+        </li>
+        <li>
+          <b>Siparişte danışmanı belirtin</b>
+          <p>Resmî mağazada danışman alanına kodu yazın. Bu adım kampanya koşulu.</p>
+          <CodeTape size="sm" />
+        </li>
+        <li>
+          <b>Kuponu kullanın</b>
+          <p>Kâse ve 3 yıl garanti, kupon koduyla {CAMPAIGN.offer.now}.</p>
+        </li>
+      </ol>
+      <a class="btn btn-go cb-buy" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağazada satın al</a>
+    </div>
+  </div>
+
+  <details class="cb-terms">
+    <summary>Kampanya koşullarının tamamı <span>2.500 adet TM7 ile sınırlı, başka kampanyalarla birleşmez</span></summary>
+    <ol>{CAMPAIGN.conditions.map((c) => <li>{c}</li>)}</ol>
+    <p>{CAMPAIGN.terms}</p>
+  </details>
+</div>
+
+<style>
+  .cb { background: #fff; border-radius: 40px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 60px 100px -60px rgb(27 30 29 / .45); }
+  .cb-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 2rem; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem) clamp(1.5rem, 1rem + 2.5vw, 3rem); background: var(--graphite); color: #fff; position: relative; overflow: hidden; }
+  .cb-head::after { content: ''; position: absolute; right: -10%; top: -120%; width: 50%; aspect-ratio: 1; background: radial-gradient(closest-side, rgb(232 71 46 / .35), transparent); pointer-events: none; }
+  .cb-tag { display: inline-flex; align-items: center; gap: .5rem; font-size: .88rem; color: #ffb5a8; font-weight: 600; margin-bottom: .5rem; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tomato); animation: ping 2s infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(232 71 46 / .6); } 70%, 100% { box-shadow: 0 0 0 8px rgb(232 71 46 / 0); } }
+  .cb-title { color: #fff; margin: 0; font-size: var(--t-xl); letter-spacing: -.045em; line-height: 1; }
+  .cd { display: flex; gap: .5rem; position: relative; z-index: 1; }
+  .cd div { display: grid; justify-items: center; min-width: 68px; padding: .65rem .5rem; border-radius: 16px; background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .1); }
+  .cd b { font-size: 1.9rem; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .cd span { font-size: .72rem; color: #a9b4ae; margin-top: .3rem; }
+
+  .cb-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; }
+  .cb-grid > * { padding: clamp(1.5rem, 1rem + 1.5vw, 2.25rem); }
+  .cb-grid > * + * { border-left: 1px solid var(--line); }
+  .cb-img { margin: 0; background: var(--mist); display: grid; place-items: center; }
+  .cb-img :global(img) { width: 100%; border-radius: 20px; box-shadow: 0 30px 40px -24px rgb(27 30 29 / .5); transform: rotate(-2deg); transition: transform .4s; }
+  .cb-img:hover :global(img) { transform: rotate(0); }
+  h4 { font-size: .9rem; font-weight: 650; color: var(--ink-3); margin: 0 0 1rem; }
+  .cb-receipt ul { list-style: none; margin: 0; padding: 0; border-top: 2px dashed var(--line); }
+  .cb-receipt li { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1rem 0; border-bottom: 2px dashed var(--line); }
+  .cb-receipt li span { display: grid; gap: .15rem; }
+  .cb-receipt li b { font-weight: 650; line-height: 1.3; }
+  .cb-receipt li small { color: var(--ink-3); font-size: .85rem; }
+  .cb-receipt li strong { font-size: 1.15rem; white-space: nowrap; display: grid; justify-items: end; }
+  .cb-receipt li s { color: var(--ink-3); font-size: .85rem; font-weight: 500; }
+  .cb-receipt li.hl strong { color: var(--tomato); font-size: 1.5rem; }
+  .free { color: var(--green-d); }
+  .cb-sum { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1.1rem; }
+  .cb-sum div { padding: .9rem 1rem; border-radius: 16px; background: var(--mist); display: grid; gap: .1rem; }
+  .cb-sum div:first-child { background: var(--tomato-l); }
+  .cb-sum small { color: var(--ink-3); font-size: .8rem; }
+  .cb-sum b { font-size: clamp(1.05rem, .9rem + .5vw, 1.3rem); letter-spacing: -.02em; white-space: nowrap; }
+  .cb-note { font-size: .8rem; color: var(--ink-3); margin: .75rem 0 0; }
+
+  .cb-steps ol { list-style: none; margin: 0 0 1.5rem; padding: 0; counter-reset: s; display: grid; gap: 1.1rem; }
+  .cb-steps li { counter-increment: s; position: relative; padding-left: 2.6rem; }
+  .cb-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .85rem; background: var(--graphite); color: var(--glow); }
+  .cb-steps li:not(:last-child)::after { content: ''; position: absolute; left: 13px; top: 32px; bottom: -1rem; width: 2px; background: var(--line); }
+  .cb-steps li b { display: block; margin-bottom: .2rem; }
+  .cb-steps li p { color: var(--ink-2); font-size: .92rem; margin: 0 0 .55rem; }
+  .cb-link { display: inline-flex; align-items: center; gap: .4rem; font-weight: 650; font-size: .92rem; color: var(--green-d); }
+  .cb-link :global(svg) { width: 18px; height: 18px; }
+  .cb-buy { width: 100%; }
+
+  .cb-terms { border-top: 1px solid var(--line); padding: 1.1rem clamp(1.5rem, 1rem + 2.5vw, 3rem); font-size: .92rem; color: var(--ink-2); }
+  .cb-terms summary { cursor: pointer; font-weight: 650; color: var(--ink); display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; }
+  .cb-terms summary span { font-weight: 500; color: var(--ink-3); font-size: .85rem; }
+  .cb-terms ol { padding-left: 1.2em; margin: 1rem 0; display: grid; gap: .35rem; }
+  .cb-terms p { font-size: .82rem; color: var(--ink-3); margin: 0; }
+
+  @media (max-width: 1000px) {
+    .cb-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .cb-img { grid-column: 1 / -1; border-bottom: 1px solid var(--line); }
+    .cb-img :global(img) { max-width: 360px; }
+    .cb-grid > .cb-receipt { border-left: 0; }
+  }
+  @media (max-width: 680px) {
+    .cb { border-radius: 28px; }
+    .cb-grid { grid-template-columns: minmax(0, 1fr); }
+    .cb-grid > * + * { border-left: 0; border-top: 1px solid var(--line); }
+    .cd div { min-width: 0; flex: 1; }
+    .cd { width: 100%; }
+    .cd b { font-size: 1.5rem; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.cd[data-end]').forEach((el) => {
+    const end = new Date(el.dataset.end + 'T23:59:59+03:00').getTime();
+    const u = (k: string) => el.querySelector<HTMLElement>(`[data-u="${k}"]`);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const tick = () => {
+      let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      const d = Math.floor(s / 86400); s %= 86400;
+      const h = Math.floor(s / 3600); s %= 3600;
+      const m = Math.floor(s / 60); s %= 60;
+      u('d')!.textContent = String(d); u('h')!.textContent = pad(h); u('m')!.textContent = pad(m); u('s')!.textContent = pad(s);
+    };
+    tick(); setInterval(tick, 1000);
+  });
+</script>

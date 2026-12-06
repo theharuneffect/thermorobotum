@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import { whatsappUrl } from '../data/site';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<div class:list={['book', compact && 'book-c']}>
+  <div class="book-art" aria-hidden="true">
+    <div class="cover"><span class="c-dot"></span><b>Tarif<br />Kitabı</b><small>thermorobotum</small><i></i></div>
+    <div class="pages"></div>
+  </div>
+  <div class="book-t">
+    <span class="book-tag">Yakında</span>
+    <h3>Thermorobotum Tarif Kitabı geliyor.</h3>
+    <p>Cookidoo’da bulamayacağınız, TM7 ayarlarıyla yazılmış tarifler tek kitapta. Online tarif paketlerimiz de yakında satışta.</p>
+    <a class="btn btn-go" href={whatsappUrl('Merhaba, Thermorobotum Tarif Kitabı ve online tarif paketleri çıktığında haber almak istiyorum.')} target="_blank" rel="noopener"><Icon name="whatsapp" />Çıkınca haber verin</a>
+  </div>
+</div>
+
+<style>
+  .book { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); border-radius: 40px; background: linear-gradient(135deg, var(--green-l), #fff 70%); border: 1px solid var(--line); overflow: hidden; }
+  .book-art { position: relative; justify-self: center; width: min(100%, 260px); aspect-ratio: .78; perspective: 900px; }
+  .cover { position: absolute; inset: 0; border-radius: 6px 18px 18px 6px; background: linear-gradient(135deg, #1e2120, #0d0f0e); color: #fff; padding: 1.4rem 1.3rem; display: grid; align-content: space-between; transform: rotateY(-18deg) rotateZ(-3deg); transform-origin: left center; box-shadow: 20px 30px 50px -20px rgb(0 0 0 / .55), inset 6px 0 0 #000; z-index: 2; transition: transform .5s; }
+  .book:hover .cover { transform: rotateY(-8deg) rotateZ(-1deg); }
+  .cover b { font-size: 2rem; line-height: 1; letter-spacing: -.04em; }
+  .cover small { color: var(--glow); font-weight: 650; }
+  .c-dot { width: 46px; height: 46px; border-radius: 50%; background: conic-gradient(var(--tomato) 0 70%, #2f3532 0); box-shadow: inset 0 0 0 9px #1e2120; }
+  .cover i { position: absolute; left: 1.3rem; right: 1.3rem; bottom: 4.2rem; height: 3px; border-radius: 3px; background: var(--glow); box-shadow: 0 0 10px var(--glow); }
+  .pages { position: absolute; inset: 4% -4% 4% 8%; border-radius: 4px 14px 14px 4px; background: repeating-linear-gradient(180deg, #fff 0 3px, #e9ece9 3px 4px); transform: rotateZ(-1deg); box-shadow: 10px 20px 30px -20px rgb(0 0 0 / .4); }
+  .book-tag { display: inline-block; font-size: .82rem; font-weight: 700; color: #fff; background: var(--tomato); padding: .3rem .75rem; border-radius: 999px; margin-bottom: 1rem; }
+  .book-t h3 { font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.5rem); letter-spacing: -.035em; }
+  .book-t p { color: var(--ink-2); font-size: 1.05rem; max-width: 50ch; }
+  .book-c { grid-template-columns: 160px minmax(0, 1fr); padding: 1.75rem; border-radius: 28px; }
+  .book-c .book-t h3 { font-size: 1.5rem; }
+  @media (max-width: 700px) { .book, .book-c { grid-template-columns: minmax(0, 1fr); } .book-art { width: 180px; } }
+</style>

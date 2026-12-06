@@ -1455,10 +1455,84 @@
   "h1": "Pişirme modlarını isim listesi olarak değil, mutfak ihtiyacınıza göre keşfedin.",
   "intro": "TM7’nin 20’den fazla modu farklı hazırlık ve pişirme adımlarını yönetir. Kullanılabilir modlar yazılım sürümüne ve ülkeye göre değişebileceği için cihaz ekranındaki güncel liste esas alınmalıdır.",
   "published": "2026-09-14",
-  "modified": "2026-09-14",
-  "short": "Modları beş pratik grupta düşünebilirsiniz: hazırlık, hamur ve karışım, kontrollü pişirme, buharda pişirme ve temizlik destekleri.",
+  "modified": "2026-12-06",
+  "short": "Thermomix TM7’de 20’den fazla mod vardır: Manuel, Esmerleştirme, Sabit (açık) pişirme, Buharda pişirme, Hamur, Vakumda pişirme, Fermantasyon, Yavaş pişirme, Pirinç pişirici, Koyulaştırma, Yumurta haşlama, Su ısıtıcı, Isıtma, Turbo ve Ön temizlik.",
   "summary": "code",
   "sections": [
+   {
+    "h2": "TM7’deki tüm modlar tek tabloda",
+    "blocks": [
+     {
+      "t": "p",
+      "v": "Vorwerk’in resmî destek sayfası TM7 için 20’den fazla mod listeler. Esmerleştirme ve Sabit pişirme TM7 ile gelen yeniliklerdir. Mod listesi yazılım güncellemeleri ve ülkeye göre değişebilir."
+     },
+     {
+      "t": "table",
+      "v": [
+       [
+        "Mod",
+        "Ne yapar?"
+       ],
+       [
+        "Manuel",
+        "Süre, sıcaklık ve hızı siz seçersiniz; 120 °C’ye kadar."
+       ],
+       [
+        "Esmerleştirme",
+        "160 °C’ye kadar kızartma; iki farklı tür, en fazla 100 ml yağ."
+       ],
+       [
+        "Sabit (açık) pişirme",
+        "Kapak açık, bıçak dönmeden 100 °C’ye kadar pişirme."
+       ],
+       [
+        "Buharda pişirme",
+        "Varoma ile katmanlı pişirme; alan TM6’ya göre %40 daha geniş."
+       ],
+       [
+        "Hamur",
+        "Aralıklı yoğurma hareketiyle ekmek ve pizza hamuru."
+       ],
+       [
+        "Vakumda pişirme (sous-vide)",
+        "40–85 °C arasında, 12 saate kadar sabit sıcaklık."
+       ],
+       [
+        "Fermantasyon",
+        "Yoğurt yapımı ve hamur mayalama için sabit ortam."
+       ],
+       [
+        "Yavaş pişirme",
+        "Düşük sıcaklıkta uzun süre; et yemekleri ve güveçler."
+       ],
+       [
+        "Pirinç pişirici",
+        "Pişirme sepetinde tane tane pilav (sepet 1,4 litre)."
+       ],
+       [
+        "Koyulaştırma",
+        "Muhallebi ve soslar için ısıtırken sürekli karıştırma."
+       ],
+       [
+        "Yumurta haşlama ve su ısıtıcı",
+        "Haşlama derecesini seçme; suyu istenen sıcaklığa getirme."
+       ],
+       [
+        "Isıtma",
+        "Hazır yemeği nazikçe ısıtma."
+       ],
+       [
+        "Turbo",
+        "En yüksek devirde kısa darbelerle doğrama."
+       ],
+       [
+        "Ön temizlik",
+        "Kabı ısı ve hareketle önceden temizleme."
+       ]
+      ]
+     }
+    ]
+   },
    {
     "h2": "Hazırlık işlemleri",
     "blocks": [
@@ -1512,11 +1586,23 @@
   ],
   "sources": [
    {
+    "text": "Vorwerk Global Destek · TM7’de hangi modlar var?",
+    "href": "https://globalsupport.vorwerk.com/hc/en-us/articles/18508467938972-What-modes-are-available-on-the-new-Thermomix-TM7"
+   },
+   {
+    "text": "Vorwerk · Thermomix TM7 bilgi föyü",
+    "href": "https://www.vorwerk-group.com/de/tm7/factsheet/Thermomix_TM7_Factsheet_DE.pdf"
+   },
+   {
     "text": "Vorwerk Türkiye · Thermomix TM7",
     "href": "https://thermomix.vorwerk.com.tr/tr/c/home/urunler/thermomix/tm7"
    }
   ],
   "related": [
+   {
+    "href": "/ozel-tarifler",
+    "label": "Özel Tarifler"
+   },
    {
     "href": "/thermomix-tm7-ozellikleri",
     "label": "TM7 Özellikleri"
@@ -1524,10 +1610,6 @@
    {
     "href": "/cookidoo",
     "label": "Cookidoo"
-   },
-   {
-    "href": "/thermomix-demo",
-    "label": "Thermomix Tanıtım Evi"
    }
   ],
   "schema": "Article"
@@ -1540,10 +1622,72 @@
   "h1": "Thermomix TM7 özelliklerini günlük kullanım karşılıklarıyla inceleyin.",
   "intro": "Teknik özellikler ancak mutfakta neyi değiştirdiği anlaşıldığında anlamlıdır. Bu rehber, TM7’nin öne çıkan özelliklerini karar vermenizi kolaylaştıracak kullanım örnekleriyle açıklar.",
   "published": "2026-09-14",
-  "modified": "2026-09-14",
-  "short": "TM7; 10 inç çoklu dokunmatik ekran, 2,2 litrelik karıştırma kabı, yalıtımlı dış yüzey, 20’den fazla mod ve genişletilmiş Varoma alanı sunar.",
+  "modified": "2026-12-06",
+  "short": "TM7; 10 inç çoklu dokunmatik ekran, 2,2 litrelik yalıtımlı kap, 500 W motor (40–10.700 dev/dk), 1.000 W ısıtma ve en yüksek 160 °C, 3 kg’a kadar entegre tartı, Wi-Fi ve Bluetooth ile 20’den fazla mod sunar.",
   "summary": "campaign",
   "sections": [
+   {
+    "h2": "Thermomix TM7 teknik özellikleri",
+    "blocks": [
+     {
+      "t": "p",
+      "v": "Aşağıdaki değerler Vorwerk’in TM7 bilgi föyü, resmî destek sayfaları ve Vorwerk Türkiye kaynaklarından derlenmiştir. Güvenlik nedeniyle 6,5 ve üzeri hızlarda ısıtma çalışmaz."
+     },
+     {
+      "t": "table",
+      "v": [
+       [
+        "Özellik",
+        "Thermomix TM7"
+       ],
+       [
+        "Ekran",
+        "10 inç çoklu dokunmatik"
+       ],
+       [
+        "Motor",
+        "500 W, bakım gerektirmeyen Vorwerk motoru"
+       ],
+       [
+        "Devir",
+        "40–10.700 dev/dk; ters dönüş ve yumuşak karıştırma"
+       ],
+       [
+        "Isıtma",
+        "1.000 W; en yüksek 160 °C"
+       ],
+       [
+        "Kapak kilitsizken",
+        "Hız 2’ye kadar en fazla 120 °C"
+       ],
+       [
+        "Sabit pişirme",
+        "Kapak açık, en fazla 100 °C"
+       ],
+       [
+        "Karıştırma kabı",
+        "2,2 litre, yalıtımlı dış yüzey"
+       ],
+       [
+        "Pişirme sepeti",
+        "1,4 litre (yaklaşık 350 g pirinç)"
+       ],
+       [
+        "Tartı",
+        "1–3.000 g"
+       ],
+       [
+        "Bağlantı",
+        "Wi‑Fi ve Bluetooth®"
+       ],
+       [
+        "Tarifler",
+        "Cookidoo®’da 100.000’den fazla rehberli tarif"
+       ]
+      ]
+     }
+    ]
+   },
    {
     "h2": "Ekran ve rehberli pişirme",
     "blocks": [
@@ -1593,9 +1737,25 @@
    {
     "q": "TM7 kaç moda sahip?",
     "a": "Vorwerk Türkiye, TM7’de 20’den fazla pişirme modu bulunduğunu belirtir; kullanılabilir modlar yazılım ve ülkeye göre değişebilir."
+   },
+   {
+    "q": "TM7 en fazla kaç dereceye çıkar?",
+    "a": "TM7, esmerleştirme gibi yüksek sıcaklık modlarında 160 °C’ye kadar ısınır. Sabit (açık) pişirme modunda üst sınır 100 °C’dir."
+   },
+   {
+    "q": "TM7’nin motor gücü ne kadar?",
+    "a": "TM7’de 500 W nominal güçte, bakım gerektirmeyen bir Vorwerk motoru vardır; devir aralığı 40–10.700 dev/dk’dır."
    }
   ],
   "sources": [
+   {
+    "text": "Vorwerk · Thermomix TM7 bilgi föyü",
+    "href": "https://www.vorwerk-group.com/de/tm7/factsheet/Thermomix_TM7_Factsheet_DE.pdf"
+   },
+   {
+    "text": "Vorwerk Global Destek · TM7 sıcaklık ve ısıtma",
+    "href": "https://globalsupport.vorwerk.com/hc/en-us/articles/22782044570780-Questions-about-TM7-Temperatures-and-Heating"
+   },
    {
     "text": "Vorwerk Türkiye · Thermomix TM7 özellikleri",
     "href": "https://thermomix.vorwerk.com.tr/tr/c/home/urunler/thermomix/tm7"
@@ -1625,7 +1785,7 @@
   "h1": "Thermomix TM7’yi satın almadan önce yakından tanıyın.",
   "intro": "Thermomix TM7; hazırlık, pişirme ve tarif takibini tek cihazda birleştiren yeni nesil bir mutfak yardımcısıdır. Bu sayfa, ürünün ne sunduğunu ve günlük düzeninize nasıl uyabileceğini anlamanız için hazırlandı.",
   "published": "2026-09-14",
-  "modified": "2026-09-14",
+  "modified": "2026-12-06",
   "short": "TM7; 10 inç dokunmatik ekranı, 2,2 litrelik karıştırma kabı, 20’den fazla modu ve Cookidoo® üzerindeki rehberli tariflerle mutfak işlerini tek akışta toplar.",
   "summary": "campaign",
   "sections": [

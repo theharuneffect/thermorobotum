@@ -21,9 +21,17 @@ const {
         </div>
       </div>
       <div class="closing-code">
-        <span>Siparişte kullanacağınız kod</span>
+        <svg class="cl-ring" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="92" class="r-track" />
+          <circle cx="100" cy="100" r="92" class="r-fill" pathLength="100" />
+        </svg>
+        <ol class="cl-steps">
+          <li><b>Kopyalayın</b></li>
+          <li><b>Mağazaya geçin</b></li>
+          <li><b>Danışman alanına yapıştırın</b></li>
+        </ol>
         <CodeTape size="lg" />
-        <small>Danışman alanına yapıştırın. Kod ücretsizdir, indirim kuponu değildir.</small>
+        <small>Kod ücretsizdir, indirim kuponu değildir. Kampanyalarda “danışmanı belirtme” koşulunu karşılar.</small>
       </div>
     </div>
   </div>
@@ -39,7 +47,15 @@ const {
   .btn-big { min-height: 56px; padding-inline: 1.5rem; }
   .btn-ghost-dark { background: transparent; color: #fff; border-color: #3a403d; }
   .btn-ghost-dark:hover { border-color: #fff; color: #fff; }
-  .closing-code { display: grid; gap: .9rem; justify-items: start; padding: 1.75rem; border-radius: 28px; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .1); }
+  .closing-code { position: relative; overflow: hidden; display: grid; gap: 1rem; justify-items: start; padding: 1.75rem; border-radius: 28px; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .1); isolation: isolate; }
+  .cl-ring { position: absolute; right: -60px; top: -60px; width: 220px; z-index: -1; transform: rotate(-90deg); }
+  .r-track { fill: none; stroke: #2a2e2c; stroke-width: 10; }
+  .r-fill { fill: none; stroke: var(--tomato); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: ring 6s cubic-bezier(.4,0,.2,1) infinite; }
+  @keyframes ring { 0% { stroke-dashoffset: 100; } 60%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+  .cl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; counter-reset: c; }
+  .cl-steps li { counter-increment: c; display: flex; align-items: center; gap: .6rem; color: #fff; font-size: .95rem; }
+  .cl-steps li::before { content: counter(c); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #2a2e2c; color: var(--glow); font-size: .78rem; font-weight: 700; flex: none; }
+  .cl-steps b { font-weight: 600; }
   .closing-code span { font-weight: 650; color: #fff; }
   .closing-code small { color: #8f9b95; font-size: .88rem; }
   .closing-code :global(.code) { background: #000; }

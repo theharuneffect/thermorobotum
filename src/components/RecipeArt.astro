@@ -1,0 +1,25 @@
+---
+// Tarif görseli: TM7 dünyasına uygun, tabak ve malzeme çizimi (fotoğraf yerine).
+interface Props { colors: [string, string, string]; bg?: string; size?: 'sm' | 'lg' }
+const { colors, bg = '#f2f4f2', size = 'sm' } = Astro.props;
+---
+<div class:list={['art', size === 'lg' && 'art-lg']} style={`--c1:${colors[0]};--c2:${colors[1]};--c3:${colors[2]};--bg:${bg}`} aria-hidden="true">
+  <span class="a-plate"><span class="a-food"></span><span class="a-g1"></span><span class="a-g2"></span><span class="a-g3"></span></span>
+  <span class="a-leaf"></span>
+  <span class="a-spoon"></span>
+</div>
+
+<style>
+  .art { position: relative; aspect-ratio: 1.25; border-radius: 24px; background: var(--bg); overflow: hidden; isolation: isolate; }
+  .art::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 70% 20%, rgb(255 255 255 / .7), transparent 50%); z-index: -1; }
+  .a-plate { position: absolute; width: 62%; aspect-ratio: 1; left: 19%; top: 10%; border-radius: 50%; background: #fff; box-shadow: 0 24px 34px -16px rgb(0 0 0 / .35), inset 0 0 0 10px #f5f6f5; }
+  .a-food { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--c2), var(--c1) 70%); box-shadow: inset 0 -6px 12px rgb(0 0 0 / .15); }
+  .a-g1, .a-g2, .a-g3 { position: absolute; border-radius: 50%; }
+  .a-g1 { width: 16%; aspect-ratio: 1; left: 30%; top: 28%; background: var(--c3); box-shadow: 0 2px 4px rgb(0 0 0 / .15); }
+  .a-g2 { width: 11%; aspect-ratio: 1; right: 28%; top: 36%; background: var(--c3); opacity: .9; }
+  .a-g3 { width: 9%; aspect-ratio: 1; left: 46%; bottom: 28%; background: #fff; opacity: .85; }
+  .a-leaf { position: absolute; width: 14%; aspect-ratio: 1; right: 14%; bottom: 14%; background: #12a150; border-radius: 0 60% 0 60%; transform: rotate(20deg); box-shadow: -18px 10px 0 -4px #2bd25f; }
+  .a-spoon { position: absolute; width: 5%; height: 44%; left: 9%; top: 30%; border-radius: 99px; background: linear-gradient(#1e2120, #3a3f3c); transform: rotate(-12deg); }
+  .a-spoon::before { content: ''; position: absolute; left: 50%; top: -18%; width: 220%; aspect-ratio: .7; translate: -50% 0; border-radius: 50%; background: #2a2e2c; }
+  .art-lg { border-radius: 36px; }
+</style>

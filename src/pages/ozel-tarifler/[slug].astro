@@ -1,0 +1,317 @@
+---
+import Base from '../../layouts/Base.astro';
+import RecipeArt from '../../components/RecipeArt.astro';
+import BookSoon from '../../components/BookSoon.astro';
+import CodeTape from '../../components/CodeTape.astro';
+import Icon from '../../components/Icon.astro';
+import { RECIPES, CATS, type Recipe } from '../../data/recipes';
+import { SITE } from '../../data/site';
+import { breadcrumb, ids } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return RECIPES.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: Recipe };
+const cat = CATS[r.cat];
+const path = `/ozel-tarifler/${r.slug}`;
+const url = SITE.url + path;
+const fmt = (q?: number) => {
+  if (q === undefined) return '';
+  const frac: Record<string, string> = { '0.5': '½', '0.25': '¼', '0.75': '¾' };
+  const whole = Math.floor(q); const rest = +(q - whole).toFixed(2);
+  if (frac[String(rest)]) return (whole ? whole + ' ' : '') + frac[String(rest)];
+  return (Math.round(q * 10) / 10).toLocaleString('tr-TR');
+};
+const line = (i: { q?: number; u?: string; n: string }) => [fmt(i.q), i.u, i.n].filter(Boolean).join(' ');
+const related = RECIPES.filter((x) => x.cat === r.cat && x.slug !== r.slug);
+const setText = (s: NonNullable<Recipe['steps'][number]['s']>) => [s.mode, s.time, s.temp, s.speed && `hız ${s.speed}`, s.rev && 'ters dönüş'].filter(Boolean).join(', ');
+
+const graph = [
+  { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: `${r.title} | Thermomix TM7 Tarifi`, inLanguage: 'tr-TR', isPartOf: { '@id': ids.website }, breadcrumb: { '@id': `${url}#breadcrumb` } },
+  breadcrumb(path, [{ name: 'Özel Tarifler', path: '/ozel-tarifler' }, { name: r.title, path }]),
+  {
+    '@type': 'Recipe',
+    '@id': `${url}#recipe`,
+    name: r.title,
+    description: r.desc,
+    image: [`${SITE.url}/og.jpg`],
+    author: { '@id': ids.person },
+    publisher: { '@id': ids.org },
+    datePublished: '2026-12-06',
+    prepTime: `PT${r.active}M`,
+    cookTime: `PT${Math.max(0, r.total - r.active)}M`,
+    totalTime: `PT${r.total}M`,
+    recipeYield: `${r.serves} ${r.servesLabel}`,
+    recipeCategory: cat.t,
+    recipeCuisine: 'Türk mutfağı',
+    keywords: [...r.keywords, 'Thermomix TM7', 'Thermomix tarifi'].join(', '),
+    tool: ['Thermomix TM7', ...r.modes],
+    recipeIngredient: r.ingredients.flatMap((g) => g.items.map(line)),
+    recipeInstructions: r.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s.s ? `${s.t} (${setText(s.s)})` : s.t, url: `${url}#adim-${i + 1}` })),
+    ...(r.protein ? { nutrition: { '@type': 'NutritionInformation', proteinContent: r.protein.replace(/^.*?yaklaşık /, '') } } : {}),
+  },
+];
+---
+<Base title={`${r.title} | Thermomix TM7 Tarifi`} description={`${r.desc} Thermomix TM7 ayarlarıyla, ${r.total} dakikada.`} path={path} type="article" graph={graph}>
+  <article>
+    <header class="rp-hero" style={`--bg:${cat.bg};--ink2:${cat.ink}`}>
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Sayfa konumu">
+          <a href="/">Ana sayfa</a><span>›</span><a href="/ozel-tarifler">Özel Tarifler</a><span>›</span><a href={`/ozel-tarifler#${r.cat}`}>{cat.t}</a>
+        </nav>
+        <div class="rp-grid">
+          <div>
+            <span class="rp-cat">{cat.t}</span>
+            <h1>{r.title}</h1>
+            <p class="lead">{r.desc}</p>
+            <dl class="rp-meta">
+              <div><dt>Toplam</dt><dd>{r.total} dk</dd></div>
+              <div><dt>Aktif</dt><dd>{r.active} dk</dd></div>
+              <div><dt>Porsiyon</dt><dd>{r.serves} {r.servesLabel}</dd></div>
+              <div><dt>Zorluk</dt><dd>{r.level}</dd></div>
+            </dl>
+            <div class="rp-modes"><span>TM7 modları</span>{r.modes.map((m) => <a href="/thermomix-tm7-modlari">{m}</a>)}</div>
+            {r.protein && <p class="rp-prot"><Icon name="leaf" />{r.protein}</p>}
+            <button type="button" class="btn btn-dark rp-cook" data-cook-open><Icon name="arrow" />Pişirme modunu başlat</button>
+          </div>
+          <RecipeArt colors={r.colors} bg="#ffffff" size="lg" />
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap rp-body">
+      <aside class="ing" data-ing data-base={r.serves}>
+        <div class="ing-head">
+          <h2>Malzemeler</h2>
+          <div class="stepper" role="group" aria-label="Porsiyon sayısı">
+            <button type="button" data-d="-1" aria-label="Porsiyonu azalt">−</button>
+            <output data-n aria-live="polite">{r.serves}</output>
+            <button type="button" data-d="1" aria-label="Porsiyonu artır">+</button>
+          </div>
+        </div>
+        <p class="ing-sub"><span data-n2>{r.serves}</span> {r.servesLabel} için</p>
+        {r.ingredients.map((g) => (
+          <div class="ing-g">
+            {g.group && <h3>{g.group}</h3>}
+            <ul>
+              {g.items.map((i) => (
+                <li><label><input type="checkbox" /><span class="ib" aria-hidden="true"></span><span><b data-q={i.q ?? ''}>{fmt(i.q)}</b> {i.u} {i.n}</span></label></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p class="ing-note">Porsiyonu artırırken karıştırma kabının 2,2 litrelik maksimum dolum çizgisini aşmayın.</p>
+      </aside>
+
+      <div class="steps">
+        <h2>Hazırlanışı</h2>
+        <ol>
+          {r.steps.map((s, i) => (
+            <li id={`adim-${i + 1}`}>
+              <span class="sn">{i + 1}</span>
+              <div class="st">
+                <p>{s.t}</p>
+                {s.s && (
+                  <div class="set" aria-label={`TM7 ayarı: ${setText(s.s)}`}>
+                    {s.s.mode && <span class="set-mode">{s.s.mode}</span>}
+                    {s.s.time && <span><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5" /><path d="M12 9v4l2.5 1.5M9.5 3h5" /></svg>{s.s.time}</span>}
+                    {s.s.temp && <span><svg viewBox="0 0 24 24"><path d="M10 4a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z" /><path d="M12 10v6" /></svg>{s.s.temp}</span>}
+                    {s.s.speed && <span><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0" /><path d="m12 16 4-5" /></svg>Hız {s.s.speed}</span>}
+                    {s.s.rev && <span><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7" /><path d="M4 4v4h4" /></svg>Ters dönüş</span>}
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="tip"><b>Thermorobotum ipucu</b><p>{r.tip}</p></div>
+        <p class="safety">Ayarlar Thermomix TM7 için yazılmıştır. Isıtma 6’nın üzerindeki hızlarda çalışmaz; sıcak karışımlarda hızı kademeli artırın ve cihaz ekranındaki güvenlik uyarılarına uyun.</p>
+      </div>
+    </div>
+
+    <section class="band band-mist">
+      <div class="wrap">
+        <div class="rel-head"><h2>{cat.t}: diğer tarifler</h2><a class="more" href="/ozel-tarifler">Tüm özel tarifler</a></div>
+        <ul class="rel">
+          {related.map((x) => (
+            <li><a href={`/ozel-tarifler/${x.slug}`}><RecipeArt colors={x.colors} bg={cat.bg} /><span><b>{x.title}</b><small>{x.total} dk, {x.serves} {x.servesLabel}</small></span></a></li>
+          ))}
+          <li class="rel-code"><div><b>TM7’niz yok mu?</b><p>Siparişte danışman kodunu kullanın; tarifleri birlikte deneyelim.</p><CodeTape /></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band"><div class="wrap"><BookSoon compact /></div></section>
+  </article>
+
+  <div class="cook" data-cook hidden role="dialog" aria-modal="true" aria-labelledby="cook-title">
+    <div class="cook-in">
+      <div class="cook-top">
+        <span id="cook-title">{r.title}</span>
+        <button type="button" class="cook-x" data-cook-close aria-label="Pişirme modunu kapat">×</button>
+      </div>
+      <div class="cook-bar"><i data-cook-bar></i></div>
+      {r.steps.map((s, i) => (
+        <div class="cook-step" data-cs={i} hidden={i !== 0}>
+          <span class="cook-n">Adım {i + 1} / {r.steps.length}</span>
+          <p>{s.t}</p>
+          {s.s && (
+            <div class="cook-read">
+              {s.s.mode && <div><small>Mod</small><b>{s.s.mode}</b></div>}
+              {s.s.time && <div><small>Süre</small><b>{s.s.time}</b></div>}
+              {s.s.temp && <div><small>Sıcaklık</small><b>{s.s.temp}</b></div>}
+              {s.s.speed && <div><small>Hız</small><b>{s.s.speed}{s.s.rev ? ' ↺' : ''}</b></div>}
+            </div>
+          )}
+        </div>
+      ))}
+      <div class="cook-nav">
+        <button type="button" class="btn btn-ghost-d" data-cp>Geri</button>
+        <button type="button" class="btn btn-go" data-cn>Sonraki adım</button>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .rp-hero { background: linear-gradient(180deg, var(--bg), #fff); padding: 1.5rem 0 clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: .45rem; font-size: .9rem; color: var(--ink-3); margin-bottom: clamp(1.75rem, 1rem + 2vw, 3rem); }
+  .crumbs a { color: var(--ink-2); text-decoration: none; }
+  .rp-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; }
+  .rp-cat { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--ink2); background: #fff; padding: .35rem .85rem; border-radius: 999px; margin-bottom: 1rem; }
+  .rp-hero h1 { font-size: clamp(2.2rem, 1.3rem + 3.4vw, 3.8rem); letter-spacing: -.04em; }
+  .rp-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin: 1.5rem 0; }
+  .rp-meta div { background: #fff; border-radius: 18px; padding: .8rem 1rem; border: 1px solid var(--line); }
+  .rp-meta dt { font-size: .78rem; color: var(--ink-3); }
+  .rp-meta dd { margin: 0; font-weight: 700; font-size: 1.05rem; }
+  .rp-modes { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .rp-modes span { font-size: .85rem; color: var(--ink-3); margin-right: .25rem; }
+  .rp-modes a { font-size: .82rem; font-weight: 650; padding: .35rem .75rem; border-radius: 999px; background: var(--graphite); color: #fff; text-decoration: none; }
+  .rp-modes a:hover { background: var(--green); }
+  .rp-prot { display: inline-flex; align-items: center; gap: .4rem; margin: 1rem 0 0; font-weight: 650; color: var(--green-d); }
+  .rp-prot :global(svg) { width: 18px; height: 18px; }
+  .rp-cook { margin-top: 1.5rem; }
+
+  .rp-body { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 3rem 4.5rem; padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); align-items: start; }
+  .ing { position: sticky; top: calc(var(--header-h) + 1.5rem); background: #fff; border: 1px solid var(--line); border-radius: 32px; padding: 1.5rem; box-shadow: var(--shadow); }
+  .ing-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .ing-head h2 { font-size: 1.4rem; margin: 0; }
+  .stepper { display: flex; align-items: center; gap: .25rem; background: var(--mist); border-radius: 999px; padding: .25rem; }
+  .stepper button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; font: 700 1.2rem var(--f); cursor: pointer; color: var(--ink); }
+  .stepper output { min-width: 2ch; text-align: center; font-weight: 700; }
+  .ing-sub { color: var(--ink-3); font-size: .88rem; margin: .4rem 0 1rem; }
+  .ing-g h3 { font-size: .85rem; color: var(--ink-3); font-weight: 650; margin: 1rem 0 .4rem; }
+  .ing ul { list-style: none; margin: 0; padding: 0; }
+  .ing label { display: flex; gap: .7rem; align-items: flex-start; padding: .55rem .25rem; border-bottom: 1px solid var(--mist); cursor: pointer; font-size: .97rem; }
+  .ing input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ib { flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 6px; border: 2px solid var(--line); transition: background-color .2s, border-color .2s; }
+  .ing input:checked + .ib { background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 6.2 2 2 4-4.2' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat; border-color: var(--green); }
+  .ing input:checked ~ span:last-child { color: var(--ink-3); text-decoration: line-through; }
+  .ing input:focus-visible + .ib { outline: 3px solid var(--glow); outline-offset: 2px; }
+  .ing-note { font-size: .8rem; color: var(--ink-3); margin: 1rem 0 0; }
+
+  .steps h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); }
+  .steps ol { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: .9rem; }
+  .steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 1rem; padding: 1.25rem; border-radius: 24px; background: var(--mist); scroll-margin-top: calc(var(--header-h) + 2rem); }
+  .sn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--graphite); color: var(--glow); font-weight: 700; }
+  .st p { margin: .5rem 0 0; font-size: 1.07rem; color: #2f3633; }
+  .set { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; padding: .5rem; border-radius: 16px; background: var(--graphite); }
+  .set span { display: inline-flex; align-items: center; gap: .35rem; color: #fff; font-weight: 650; font-size: .9rem; padding: .35rem .7rem; border-radius: 10px; background: #2a2e2c; }
+  .set svg { width: 16px; height: 16px; fill: none; stroke: var(--glow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .set .set-mode { background: var(--green); }
+  .tip { margin-top: 1.5rem; padding: 1.25rem 1.4rem; border-radius: 24px; background: var(--green-l); }
+  .tip b { color: var(--green-d); }
+  .tip p { margin: .3rem 0 0; }
+  .safety { font-size: .85rem; color: var(--ink-3); margin-top: 1rem; }
+
+  .rel-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .rel-head h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); }
+  .more { font-weight: 650; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--glow); }
+  .rel { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .rel a { display: grid; gap: .75rem; padding: .75rem .75rem 1.1rem; border-radius: 28px; background: #fff; text-decoration: none; color: var(--ink); transition: transform .25s; height: 100%; }
+  .rel a:hover { transform: translateY(-3px); color: var(--ink); }
+  .rel a span { display: grid; padding: 0 .5rem; }
+  .rel small { color: var(--ink-3); }
+  .rel-code div { height: 100%; display: grid; align-content: center; gap: .6rem; padding: 1.5rem; border-radius: 28px; background: var(--graphite); color: #b8c2bd; }
+  .rel-code b { color: #fff; font-size: 1.25rem; }
+  .rel-code p { margin: 0; }
+  .rel-code :global(.code) { background: #000; justify-self: start; }
+
+  .cook { position: fixed; inset: 0; z-index: 90; background: rgb(10 12 11 / .7); backdrop-filter: blur(8px); display: grid; place-items: center; padding: 1rem; }
+  .cook[hidden] { display: none; }
+  .cook-in { width: min(100%, 860px); background: #101211; border: 12px solid #2a2e2c; border-radius: 36px; padding: clamp(1.25rem, 1rem + 2vw, 2.5rem); color: #e3e9e5; box-shadow: 0 40px 80px #000; }
+  .cook-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: #8f9b95; font-weight: 600; }
+  .cook-x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #2a2e2c; color: #fff; font-size: 1.6rem; cursor: pointer; line-height: 1; }
+  .cook-bar { height: 4px; border-radius: 4px; background: #2a2e2c; margin: 1rem 0 1.5rem; overflow: hidden; }
+  .cook-bar i { display: block; height: 100%; background: var(--glow); box-shadow: 0 0 10px var(--glow); transition: width .4s; }
+  .cook-n { color: var(--glow); font-weight: 650; }
+  .cook-step p { font-size: clamp(1.3rem, 1rem + 1.4vw, 2rem); line-height: 1.35; color: #fff; letter-spacing: -.015em; margin: .6rem 0 1.5rem; min-height: 4.5em; }
+  .cook-read { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .6rem; }
+  .cook-read div { background: #1b1e1d; border-radius: 18px; padding: 1rem; }
+  .cook-read small { color: #7f8a85; display: block; font-size: .8rem; }
+  .cook-read b { font-size: 1.6rem; letter-spacing: -.02em; color: #fff; }
+  .cook-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.75rem; }
+  .btn-ghost-d { background: transparent; color: #fff; border-color: #3a403d; }
+  .btn-ghost-d:hover { border-color: #fff; color: #fff; }
+
+  @media (max-width: 960px) {
+    .rp-grid, .rp-body { grid-template-columns: minmax(0, 1fr); }
+    .ing { position: static; }
+    .rel { grid-template-columns: minmax(0, 1fr); }
+    .rp-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+
+<script>
+  // Porsiyon ölçekleyici
+  const ing = document.querySelector<HTMLElement>('[data-ing]');
+  if (ing) {
+    const base = Number(ing.dataset.base); let n = base;
+    const out = ing.querySelector<HTMLElement>('[data-n]');
+    const qs = [...ing.querySelectorAll<HTMLElement>('[data-q]')];
+    const frac: Record<string, string> = { '0.5': '½', '0.25': '¼', '0.75': '¾' };
+    const fmt = (q: number) => {
+      const whole = Math.floor(q); const rest = +(q - whole).toFixed(2);
+      if (frac[String(rest)]) return (whole ? whole + ' ' : '') + frac[String(rest)];
+      return q >= 10 ? String(Math.round(q)) : (Math.round(q * 10) / 10).toLocaleString('tr-TR');
+    };
+    ing.querySelectorAll<HTMLButtonElement>('[data-d]').forEach((b) => b.addEventListener('click', () => {
+      n = Math.min(base * 3, Math.max(1, n + Number(b.dataset.d)));
+      if (out) out.textContent = String(n);
+      const n2 = ing.querySelector('[data-n2]'); if (n2) n2.textContent = String(n);
+      qs.forEach((el) => { const q = Number(el.dataset.q); if (q) el.textContent = fmt((q * n) / base); });
+    }));
+  }
+
+  // Pişirme modu
+  const dlg = document.querySelector<HTMLElement>('[data-cook]');
+  const steps = [...document.querySelectorAll<HTMLElement>('[data-cs]')];
+  const bar = document.querySelector<HTMLElement>('[data-cook-bar]');
+  const prev = document.querySelector<HTMLButtonElement>('[data-cp]');
+  const next = document.querySelector<HTMLButtonElement>('[data-cn]');
+  const opener = document.querySelector<HTMLButtonElement>('[data-cook-open]');
+  let cur = 0; let lock: any = null;
+  const show = (i: number) => {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((s, k) => (s.hidden = k !== cur));
+    if (bar) bar.style.width = `${((cur + 1) / steps.length) * 100}%`;
+    if (prev) prev.disabled = cur === 0;
+    if (next) next.textContent = cur === steps.length - 1 ? 'Afiyet olsun, kapat' : 'Sonraki adım';
+  };
+  const open = async () => {
+    if (!dlg) return; dlg.hidden = false; document.body.style.overflow = 'hidden'; show(0); next?.focus();
+    try { lock = await (navigator as any).wakeLock?.request('screen'); } catch {}
+  };
+  const close = () => { if (!dlg) return; dlg.hidden = true; document.body.style.overflow = ''; lock?.release?.(); opener?.focus(); };
+  opener?.addEventListener('click', open);
+  document.querySelector('[data-cook-close]')?.addEventListener('click', close);
+  prev?.addEventListener('click', () => show(cur - 1));
+  next?.addEventListener('click', () => (cur === steps.length - 1 ? close() : show(cur + 1)));
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!dlg || dlg.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft') show(cur - 1);
+  });
+</script>

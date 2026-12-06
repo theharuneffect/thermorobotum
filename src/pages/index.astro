@@ -6,6 +6,9 @@ import CodeTape from '../components/CodeTape.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import Closing from '../components/Closing.astro';
+import ModeScreen from '../components/ModeScreen.astro';
+import CampaignBlock from '../components/CampaignBlock.astro';
+import { RECIPES, CATS } from '../data/recipes';
 import { SITE, whatsappUrl } from '../data/site';
 import { CAMPAIGN, campaignActive } from '../data/campaign';
 import { faqPage, product, service } from '../lib/schema';
@@ -169,7 +172,14 @@ const graph = [
           <a class="more" href="/thermomix-nedir">Thermomix nedir, ne işe yarar?</a>
         </article>
         <article class="b b-screen reveal">
-          <div class="mini-screen" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+          <div class="mini-screen" aria-hidden="true">
+            <div class="ms-top"><span>İyi günler</span><i></i></div>
+            <div class="ms-row">
+              <div class="ms-card"><i style="--a:#e8472e;--b:#f4b740"></i><b>Mercimek çorbası</b><small>25 dk</small></div>
+              <div class="ms-card"><i style="--a:#12a150;--b:#a7e3b8"></i><b>Levrek ve bulgur</b><small>35 dk</small></div>
+              <div class="ms-card"><i style="--a:#c58b4a;--b:#f1d9a8"></i><b>Humus</b><small>5 dk</small></div>
+            </div>
+          </div>
           <h3><b>10 inç</b> çoklu dokunmatik ekran</h3>
           <p>Tarif adımlarını bölmeden aynı çalışma alanında tutar.</p>
         </article>
@@ -184,9 +194,16 @@ const graph = [
           <p>Hazırlık, hamur, ısı ve buhar işlemleri.</p>
         </article>
         <article class="b b-steam reveal">
-          <div class="layers" aria-hidden="true"><i></i><i></i><i></i></div>
+          <svg class="varoma" viewBox="0 0 220 150" aria-hidden="true">
+            <g class="vs"><path d="M80 28c0-8 8-10 8-18M110 28c0-8 8-10 8-18M140 28c0-8 8-10 8-18" /></g>
+            <rect x="52" y="34" width="116" height="14" rx="7" class="v-lid" />
+            <rect x="44" y="50" width="132" height="26" rx="8" class="v-tray" />
+            <rect x="40" y="78" width="140" height="30" rx="9" class="v-dish" />
+            <path d="M62 110h96l-8 32H70z" class="v-bowl" />
+            <text x="188" y="66">Tepsi</text><text x="188" y="97">Kap</text><text x="166" y="136">Karıştırma kabı</text>
+          </svg>
           <h3><b>%40</b> daha geniş Varoma</h3>
-          <p>TM6’ya göre daha geniş buharda pişirme alanı.</p>
+          <p>Üç katta aynı anda pişirme: kapta çorba, Varoma kabında köfte, tepside sebze.</p>
         </article>
         <a class="b b-cook reveal" href="/cookidoo">
           <h3>Cookidoo® ile rehberli tarifler</h3>
@@ -199,73 +216,26 @@ const graph = [
 
   <section class="band band-mist modes" aria-labelledby="mod-h">
     <div class="wrap">
-      <div class="head reveal">
-        <p class="label">Bir cihaz, birçok iş</p>
-        <h2 id="mod-h">Bugün mutfakta ne yapacaksınız?</h2>
-        <p>Bir iş seçin; kadran dönsün, TM7’nin o işte neyi üstlendiğini görün.</p>
-      </div>
-      <div class="mode-ui reveal" data-modes>
-        <div class="mode-tabs" role="tablist" aria-label="TM7 mod grupları">
-          {modes.map((m, i) => (
-            <button type="button" role="tab" id={`tab-${m.k}`} aria-controls={`pan-${m.k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{m.t}</button>
-          ))}
+      <div class="mode-head reveal">
+        <div class="head">
+          <p class="label">Bir cihaz, birçok iş</p>
+          <h2 id="mod-h">TM7’nin 20’den fazla modunu ekranında deneyin.</h2>
+          <p>Bir moda dokunun: ayarları, kullanım alanını ve üstteki LED çubuğunda sıcaklığı görün. Tıpkı TM7’nin kendi ekranındaki gibi.</p>
         </div>
-        <div class="mode-dev">
-          <div class="big-dial" aria-hidden="true">
-            <svg viewBox="0 0 200 200">
-              {Array.from({ length: 48 }).map((_, i) => {
-                const a = (i / 48) * Math.PI * 2;
-                const r1 = i % 12 === 0 ? 78 : 84;
-                return <line x1={100 + r1 * Math.sin(a)} y1={100 - r1 * Math.cos(a)} x2={100 + 90 * Math.sin(a)} y2={100 - 90 * Math.cos(a)} class={i % 12 === 0 ? 'tk tk-b' : 'tk'} />;
-              })}
-            </svg>
-            <div class="bd-knob" data-knob><i></i></div>
-          </div>
-          <div class="mode-panels">
-            {modes.map((m, i) => (
-              <div role="tabpanel" id={`pan-${m.k}`} aria-labelledby={`tab-${m.k}`} hidden={i !== 0} class="mode-pan">
-                <h3>{m.t}</h3>
-                <p>{m.d}</p>
-                <ul>{m.tags.map((t) => <li>{t}</li>)}</ul>
-              </div>
-            ))}
-            <a class="more more-light" href="/thermomix-tm7-modlari">Tüm modları inceleyin</a>
-          </div>
-        </div>
+        <ul class="mode-facts">
+          <li><b>160 °C</b><span>en yüksek sıcaklık</span></li>
+          <li><b>10.700</b><span>dev/dk’ya kadar</span></li>
+          <li><b>3 kg</b><span>entegre tartı</span></li>
+        </ul>
       </div>
+      <div class="reveal"><ModeScreen /></div>
+      <p class="mode-more"><a class="more" href="/thermomix-tm7-modlari">Modlar rehberi</a><a class="more" href="/thermomix-tm7-ozellikleri">Teknik özellikler</a></p>
     </div>
   </section>
 
   {active ? (
     <section class="band camp" id="kampanya" aria-labelledby="camp-h">
-      <div class="wrap">
-        <div class="camp-card reveal">
-          <figure class="camp-img">
-            <Image src={campImg} alt={CAMPAIGN.imageAlt} widths={[480, 760, 1080]} sizes="(max-width: 900px) 100vw, 520px" />
-          </figure>
-          <div class="camp-body">
-            <div class="camp-top">
-              <span class="cd" data-end={CAMPAIGN.end}><span class="dot" aria-hidden="true"></span>Bitmesine <b data-days>{daysLeft}</b> gün</span>
-              <span class="camp-period">{CAMPAIGN.periodLabel}</span>
-            </div>
-            <h2 id="camp-h">{CAMPAIGN.name}</h2>
-            <div class="camp-price">
-              <div><small>Thermomix TM7</small><b>{CAMPAIGN.priceLabel}</b><span>{CAMPAIGN.installments}</span></div>
-              <div class="plus" aria-hidden="true">+</div>
-              <div class="camp-offer"><small>{CAMPAIGN.offer.title}</small><b><s>{CAMPAIGN.offer.was}</s> {CAMPAIGN.offer.now}</b><span>kupon koduyla</span></div>
-            </div>
-            <ul class="camp-list">{CAMPAIGN.bullets.map((b) => <li><Icon name="check" />{b}</li>)}</ul>
-            <details class="camp-terms">
-              <summary>Kampanyadan yararlanma koşulları</summary>
-              <ol>{CAMPAIGN.conditions.map((c) => <li>{c}</li>)}</ol>
-            </details>
-            <div class="camp-cta">
-              <CodeTape size="lg" label="Danışmanı belirtmek için" />
-              <a class="btn btn-white" href="/thermomix-kampanyalari">Tüm koşullar</a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="wrap reveal"><CampaignBlock /></div>
     </section>
   ) : (
     <section class="band camp" id="kampanya" aria-labelledby="camp-h">
@@ -320,6 +290,15 @@ const graph = [
           </li>
         ))}
       </ul>
+      <a class="own" href="/ozel-tarifler">
+        <div class="own-t">
+          <span class="own-tag">Yalnızca Thermorobotum’da</span>
+          <h3>Cookidoo’da olmayan tarifleri biz yazıyoruz.</h3>
+          <p>Sporculara özel, çoklu pişirme ve hız katan tarifler; her adımda TM7 ayarlarıyla. Thermorobotum Tarif Kitabı yakında.</p>
+        </div>
+        <ul class="own-cats">{Object.entries(CATS).map(([k, c]) => <li style={`--bg:${c.bg};--ink:${c.ink}`}><b>{c.t}</b><span>{RECIPES.filter((r) => r.cat === k).length} tarif</span></li>)}</ul>
+        <span class="own-go">Özel tarifleri keşfedin <Icon name="arrow" /></span>
+      </a>
       <div class="rec-cta">
         <a class="btn btn-dark" href="/cookidoo">Cookidoo® nedir?</a>
         <a class="ext more" href={SITE.cookidooUrl} target="_blank" rel="noopener">cookidoo.com.tr</a>
@@ -456,7 +435,16 @@ const graph = [
   .b-screen h3, .b-screen h3 b { color: #fff; }
   .b-screen p { color: #a9b4ae; max-width: 48%; }
   .b-steam { grid-column: span 2; }
-  .mini-screen { position: absolute; top: 1.5rem; right: 1.5rem; width: 46%; aspect-ratio: 16/10; border-radius: 14px; background: #101211; border: 6px solid #2f3532; padding: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-content: start; }
+  .b-steam h3, .b-steam p { max-width: 46%; }
+  @media (max-width: 600px) { .b-steam { min-height: 320px !important; } .b-steam h3, .b-steam p { max-width: none; } .varoma { width: 70%; } }
+  .mini-screen { position: absolute; top: 1.5rem; right: 1.5rem; width: 52%; border-radius: 18px; background: #101211; border: 6px solid #2f3532; padding: 12px; display: grid; gap: 10px; box-shadow: 0 20px 40px -20px #000; }
+  .ms-top { display: flex; justify-content: space-between; align-items: center; color: #fff; font-weight: 650; font-size: .8rem; }
+  .ms-top i { width: 30%; height: 3px; border-radius: 3px; background: var(--glow); box-shadow: 0 0 8px var(--glow); }
+  .ms-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ms-card { background: #1b1e1d; border-radius: 10px; padding: 5px; display: grid; gap: 3px; }
+  .ms-card i { display: block; aspect-ratio: 1.4; border-radius: 7px; background: radial-gradient(circle at 50% 55%, var(--b) 0 28%, var(--a) 30% 46%, #2a2e2c 48%); height: auto !important; }
+  .ms-card b { color: #fff; font-size: .58rem; line-height: 1.2; font-weight: 600; }
+  .ms-card small { color: #7f8a85; font-size: .52rem; }
   .mini-screen i { height: 38px; border-radius: 6px; background: linear-gradient(135deg, #3b423e, #2a2e2c); }
   .mini-screen i:nth-child(1) { background: linear-gradient(135deg, #e8472e, #f4b740); }
   .mini-screen i:nth-child(2) { background: linear-gradient(135deg, #12a150, #a7e3b8); }
@@ -467,6 +455,11 @@ const graph = [
   .knob { position: absolute; top: 1.4rem; right: 1.4rem; width: 84px; height: 84px; border-radius: 50%; background: conic-gradient(var(--tomato) 0 62%, #d6dcd8 0); padding: 7px; }
   .knob i { display: block; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #e9ece9); box-shadow: 0 6px 12px rgb(0 0 0 / .15); position: relative; }
   .knob i::after { content: ''; position: absolute; left: 50%; top: 8px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--ink); transform-origin: 50% 27px; transform: rotate(130deg); }
+  .varoma { position: absolute; top: 1rem; right: 1rem; width: min(55%, 260px); }
+  .varoma .vs path { fill: none; stroke: #b9c4bd; stroke-width: 3; stroke-linecap: round; animation: steamUp 3s ease-in-out infinite; }
+  @keyframes steamUp { 0%, 100% { opacity: .3; transform: translateY(4px); } 50% { opacity: 1; transform: none; } }
+  .v-lid { fill: #1e2120; } .v-tray { fill: #fff; stroke: #1e2120; stroke-width: 2.5; } .v-dish { fill: var(--green); } .v-bowl { fill: #2a2e2c; }
+  .varoma text { font: 600 10px var(--f); fill: var(--ink-3); }
   .layers { position: absolute; top: 1.6rem; right: 1.4rem; display: grid; gap: 6px; width: 96px; }
   .layers i { height: 18px; border-radius: 999px; background: #cfd6d1; }
   .layers i:nth-child(1) { width: 70%; justify-self: center; background: #e3e8e4; }
@@ -616,6 +609,27 @@ const graph = [
   .faq-search input { flex: 1; border: 0; outline: 0; background: transparent; font: 500 1rem var(--f); padding: .95rem 0; color: var(--ink); }
   .faq-empty { padding: 1.25rem 1.35rem; border-radius: 18px; background: #fff; border: 1px dashed var(--line); color: var(--ink-2); }
 
+  .mode-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+  .mode-facts { list-style: none; display: flex; gap: .6rem; margin: 0 0 clamp(2rem, 1.5rem + 2vw, 3.5rem); padding: 0; flex-wrap: wrap; }
+  .mode-facts li { display: grid; padding: .9rem 1.1rem; border-radius: 20px; background: #fff; border: 1px solid var(--line); min-width: 120px; }
+  .mode-facts b { font-size: 1.5rem; letter-spacing: -.03em; }
+  .mode-facts span { color: var(--ink-3); font-size: .85rem; }
+  .mode-more { display: flex; gap: 1.5rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+  .own { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: center; margin-top: 2rem; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: 32px; background: var(--graphite); color: #b8c2bd; text-decoration: none; position: relative; overflow: hidden; transition: transform .25s; }
+  .own:hover { transform: translateY(-3px); color: #b8c2bd; }
+  .own::after { content: ''; position: absolute; left: -10%; bottom: -60%; width: 50%; aspect-ratio: 1; background: radial-gradient(closest-side, rgb(43 210 95 / .25), transparent); pointer-events: none; }
+  .own-tag { display: inline-block; font-size: .82rem; font-weight: 650; color: var(--graphite); background: var(--glow); padding: .3rem .75rem; border-radius: 999px; margin-bottom: 1rem; }
+  .own h3 { color: #fff; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem); letter-spacing: -.03em; margin-bottom: .5rem; }
+  .own p { margin: 0; max-width: 52ch; }
+  .own-cats { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .own-cats li { display: flex; justify-content: space-between; align-items: center; background: var(--bg); color: var(--ink); padding: .9rem 1.1rem; border-radius: 18px; }
+  .own-cats li b { font-size: 1.05rem; }
+  .own-cats li span { color: var(--ink); font-size: .85rem; font-weight: 600; opacity: .7; }
+  .own-go { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: .5rem; color: #fff; font-weight: 650; }
+  .own-go :global(svg) { width: 18px; height: 18px; transition: transform .25s; }
+  .own:hover .own-go :global(svg) { transform: translateX(4px); }
+  @media (max-width: 800px) { .own { grid-template-columns: minmax(0, 1fr); } }
+
   @media (max-width: 1100px) {
     .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
     .stage-left { display: none; }
@@ -700,12 +714,7 @@ const graph = [
     track?.scrollBy({ left: Number(b.dataset.rec) * ((card?.offsetWidth || 300) + 16), behavior: 'smooth' });
   }));
 
-  document.querySelectorAll<HTMLElement>('[data-end]').forEach((el) => {
-    const end = new Date(el.dataset.end + 'T23:59:59+03:00').getTime();
-    const d = Math.max(0, Math.ceil((end - Date.now()) / 864e5));
-    const b = el.querySelector('[data-days]'); if (b) b.textContent = String(d);
-    if (d <= 1) el.lastChild && (el.innerHTML = '<span class="dot"></span>Son gün');
-  });
+
 
   const q = document.querySelector<HTMLInputElement>('[data-faq-search]');
   const list = document.querySelector<HTMLElement>('[data-faq-list]');

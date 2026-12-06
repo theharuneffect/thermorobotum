@@ -84,6 +84,7 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
 <Base title={page.title} description={page.description} path={page.path} type="article" published={page.published ?? undefined} modified={page.modified ?? undefined} graph={graph}>
   <article>
     <header class="ihero">
+      <svg class="ih-dial" viewBox="0 0 400 400" aria-hidden="true">{Array.from({ length: 60 }).map((_, i) => { const a = (i / 60) * Math.PI * 2; const r1 = i % 5 === 0 ? 150 : 166; return <line x1={200 + r1 * Math.sin(a)} y1={200 - r1 * Math.cos(a)} x2={200 + 182 * Math.sin(a)} y2={200 - 182 * Math.cos(a)} />; })}</svg>
       <div class="wrap">
         <nav class="crumbs" aria-label="Sayfa konumu">
           <ol>
@@ -134,6 +135,7 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
               : b.t === 'ul' ? <ul>{b.v.map((li: string) => <li>{li}</li>)}</ul>
               : b.t === 'ol' ? <ol>{b.v.map((li: string) => <li>{li}</li>)}</ol>
               : b.t === 'h3' ? <h3>{b.v}</h3>
+              : b.t === 'table' ? <div class="tbl"><table>{b.v.map((row: string[], ri: number) => <tr>{row.map((c: string, ci: number) => (ri === 0 ? <th scope="col">{c}</th> : ci === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</table></div>
               : null
             )}
           </section>
@@ -189,7 +191,17 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
 </Base>
 
 <style>
-  .ihero { padding: 1.75rem 0 clamp(2.5rem, 2rem + 2vw, 4rem); background: linear-gradient(180deg, var(--mist), #fff); }
+  .ihero { position: relative; overflow: hidden; isolation: isolate; padding: 1.75rem 0 clamp(2.5rem, 2rem + 2vw, 4rem); background: linear-gradient(180deg, var(--mist), #fff); }
+  .ih-dial { position: absolute; right: -120px; top: -140px; width: 560px; z-index: -1; opacity: .9; }
+  .ih-dial line { stroke: #dfe5e1; stroke-width: 2.5; stroke-linecap: round; }
+  .short { position: relative; overflow: hidden; }
+  .short::before { content: ''; position: absolute; left: 1.6rem; right: 40%; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--glow); box-shadow: 0 0 12px var(--glow); }
+  .tbl { overflow-x: auto; border-radius: 20px; border: 1px solid var(--line); margin: 1.5rem 0; }
+  .tbl table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .tbl th, .tbl td { text-align: left; padding: .85rem 1.1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tbl tr:last-child > * { border-bottom: 0; }
+  .tbl thead th, .tbl tr:first-child th { background: var(--graphite); color: #fff; font-weight: 650; }
+  .tbl th[scope='row'] { font-weight: 650; width: 34%; background: var(--mist); }
   .crumbs ol { list-style: none; padding: 0; margin: 0 0 clamp(1.75rem, 1rem + 2vw, 3rem); display: flex; flex-wrap: wrap; gap: .4rem; font-size: .9rem; color: var(--ink-3); }
   .crumbs li + li::before { content: '›'; margin-right: .4rem; color: #a9b5ae; }
   .crumbs a { color: var(--ink-2); text-decoration: none; }

@@ -28,7 +28,7 @@ export const whatsappUrl = (text: string = SITE.whatsappText) =>
 export const NAV = [
   { href: '/thermomix-tm7', label: 'TM7' },
   { href: '/thermomix-tm7-fiyat', label: 'Fiyat' },
-  { href: '/cookidoo', label: 'Cookidoo' },
+  { href: '/ozel-tarifler', label: 'Özel Tarifler' },
   { href: '/rehberler', label: 'Rehberler' },
   { href: '/sik-sorulanlar', label: 'SSS' },
 ];
@@ -71,6 +71,7 @@ export const FOOTER_GROUPS = [
     links: [
       { href: '/harun-guven', label: 'Danışman hakkında' },
       { href: '/sik-sorulanlar', label: 'Sık sorulanlar' },
+      { href: '/ozel-tarifler', label: 'Özel tarifler' },
       { href: '/cookidoo', label: 'Cookidoo nedir?' },
       { href: '/gizlilik', label: 'Gizlilik ve çerezler' },
     ],
