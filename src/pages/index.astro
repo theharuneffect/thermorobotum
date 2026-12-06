@@ -655,9 +655,13 @@ const graph = [
   @media (max-width: 600px) {
     .bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
     .b, .b-def, .b-screen, .b-cook, .b-steam { grid-column: auto; grid-row: auto; min-height: 200px; }
-    .b-screen { min-height: 260px; }
-    .mini-screen { width: 60%; }
+    .b-screen { min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; }
+    .mini-screen { position: relative; top: auto; right: auto; width: 100%; margin: 0 0 1.25rem; order: -1; }
     .b-screen p { max-width: none; }
+    .b { padding: 1.4rem 1.35rem; }
+    .b-steam { min-height: 280px !important; }
+    .hero h1 { font-size: clamp(2.1rem, 1.2rem + 4.6vw, 2.6rem); line-height: 1.02; letter-spacing: -.04em; }
+    .hero-top { text-align: left; justify-items: start; }
     .g-grid { grid-template-columns: minmax(0, 1fr); }
     .camp-price { grid-template-columns: minmax(0, 1fr); }
     .plus { display: none; }
@@ -669,7 +673,9 @@ const graph = [
     tbody th, tbody td { padding: .2rem 0; border: 0; width: auto; background: none !important; }
     tbody th { font-size: 1.05rem; margin-bottom: .3rem; }
     td::before { content: attr(data-l); display: inline-block; min-width: 7.5rem; color: var(--ink-3); font-weight: 500; }
-    .hero-trust { gap: .4rem 1rem; font-size: .88rem; }
+    .hero-trust { gap: .4rem 1rem; font-size: .88rem; justify-content: flex-start; }
+    .hero-cta { justify-content: flex-start; width: 100%; }
+    .hero-cta > :global(*) { flex: 1 1 100%; }
   }
 </style>
 
