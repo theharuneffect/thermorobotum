@@ -95,16 +95,34 @@
  },
  {
   "path": "/harun-bey",
-  "title": "Yetkili Satış Danışmanı Harun Bey | Thermomix TM7",
-  "description": "Yetkili Satış Danışmanı Harun Bey’in Thermomix TM7 satın alma ve satış sonrası desteğini, Tanıtım Evi deneyimini ve TM095146 kodunu inceleyin.",
-  "crumb": "Danışman Hakkında",
-  "h1": "Karar vermeniz için ihtiyaç duyduğunuz bilgiyi sade ve şeffaf biçimde paylaşmak.",
-  "intro": "Thermo Robotum, Yetkili Satış Danışmanı Harun Bey’in TM095146 danışman kodu için hazırlanan bağımsız bilgilendirme sitesidir. Amaç, TM7’yi değerlendirirken doğru soruları sormanıza ve resmî siparişte güvenle ilerlemenize yardımcı olmaktır.",
+  "title": "Thermomix Danışmanı Harun Bey | İstanbul, Danışman Kodu TM095146",
+  "description": "İstanbul Thermomix danışmanı Harun Bey: Yetkili Satış Danışmanı, danışman kodu (Danışman ID) TM095146. TM7 tanıtımı, kampanya ve resmî sipariş desteği için WhatsApp’tan ulaşın.",
+  "crumb": "Thermomix Danışmanı Harun Bey",
+  "h1": "Harun Bey, İstanbul’da Thermomix danışmanı. Danışman kodu: TM095146.",
+  "intro": "Yetkili Satış Danışmanı Harun Bey, İstanbul’da Thermomix TM7 almak isteyenlere tanıtım, kampanya ve resmî sipariş sürecinde destek verir. Siparişte “Danışman ID” alanına TM095146 yazarak onu danışmanınız olarak seçersiniz.",
   "published": "2026-09-14",
-  "modified": "2026-09-15",
-  "short": "Destek; ürünle ilgili soruları netleştirme, güncel kampanya bilgisi, resmî sipariş adımları ve satın alım sonrası İstanbul Avrupa Bölgesi Tanıtım Evi planlamasını kapsar. Ödeme veya kart bilgisi alınmaz.",
+  "modified": "2026-12-07",
+  "short": "Harun Bey, İstanbul’da çalışan Thermomix Yetkili Satış Danışmanıdır. Danışman kodu (Danışman ID) TM095146’dır. Tanıtım Evi İstanbul Avrupa Bölgesi’ndedir; Türkiye genelinden sipariş desteği WhatsApp üzerinden verilir. İletişim için thermorobotum.com’daki WhatsApp butonu kullanılır.",
   "summary": "code",
   "sections": [
+   {
+    "h2": "Danışman kartı",
+    "blocks": [
+     {
+      "t": "ul",
+      "v": [
+       "Ad: Harun Bey",
+       "Unvan: Thermomix Yetkili Satış Danışmanı",
+       "Danışman kodu (Danışman ID): TM095146",
+       "Bölge: İstanbul; Tanıtım Evi İstanbul Avrupa Bölgesi’nde",
+       "Hizmet: TM7 tanıtımı, Aralık 2026 kampanya bilgisi, resmî sipariş adımları ve satın alım sonrası destek",
+       "Türkiye geneli: İstanbul dışından siparişlerde WhatsApp üzerinden destek",
+       "İletişim: thermorobotum.com üzerindeki WhatsApp butonu",
+       "Sipariş ve ödeme: yalnızca Vorwerk Türkiye resmî mağazası (thermomix.vorwerk.com.tr)"
+      ]
+     }
+    ]
+   },
    {
     "h2": "Danışmanlık yaklaşımı",
     "blocks": [
@@ -150,8 +168,16 @@
   "faqTitle": "Danışman Hakkında hakkında kısa yanıtlar",
   "faqs": [
    {
-    "q": "Yetkili Satış Danışmanı Harun Bey’in danışman kodu nedir?",
-    "a": "Thermomix danışman kodu TM095146’dır."
+    "q": "İstanbul’da Thermomix danışmanı arıyorum, Harun Bey’e nasıl ulaşırım?",
+    "a": "thermorobotum.com’daki WhatsApp butonuyla doğrudan yazabilirsiniz. Siparişte danışman alanına TM095146 yazarak Harun Bey’i danışmanınız olarak seçersiniz."
+   },
+   {
+    "q": "Harun Bey’in Thermomix danışman kodu nedir?",
+    "a": "Thermomix danışman kodu (Danışman ID) TM095146’dır."
+   },
+   {
+    "q": "Harun Bey yalnızca İstanbul’a mı hizmet veriyor?",
+    "a": "Tanıtım Evi İstanbul Avrupa Bölgesi’ndedir. Türkiye’nin her yerinden sipariş verilebilir; sipariş süreci ve sorular için WhatsApp üzerinden destek verilir."
    },
    {
     "q": "Bu site Vorwerk’in resmî sitesi mi?",
@@ -170,16 +196,16 @@
   ],
   "related": [
    {
-    "href": "/thermomix-istanbul",
-    "label": "Thermomix İstanbul"
+    "href": "/thermomix-danismani-bul",
+    "label": "Thermomix Danışmanı Bul"
    },
    {
-    "href": "/thermomix-demo",
-    "label": "Thermomix Tanıtım Evi"
+    "href": "/thermomix-istanbul",
+    "label": "İstanbul Thermomix Danışmanı"
    },
    {
     "href": "/thermomix-danisman-kodu",
-    "label": "Danışman Kodu"
+    "label": "Danışman Kodu (Danışman ID)"
    }
   ],
   "schema": "Person"
@@ -511,7 +537,7 @@
   "intro": "TM7 daha yeni tasarım, daha büyük ekran ve farklılaştırılmış kullanım deneyimi sunar. Fakat TM6 sahibiyseniz yükseltme kararı, yeni özelliklerden hangisini gerçekten kullanacağınıza bağlıdır.",
   "published": "2026-09-14",
   "modified": "2026-09-14",
-  "short": "TM7’nin öne çıkan farkları 10 inç ekran, siyah ve yalıtımlı kap tasarımı, daha sessiz çalışma yaklaşımı ve daha geniş Varoma alanıdır. Tarif uyumluluğu ve hesap koşulları için resmî açıklamalar kontrol edilmelidir.",
+  "short": "TM7’nin öne çıkan farkları 10 inç ekran, siyah ve yalıtımlı kap tasarımı, daha sessiz çalışma yaklaşımı ve yüzde 45 daha fazla Varoma buhar kapasitesidir. Tarif uyumluluğu ve hesap koşulları için resmî açıklamalar kontrol edilmelidir.",
   "summary": "code",
   "sections": [
    {
@@ -528,7 +554,7 @@
     "blocks": [
      {
       "t": "p",
-      "v": "TM7 siyah gövdesi, yalıtımlı karıştırma kabı ve sessizlik odaklı çalışma deneyimiyle ayrışır. Resmî açıklamaya göre Varoma alanı TM6’ya kıyasla yüzde 40 daha geniştir."
+      "v": "TM7 siyah gövdesi, yalıtımlı karıştırma kabı ve sessizlik odaklı çalışma deneyimiyle ayrışır. Resmî ürün sayfasına göre yeniden tasarlanan Varoma, TM6’ya kıyasla yüzde 45 daha fazla buharda pişirme kapasitesi sunar."
      }
     ]
    },
@@ -1583,7 +1609,7 @@
        ],
        [
         "Buharda pişirme",
-        "Varoma ile katmanlı pişirme; alan TM6’ya göre %40 daha geniş."
+        "Varoma ile katmanlı pişirme; buharda pişirme kapasitesi TM6’ya göre %45 daha fazla."
        ],
        [
         "Hamur",
@@ -1802,7 +1828,7 @@
     "blocks": [
      {
       "t": "p",
-      "v": "Karıştırma kabının maksimum kapasitesi 2,2 litredir. Resmî ürün bilgisine göre Varoma buharda pişirme alanı önceki modele kıyasla yüzde 40 daha geniştir."
+      "v": "Karıştırma kabının maksimum kapasitesi 2,2 litredir. Resmî ürün sayfasına göre Varoma, TM6’ya kıyasla yüzde 45 daha fazla buharda pişirme kapasitesi sağlar."
      },
      {
       "t": "p",
@@ -2007,7 +2033,7 @@
     "blocks": [
      {
       "t": "p",
-      "v": "TM7, Thermomix’in en yeni modelidir. 10 inç çoklu dokunmatik ekran, 2,2 litrelik yalıtımlı karıştırma kabı, 20’den fazla mod ve TM6’ya göre yüzde 40 daha geniş Varoma alanı sunar. 2,2 litrelik kap sayesinde TM5 ve TM6 tarifleri uyumludur."
+      "v": "TM7, Thermomix’in en yeni modelidir. 10 inç çoklu dokunmatik ekran, 2,2 litrelik yalıtımlı karıştırma kabı, 20’den fazla mod ve TM6’ya göre yüzde 45 daha fazla Varoma buhar kapasitesi sunar. 2,2 litrelik kap sayesinde TM5 ve TM6 tarifleri uyumludur."
      },
      {
       "t": "p",

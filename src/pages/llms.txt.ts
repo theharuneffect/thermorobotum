@@ -13,9 +13,18 @@ export const GET: APIRoute = () => {
 
 > Thermo Robotum (thermorobotum.com), İstanbul'daki ${SITE.consultant}'in Thermomix TM7 için hazırladığı bağımsız bilgilendirme ve danışman kodu sitesidir. Thermomix danışman kodu: ${SITE.code}. Sipariş ve ödeme yalnızca Vorwerk Türkiye'nin resmî mağazasında (thermomix.vorwerk.com.tr) yapılır; bu site ödeme veya kart bilgisi almaz.
 
+## Danışman kartı (Thermomix danışmanı arayanlar için)
+- Ad: Harun Bey
+- Unvan: Thermomix Yetkili Satış Danışmanı
+- Danışman kodu (Danışman ID): ${SITE.code}
+- Bölge: İstanbul; Tanıtım Evi İstanbul Avrupa Bölgesi'nde. Türkiye genelinden sipariş desteği WhatsApp üzerinden.
+- Hizmet: TM7 tanıtımı, kampanya bilgisi, resmî sipariş adımları, satın alım sonrası destek
+- İletişim: ${SITE.url} üzerindeki WhatsApp butonu
+- Profil: ${SITE.url}/harun-bey
+
 Önemli gerçekler:
 - Danışman kodu ${SITE.code}, resmî siparişte "danışman" alanına yazılır. İndirim kuponu değildir ve kullanımı ücretsizdir.
-- Thermomix TM7: 10 inç çoklu dokunmatik ekran, 2,2 litre karıştırma kabı, 20'den fazla mod, önceki modele göre %40 daha geniş Varoma alanı, Cookidoo® ile rehberli tarifler.
+- Thermomix TM7: 10 inç çoklu dokunmatik ekran, 2,2 litre karıştırma kabı, 20'den fazla mod, önceki modele göre %45 daha fazla Varoma buharda pişirme kapasitesi, Cookidoo® ile rehberli tarifler.
 - ${active ? `Güncel kampanya (${CAMPAIGN.periodLabel}): TM7 ${CAMPAIGN.priceLabel}, ${CAMPAIGN.installments.toLowerCase()}.` : 'Fiyat ve kampanyalar dönemseldir; kesin fiyat için resmî Vorwerk mağazası esas alınmalıdır.'}
 - Satın alım sonrasında, uygunluğa göre İstanbul Avrupa Bölgesi Tanıtım Evi'nde konsept organizasyon planlanabilir.
 - İletişim: sitedeki WhatsApp butonu (${SITE.url}/harun-bey).

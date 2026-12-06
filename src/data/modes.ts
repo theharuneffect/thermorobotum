@@ -18,7 +18,7 @@ export const MODES: Mode[] = [
     d: 'Et, tavuk ve sebzeleri yüksek sıcaklıkta kızartıp renk ve aroma kazandırır. TM7’de iki farklı esmerleştirme türü var ve manuel pişirmede de kullanılabiliyor.', use: 'Kuşbaşı etin dışını mühürlemek, soğanı karamelize etmek' },
   { k: 'sabit', t: 'Sabit pişirme', icon: 'pot', temp: 100, isNew: true, read: [{ l: 'Sıcaklık', v: '100 °C’ye kadar' }, { l: 'Bıçak', v: 'Dönmez' }, { l: 'Kapak', v: 'Açık' }],
     d: 'Kapak açıkken, bıçak dönmeden pişirir. Ocaktaki tencere gibi içine bakabilir, karıştırabilir, sosu yoğunlaştırabilirsiniz. Hassas malzemeler dağılmaz.', use: 'Domates sosunu koyulaştırmak, mantarı bütün pişirmek' },
-  { k: 'buhar', t: 'Buharda pişirme', icon: 'steam', temp: 120, read: [{ l: 'Ekipman', v: 'Varoma®' }, { l: 'Alan', v: 'TM6’ya göre %40 daha geniş' }, { l: 'Katman', v: 'Kap + 2 Varoma katı' }],
+  { k: 'buhar', t: 'Buharda pişirme', icon: 'steam', temp: 120, read: [{ l: 'Ekipman', v: 'Varoma®' }, { l: 'Kapasite', v: 'TM6’ya göre %45 daha fazla' }, { l: 'Katman', v: 'Kap + 2 Varoma katı' }],
     d: 'Kapta yemek pişerken üstteki Varoma katlarında sebze, balık veya köfte buharda pişer. Bir akşam yemeğinin tamamı tek seferde hazırlanabilir.', use: 'Altta bulgur, ortada levrek, üstte sebze' },
   { k: 'hamur', t: 'Hamur', icon: 'dough', temp: 0, read: [{ l: 'Hareket', v: 'Aralıklı yoğurma' }, { l: 'Süre', v: 'Tarife göre' }, { l: 'Kullanım', v: 'Ekmek, pizza, poğaça' }],
     d: 'Elle yoğurma ritmini taklit eden aralıklı hareketle hamuru birkaç dakikada pürüzsüz hale getirir.', use: 'Pizza hamuru: 2 dk hamur modu' },
