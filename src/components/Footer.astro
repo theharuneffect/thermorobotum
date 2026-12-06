@@ -1,73 +1,71 @@
 ---
 import Logo from './Logo.astro';
-import Icon from './Icon.astro';
-import CodeTape from './CodeTape.astro';
 import { SITE, FOOTER_GROUPS, whatsappUrl } from '../data/site';
 const year = new Date().getFullYear();
+
+// TM7 sıcaklık cetveli: 30–160 °C. İşaretler cihazın gerçek mod aralıklarından.
+const MIN = 30, MAX = 160;
+const pos = (t: number) => ((t - MIN) / (MAX - MIN)) * 100;
+const MARKS = [
+  { t: 40, l: 'Fermantasyon' },
+  { t: 65, l: 'Vakumda pişirme' },
+  { t: 90, l: 'Yavaş pişirme' },
+  { t: 120, l: 'Varoma® buhar' },
+  { t: 160, l: 'Esmerleştirme' },
+];
+const TICKS = Array.from({ length: (MAX - MIN) / 2 + 1 }, (_, i) => MIN + i * 2);
 ---
 <footer class="footer">
   <div class="wrap">
-    <div class="f-stage">
-      <svg class="f-dial" viewBox="0 0 400 400" aria-hidden="true">
-        {Array.from({ length: 60 }).map((_, i) => {
-          const a = (i / 60) * Math.PI * 2; const r1 = i % 5 === 0 ? 160 : 172;
-          return <line x1={200 + r1 * Math.sin(a)} y1={200 - r1 * Math.cos(a)} x2={200 + 184 * Math.sin(a)} y2={200 - 184 * Math.cos(a)} />;
-        })}
-      </svg>
-      <div class="f-machine" aria-hidden="true">
-        <svg viewBox="0 0 260 300">
-          <defs><linearGradient id="fj" x1="0" x2="1"><stop offset="0" stop-color="#2a2e2c" /><stop offset=".55" stop-color="#3b413e" /><stop offset="1" stop-color="#1b1e1d" /></linearGradient></defs>
-          <path d="M78 40h104l-8 140H86z" fill="url(#fj)" />
-          <path d="M74 32h112a6 6 0 0 1 6 6v6H68v-6a6 6 0 0 1 6-6z" fill="#3b413e" />
-          <path d="M182 70c30 0 34 64 4 70" fill="none" stroke="#9aa59f" stroke-width="10" stroke-linecap="round" />
-          <rect x="96" y="100" width="68" height="4" rx="2" fill="#2bd25f" class="f-glow" />
-          <path d="M40 186h180a14 14 0 0 1 14 14v58a20 20 0 0 1-20 20H46a20 20 0 0 1-20-20v-58a14 14 0 0 1 14-14z" fill="#202423" />
-          <rect x="52" y="200" width="156" height="58" rx="10" fill="#101211" />
-          <rect x="62" y="210" width="38" height="28" rx="5" fill="#e8472e" opacity=".85" />
-          <rect x="106" y="210" width="38" height="28" rx="5" fill="#12a150" opacity=".85" />
-          <rect x="150" y="210" width="38" height="28" rx="5" fill="#3a403d" />
-          <rect x="62" y="244" width="70" height="5" rx="2.5" fill="#2f3532" />
-          <rect x="96" y="190" width="68" height="3" rx="1.5" fill="#2bd25f" class="f-glow" />
-        </svg>
+    <div class="ft-head">
+      <div class="ft-about">
+        <a href="/" aria-label="Thermo Robotum ana sayfa"><Logo /></a>
+        <p>
+          <strong>Thermo Robotum,</strong> {SITE.consultant}’in Thermomix TM7 için hazırladığı bağımsız bilgi ve danışman kodu sitesidir. Sipariş ve ödeme yalnızca Vorwerk Türkiye’nin resmî mağazasında yapılır.
+        </p>
       </div>
-      <div class="f-cta">
-        <p class="f-k">Thermomix dünyasına buradan girin</p>
-        <h2>TM7 için tek ihtiyacınız olan kod.</h2>
-        <div class="f-actions">
-          <CodeTape size="lg" />
-          <a class="btn btn-go" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağaza</a>
-        </div>
-        <ul class="f-links">
-          <li><a href="/ozel-tarifler">Özel tarifler</a></li>
-          <li><a href="/ozel-tarifler">Tarif Kitabı yakında</a></li>
-          <li><a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp’tan yazın</a></li>
-        </ul>
-      </div>
+      <dl class="ft-facts">
+        <div><dt>Danışman kodu</dt><dd>{SITE.code}</dd></div>
+        <div><dt>Hizmet bölgesi</dt><dd>İstanbul, Levent Tanıtım Evi</dd></div>
+        <div><dt>Resmî satış kanalı</dt><dd>thermomix.vorwerk.com.tr</dd></div>
+      </dl>
     </div>
 
-    <div class="footer-top">
-      <div class="footer-brand">
-        <Logo light />
-        <p>Thermo Robotum, {SITE.consultant}’in Thermomix TM7 için hazırladığı bağımsız bilgilendirme ve danışman kodu sitesidir. Sipariş ve ödeme yalnızca Vorwerk Türkiye’nin resmî mağazasında yapılır.</p>
-        <dl class="footer-facts">
-          <div><dt>Danışman kodu</dt><dd>{SITE.code}</dd></div>
-          <div><dt>Hizmet bölgesi</dt><dd>İstanbul, Levent Tanıtım Evi</dd></div>
-        </dl>
-      </div>
+    <div class="ft-cols">
       {FOOTER_GROUPS.map((g) => (
-        <nav class="footer-col" aria-label={g.title}>
+        <nav aria-label={g.title}>
           <h2>{g.title}</h2>
           <ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
         </nav>
       ))}
+      <div class="ft-contact">
+        <h2>İletişim</h2>
+        <ul>
+          <li><a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp’tan yazın</a></li>
+          <li><a href={SITE.storeUrl} target="_blank" rel="noopener" class="ext">Resmî mağaza</a></li>
+        </ul>
+      </div>
     </div>
 
-    <p class="footer-word" aria-hidden="true"><span>thermo</span><b>robotum</b></p>
+    <figure class="scale" data-scale>
+      <figcaption>TM7 tek kapta fermantasyondan esmerleştirmeye, 160 °C’ye kadar çıkar.</figcaption>
+      <div class="scale-track" aria-hidden="true">
+        <div class="scale-ticks">
+          {TICKS.map((t) => <i class:list={[t % 10 === 0 && 'maj']} style={`left:${pos(t)}%`}></i>)}
+        </div>
+        <span class="scale-fill"></span>
+        {MARKS.map((m, i) => (
+          <span class:list={['scale-mark', i === 0 && 'first']} style={`left:${pos(m.t)}%`}>
+            <b>{m.t}°</b><small>{m.l}</small>
+          </span>
+        ))}
+      </div>
+      <ul class="sr-only">{MARKS.map((m) => <li>{m.l}: {m.t} °C</li>)}</ul>
+    </figure>
 
-    <div class="footer-bottom">
-      <p>© {year} Thermo Robotum. Thermomix®, Cookidoo® ve Vorwerk® ilgili hak sahiplerinin tescilli markalarıdır. Thermo Robotum, Vorwerk’in kurumsal sitesi değildir.</p>
-      <div class="footer-meta">
-        <a href={SITE.storeUrl} class="ext" rel="noopener" target="_blank">Resmî Vorwerk mağazası</a>
+    <div class="ft-bottom">
+      <p>© {year} Thermo Robotum. Thermomix®, Cookidoo® ve Vorwerk® hak sahiplerinin tescilli markalarıdır. Bu site Vorwerk’in kurumsal sitesi değildir.</p>
+      <div class="ft-meta">
         <a href={SITE.cookidooUrl} class="ext" rel="noopener" target="_blank">Cookidoo®</a>
         <a href="/gizlilik">Gizlilik</a>
         <button type="button" data-cookie-open>Çerez tercihleri</button>
@@ -76,41 +74,63 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 
+<script>
+  const el = document.querySelector('[data-scale]');
+  if (el && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { el.classList.add('on'); io.disconnect(); }
+    }, { threshold: 0.6 });
+    io.observe(el);
+  } else el?.classList.add('on');
+</script>
+
 <style>
-  .footer { background: var(--graphite); color: #b8c2bd; padding: clamp(2rem, 1.5rem + 2vw, 3.5rem) 0 calc(2rem + 96px); font-size: .97rem; overflow: hidden; }
-  @media (min-width: 901px) { .footer { padding-bottom: 2rem; } }
-  .footer a { color: #e8efea; text-decoration: none; }
-  .footer a:hover { color: var(--glow); }
+  .footer { background: var(--mist); color: var(--ink-2); border-top: 1px solid var(--line); padding: clamp(3rem, 2.25rem + 2.5vw, 4.5rem) 0 calc(1.75rem + 88px); font-size: .95rem; }
+  @media (min-width: 901px) { .footer { padding-bottom: 1.75rem; } }
+  .footer a { color: var(--ink); text-decoration: none; transition: color .15s; }
+  .footer a:hover { color: var(--green-d); }
+  .footer h2 { font-size: .8125rem; font-weight: 600; color: var(--ink-3); letter-spacing: 0; margin: 0 0 .9rem; }
+  .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
 
-  .f-stage { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 2rem 4rem; padding: clamp(2rem, 1.5rem + 3vw, 4rem); border-radius: 40px; background: radial-gradient(600px 400px at 20% 60%, rgb(43 210 95 / .16), transparent 70%), #171a19; border: 1px solid #2a2e2c; isolation: isolate; overflow: hidden; }
-  .f-dial { position: absolute; left: -6%; top: 50%; width: 52%; max-width: 520px; translate: 0 -50%; z-index: -1; animation: spin 80s linear infinite; }
-  .f-dial line { stroke: #2f3532; stroke-width: 2; stroke-linecap: round; }
-  @keyframes spin { to { rotate: 360deg; } }
-  .f-machine { justify-self: center; width: min(100%, 280px); filter: drop-shadow(0 30px 30px rgb(0 0 0 / .6)); }
-  .f-glow { filter: drop-shadow(0 0 6px #2bd25f); }
-  .f-k { color: var(--glow); font-weight: 650; margin: 0 0 .75rem; }
-  .f-cta h2 { color: #fff; font-size: var(--t-xl); letter-spacing: -.045em; line-height: 1; max-width: 13ch; }
-  .f-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
-  .f-actions :global(.code) { background: #000; }
-  .f-links { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; padding: 0; }
-  .f-links a { display: inline-block; padding: .5rem .95rem; border-radius: 999px; border: 1px solid #3a403d; font-size: .9rem; font-weight: 600; }
-  .f-links a:hover { border-color: var(--glow); }
+  .ft-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem 4rem; flex-wrap: wrap; padding-bottom: clamp(2rem, 1.5rem + 1.5vw, 2.75rem); border-bottom: 1px solid var(--line); }
+  .ft-about { max-width: 46ch; }
+  .ft-about p { margin: 1.1rem 0 0; line-height: 1.6; }
+  .ft-about strong { color: var(--ink); font-weight: 650; }
+  .ft-facts { display: grid; grid-template-columns: repeat(3, auto); gap: 1rem clamp(1.5rem, 1rem + 2vw, 3rem); margin: 0; }
+  .ft-facts dt { font-size: .8125rem; color: var(--ink-3); margin-bottom: .2rem; }
+  .ft-facts dd { margin: 0; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+  @media (max-width: 720px) { .ft-facts { grid-template-columns: 1fr 1fr; } }
 
-  .footer-top { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 2.5rem 2rem; margin-top: clamp(3rem, 2rem + 3vw, 5rem); }
-  .footer-brand p { margin: 1.25rem 0; max-width: 40ch; }
-  .footer-facts { display: grid; gap: .5rem; margin: 0; }
-  .footer-facts div { display: flex; gap: .6rem; }
-  .footer-facts dt { color: #7f8a85; }
-  .footer-facts dd { margin: 0; color: #fff; font-weight: 650; }
-  .footer-col h2 { font-size: .95rem; font-weight: 650; color: #fff; letter-spacing: 0; margin-bottom: 1rem; }
-  .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
-  .footer-word { margin: 4rem 0 0; font-size: clamp(3.5rem, 1rem + 12vw, 13rem); line-height: .8; letter-spacing: -.06em; white-space: nowrap; user-select: none; }
-  .footer-word span { font-weight: 400; color: #2c322f; }
-  .footer-word b { font-weight: 800; background: linear-gradient(180deg, #3a403d, #2a2e2c); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .footer-bottom { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid #2c3832; display: flex; justify-content: space-between; gap: 1.5rem 3rem; flex-wrap: wrap; font-size: .87rem; color: #8f9b95; }
-  .footer-bottom p { max-width: 70ch; margin: 0; }
-  .footer-meta { display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center; }
-  .footer-meta button { background: none; border: 0; padding: 0; color: #e8efea; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
-  @media (max-width: 980px) { .footer-top { grid-template-columns: repeat(2, 1fr); } .footer-brand { grid-column: 1 / -1; } }
-  @media (max-width: 760px) { .f-stage { grid-template-columns: minmax(0, 1fr); border-radius: 32px; } .f-machine { width: 180px; } .f-dial { width: 120%; left: -40%; top: 25%; } }
+  .ft-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.5rem; padding-block: clamp(2rem, 1.5rem + 1.5vw, 2.75rem); }
+
+  .scale { margin: 0; padding: 1.75rem 0 3.25rem; border-top: 1px solid var(--line); }
+  .scale figcaption { font-size: .9rem; color: var(--ink-3); margin-bottom: 1.4rem; }
+  .scale-track { position: relative; height: 26px; }
+  .scale-ticks i { position: absolute; bottom: 0; width: 1px; height: 8px; background: #c3ccc7; }
+  .scale-ticks i.maj { height: 16px; background: #9aa6a0; }
+  .scale-fill { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; border-radius: 2px; background: linear-gradient(90deg, #8fd9ab, var(--green) 55%, var(--tomato)); transform-origin: left; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); }
+  .scale.on .scale-fill { transform: scaleX(1); }
+  .scale-mark { position: absolute; top: 100%; translate: -50% 0; display: grid; justify-items: center; padding-top: .55rem; white-space: nowrap; }
+  .scale-mark::before { content: ''; position: absolute; top: -21px; width: 2px; height: 22px; border-radius: 2px; background: var(--ink); }
+  .scale-mark b { font-size: .95rem; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .scale-mark small { font-size: .78rem; color: var(--ink-3); }
+  .scale-mark:last-child { translate: -100% 0; justify-items: end; }
+  .scale-mark:last-child::before { right: 0; }
+  @media (max-width: 720px) { .scale-mark.first { translate: -6px 0; justify-items: start; } .scale-mark.first::before { left: 5px; } }
+
+  .ft-bottom { display: flex; justify-content: space-between; gap: 1rem 3rem; flex-wrap: wrap; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .84rem; color: var(--ink-3); }
+  .ft-bottom p { margin: 0; max-width: 72ch; }
+  .ft-meta { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+  .ft-meta button { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer; }
+  .ft-meta button:hover { color: var(--green-d); }
+  .footer :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+
+  @media (max-width: 1080px) { .ft-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 720px) {
+    .ft-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .scale-mark small { display: none; }
+    .scale-mark:nth-child(3) small, .scale-mark:last-child small { display: block; }
+  }
+  @media (max-width: 420px) { .scale-mark:nth-child(4) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .scale-fill { transition: none; transform: none; } }
 </style>

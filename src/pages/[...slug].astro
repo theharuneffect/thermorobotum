@@ -84,7 +84,6 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
 <Base title={page.title} description={page.description} path={page.path} type="article" published={page.published ?? undefined} modified={page.modified ?? undefined} graph={graph}>
   <article>
     <header class="ihero">
-      <svg class="ih-dial" viewBox="0 0 400 400" aria-hidden="true">{Array.from({ length: 60 }).map((_, i) => { const a = (i / 60) * Math.PI * 2; const r1 = i % 5 === 0 ? 150 : 166; return <line x1={200 + r1 * Math.sin(a)} y1={200 - r1 * Math.cos(a)} x2={200 + 182 * Math.sin(a)} y2={200 - 182 * Math.cos(a)} />; })}</svg>
       <div class="wrap">
         <nav class="crumbs" aria-label="Sayfa konumu">
           <ol>
@@ -105,6 +104,10 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
           <aside class="short" aria-labelledby="short-title">
             <h2 id="short-title">Kısa yanıt</h2>
             <p>{page.short}</p>
+            <div class="short-foot">
+              <CodeTape size="sm" />
+              <a href={SITE.storeUrl} target="_blank" rel="noopener">Resmî mağaza</a>
+            </div>
           </aside>
         </div>
       </div>
@@ -191,30 +194,22 @@ if (page.faqs.length) graph.push(faqPage(page.path, page.faqs));
 </Base>
 
 <style>
-  .ihero { position: relative; overflow: hidden; isolation: isolate; padding: 1.75rem 0 clamp(2.5rem, 2rem + 2vw, 4rem); background: linear-gradient(180deg, var(--mist), #fff); }
-  .ih-dial { position: absolute; right: -120px; top: -140px; width: 560px; z-index: -1; opacity: .9; }
-  .ih-dial line { stroke: #dfe5e1; stroke-width: 2.5; stroke-linecap: round; }
-  .short { position: relative; overflow: hidden; }
-  .short::before { content: ''; position: absolute; left: 1.6rem; right: 40%; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--glow); box-shadow: 0 0 12px var(--glow); }
-  .tbl { overflow-x: auto; border-radius: 20px; border: 1px solid var(--line); margin: 1.5rem 0; }
-  .tbl table { width: 100%; border-collapse: collapse; font-size: 1rem; }
-  .tbl th, .tbl td { text-align: left; padding: .85rem 1.1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .tbl tr:last-child > * { border-bottom: 0; }
-  .tbl thead th, .tbl tr:first-child th { background: var(--graphite); color: #fff; font-weight: 650; }
-  .tbl th[scope='row'] { font-weight: 650; width: 34%; background: var(--mist); }
+  .ihero { padding: 1.5rem 0 clamp(2.25rem, 1.75rem + 2vw, 3.5rem); border-bottom: 1px solid var(--line); }
   .crumbs ol { list-style: none; padding: 0; margin: 0 0 clamp(1.75rem, 1rem + 2vw, 3rem); display: flex; flex-wrap: wrap; gap: .4rem; font-size: .9rem; color: var(--ink-3); }
   .crumbs li + li::before { content: '›'; margin-right: .4rem; color: #a9b5ae; }
   .crumbs a { color: var(--ink-2); text-decoration: none; }
   .crumbs a:hover { color: var(--green-d); }
-  .ihero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; }
-  .ihero h1 { font-size: clamp(2.1rem, 1.3rem + 3vw, 3.5rem); max-width: 20ch; }
-  .intro { font-size: 1.2rem; color: var(--ink-2); max-width: 58ch; }
+  .ihero-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem clamp(2.5rem, 1rem + 4vw, 5rem); align-items: start; }
+  .ihero h1 { font-size: clamp(2rem, 1.35rem + 2.4vw, 3.15rem); line-height: 1.06; letter-spacing: -.035em; max-width: 22ch; text-wrap: balance; }
+  .intro { font-size: 1.125rem; line-height: 1.6; color: var(--ink-2); max-width: 60ch; margin-top: 1.25rem; }
   .byline { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-size: .92rem; color: var(--ink-3); margin: 1.5rem 0 0; }
   .byline a { font-weight: 650; color: var(--ink); }
-  .short { background: var(--graphite); color: #e3e9e5; border-radius: var(--r-l); padding: 1.5rem 1.6rem; box-shadow: var(--shadow); }
-  .short h2 { display: flex; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 650; color: var(--glow); letter-spacing: 0; margin-bottom: .6rem; }
-  .short h2::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 10px var(--glow); }
-  .short p { margin: 0; font-size: 1.07rem; line-height: 1.55; }
+  .short { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 1.4rem 1.5rem 1.2rem; margin-top: .35rem; }
+  .short h2 { display: flex; align-items: center; gap: .5rem; font-size: .8125rem; font-weight: 650; color: var(--green-d); letter-spacing: 0; margin: 0 0 .65rem; }
+  .short h2::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  .short p { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--ink); }
+  .short-foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .short-foot a { font-size: .9rem; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: .25em; }
 
   .expired { margin: 1.5rem 0 0; padding: 1rem 1.25rem; border-radius: var(--r-m); background: var(--tomato-l); }
 
