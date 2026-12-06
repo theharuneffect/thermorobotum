@@ -31,7 +31,7 @@ export const baseGraph = () => [
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
-      telephone: SITE.phone,
+      url: `${U}/harun-guven`,
       availableLanguage: ['tr'],
       areaServed: 'TR',
     },
@@ -46,7 +46,6 @@ export const baseGraph = () => [
     identifier: { '@type': 'PropertyValue', name: 'Thermomix danışman kodu', value: SITE.code },
     worksFor: { '@id': ids.org },
     areaServed: { '@type': 'City', name: 'İstanbul' },
-    telephone: SITE.phone,
     knowsAbout: ['Thermomix TM7', 'Cookidoo', 'Thermomix danışman kodu', 'Mutfak robotu'],
   },
 ];
@@ -110,11 +109,7 @@ export const service = () => ({
   serviceType: 'Thermomix TM7 satın alma danışmanlığı',
   provider: { '@id': ids.person },
   areaServed: [{ '@type': 'City', name: 'İstanbul' }, { '@type': 'Country', name: 'Türkiye' }],
-  availableChannel: {
-    '@type': 'ServiceChannel',
-    serviceUrl: U,
-    servicePhone: { '@type': 'ContactPoint', telephone: SITE.phone, contactType: 'WhatsApp' },
-  },
+  availableChannel: { '@type': 'ServiceChannel', serviceUrl: U },
   description:
     'Thermomix TM7 için satın alma öncesi bilgilendirme, resmî Vorwerk mağazasında danışman koduyla sipariş desteği ve satın alım sonrası Levent Tanıtım Evi organizasyonu.',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY', description: 'Danışmanlık ve danışman kodu kullanımı ücretsizdir.' },

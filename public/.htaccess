@@ -16,6 +16,11 @@ ErrorDocument 404 /404.html
   RewriteRule ^sitemap\.xml$ /sitemap-index.xml [L,R=301]
   RewriteRule ^og\.png$ /og.jpg [L,R=301]
   RewriteRule ^index\.html$ / [L,R=301]
+  RewriteRule ^kasim-kampanyasi-(desktop|kare)\.jpeg$ /thermomix-kampanyalari [L,R=301]
+  RewriteRule ^tm7-product\.png$ /og.jpg [L,R=301]
+  RewriteRule ^api/media/ /icon-512.png [L,R=301]
+  RewriteRule ^yonetim(/.*)?$ / [L,R=301]
+  RewriteRule ^(tarifler|recipes)/?$ /ozel-tarifler [L,R=301]
 
   # Sondaki eğik çizgiyi kaldır (/rehberler/ -> /rehberler)
   RewriteCond %{REQUEST_URI} !^/$
