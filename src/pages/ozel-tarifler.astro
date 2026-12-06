@@ -131,7 +131,7 @@ const cats = Object.entries(CATS) as [keyof typeof CATS, (typeof CATS)[keyof typ
   .rh-n { font-size: .85rem; font-weight: 600; color: var(--c); white-space: nowrap; }
   .rh-scale { margin-top: clamp(2.25rem, 1.5rem + 2.5vw, 3.75rem); }
 
-  .filter-wrap { position: sticky; top: calc(var(--header-h) + 8px); z-index: 30; padding: 1rem 0; pointer-events: none; }
+  .filter-wrap { position: sticky; top: calc(var(--hdr) + 4px); z-index: 30; padding: 1rem 0; pointer-events: none; }
   .filter { pointer-events: auto; display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .35rem; border-radius: 999px; background: rgb(255 255 255 / .85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); box-shadow: var(--shadow); }
   .filter button { padding: .65rem 1.1rem; border-radius: 999px; border: 0; background: transparent; font: 650 .95rem var(--f); color: var(--ink-2); cursor: pointer; display: inline-flex; gap: .45rem; align-items: center; }
   .filter button span { font-size: .75rem; background: var(--mist); padding: .1rem .45rem; border-radius: 99px; }
@@ -160,7 +160,7 @@ const cats = Object.entries(CATS) as [keyof typeof CATS, (typeof CATS)[keyof typ
   .note-in p { color: var(--ink-2); }
 
   @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rh-grid { grid-template-columns: minmax(0, 1fr); align-items: start; } }
-  @media (max-width: 640px) { .cards { grid-template-columns: minmax(0, 1fr); } .filter { display: flex; flex-wrap: nowrap; overflow-x: auto; border-radius: 22px; } .filter button { white-space: nowrap; } }
+  @media (max-width: 640px) { .cards { grid-template-columns: minmax(0, 1fr); } .filter { display: flex; flex-wrap: nowrap; overflow-x: auto; border-radius: 22px; } .filter button { white-space: nowrap; flex: none; padding: .6rem .95rem; } .filter { scrollbar-width: none; } .filter::-webkit-scrollbar { display: none; } }
 </style>
 
 <script>

@@ -47,11 +47,13 @@ const monthly = Math.round(CAMPAIGN.price / 6).toLocaleString('tr-TR');
       <h4>Ne alıyorsunuz?</h4>
       <ul>
         <li><span><b>Thermomix TM7</b><small>{CAMPAIGN.installments}</small></span><strong>{CAMPAIGN.priceLabel}</strong></li>
-        <li class="hl"><span><b>Termal Servis Kâsesi + 3 yıl uzatılmış garanti</b><small>Kupon koduyla</small></span><strong><s>{CAMPAIGN.offer.was}</s>{CAMPAIGN.offer.now}</strong></li>
+        {CAMPAIGN.offers.map((o, i) => (
+          <li class="hl"><span><b>{i === 1 ? 'veya ' : ''}{o.title}</b><small>Kupon koduyla · {o.limit}</small></span><strong><s>{o.was}</s>{o.now}</strong></li>
+        ))}
         <li><span><b>Cookidoo® 3 aylık üyelik</b><small>Daha önce yıllık abonelik almamış hesaplar</small></span><strong class="free">Ücretsiz</strong></li>
       </ul>
       <div class="cb-sum">
-        <div><small>Kuponla avantaj</small><b>11.790 TL</b></div>
+        <div><small>Kuponla avantaj</small><b>11.980 TL’ye kadar</b></div>
         <div><small>Aylık taksit</small><b>6 × ≈{monthly} TL</b></div>
       </div>
       <p class="cb-note">Taksit tutarı yaklaşıktır; kesin tutarı resmî ödeme ekranında görürsünüz.</p>
@@ -72,7 +74,7 @@ const monthly = Math.round(CAMPAIGN.price / 6).toLocaleString('tr-TR');
         </li>
         <li>
           <b>Kuponu kullanın</b>
-          <p>Kâse ve 3 yıl garanti, kupon koduyla {CAMPAIGN.offer.now}.</p>
+          <p>Kâse ya da Spatula seti, 3 yıl garantiyle birlikte kupon koduyla {CAMPAIGN.offer.now}. Kuponu danışmanınız iletir.</p>
         </li>
       </ol>
       <a class="btn btn-go cb-buy" href={SITE.storeUrl} target="_blank" rel="noopener"><Icon name="store" />Resmî mağazada satın al</a>
@@ -80,7 +82,7 @@ const monthly = Math.round(CAMPAIGN.price / 6).toLocaleString('tr-TR');
   </div>
 
   <details class="cb-terms">
-    <summary>Kampanya koşullarının tamamı <span>2.500 adet TM7 ile sınırlı, başka kampanyalarla birleşmez</span></summary>
+    <summary>Kampanya koşullarının tamamı <span>{CAMPAIGN.limitLabel}, başka kampanyalarla birleşmez</span></summary>
     <ol>{CAMPAIGN.conditions.map((c) => <li>{c}</li>)}</ol>
     <p>{CAMPAIGN.terms}</p>
   </details>

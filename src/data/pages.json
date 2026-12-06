@@ -734,13 +734,13 @@
  },
  {
   "path": "/thermomix-danisman-kodu",
-  "title": "Thermomix Danışman Kodu TM095146 | Nasıl Kullanılır?",
-  "description": "Thermomix danışman kodunun ne işe yaradığını, siparişte nereye yazıldığını ve TM095146 koduyla nasıl ilerleyeceğinizi öğrenin.",
+  "title": "Thermomix Danışman Kodu (Danışman ID) TM095146 | Nereye Yazılır?",
+  "description": "Thermomix danışman kodu ve danışman ID aynı şeydir. TM095146 kodunun resmî siparişte nereye yazıldığını ve kampanya için neden gerektiğini öğrenin.",
   "crumb": "Danışman Kodu",
   "h1": "Thermomix danışman kodu nedir ve siparişte nasıl kullanılır?",
   "intro": "TM095146, resmî Vorwerk siparişinizde danışman desteğini tanımlamak için kullanabileceğiniz danışman kodudur. Kodun amacı ve sipariş adımı aşağıda açık biçimde anlatılıyor.",
   "published": "2026-09-14",
-  "modified": "2026-09-14",
+  "modified": "2026-12-07",
   "short": "Danışman kodu bir kupon veya ödeme yöntemi değildir. Resmî sipariş akışındaki danışman alanına TM095146 yazılır ve sipariş ilgili danışman desteğiyle eşleştirilir.",
   "summary": "code",
   "sections": [
@@ -787,6 +787,10 @@
   "faqTitle": "Danışman Kodu hakkında kısa yanıtlar",
   "faqs": [
    {
+    "q": "Danışman kodu ile danışman ID aynı şey mi?",
+    "a": "Evet. Vorwerk’in sipariş ekranında “Danışman ID” olarak geçen alan, sitemizde danışman kodu dediğimiz koddur: TM095146."
+   },
+   {
     "q": "TM095146 indirim kodu mudur?",
     "a": "Hayır. TM095146 bir danışman kodudur; indirim kuponu değildir."
    },
@@ -797,9 +801,17 @@
    {
     "q": "Kodu kime göndermeliyim?",
     "a": "Kodu bir kişiye göndermek yerine resmî sipariş akışındaki danışman alanına kendiniz yazın."
+   },
+   {
+    "q": "Kodu yazmazsam kampanyadan yararlanabilir miyim?",
+    "a": "Hayır. Aralık 2026 kampanyası siparişte danışmanın belirtilmesini şart koşar; danışman alanı boş siparişler kampanya dışında kalır."
    }
   ],
   "sources": [
+   {
+    "text": "Vorwerk Türkiye · Aralık kampanya koşulları",
+    "href": "https://thermomix.vorwerk.com.tr/pages/promotion-page"
+   },
    {
     "text": "Vorwerk Türkiye · Resmî mağaza",
     "href": "https://thermomix.vorwerk.com.tr/vorwerk-katalog/t%C3%BCm-%C3%9Cr%C3%BCnler/thermomix-tm7/p/63109"
@@ -823,16 +835,50 @@
  },
  {
   "path": "/thermomix-danismani-bul",
-  "title": "Thermomix Danışmanı Bul | İstanbul TM7 Desteği",
-  "description": "Thermomix danışmanı seçerken soracağınız soruları öğrenin; İstanbul’da TM7 kampanyası, resmî sipariş ve satın alım sonrası destek için iletişim kurun.",
+  "title": "Thermomix Danışmanı Bul | İstanbul TM7 Danışmanı ve Danışman ID",
+  "description": "Thermomix danışmanı nasıl bulunur? Danışman ID’nin ne olduğunu, kampanya için tanıtım şartını ve İstanbul’da TM095146 koduyla resmî mağazadan nasıl alacağınızı öğrenin.",
   "crumb": "Thermomix Danışmanı Bul",
-  "h1": "Thermomix danışmanı bulurken yalnızca bir kod değil, açık ve güvenilir destek arayın.",
+  "h1": "Thermomix danışmanı nasıl bulunur? İstanbul’da TM7 için doğru danışmanı seçin.",
   "intro": "İyi bir danışman; cihazı abartmadan anlatır, değişebilen bilgileri resmî kaynaktan doğrular ve ödeme bilgilerinizi kendi kanallarında istemez. Karar vermeden önce hangi soruları sorabileceğinizi bu rehberde görebilirsiniz.",
   "published": "2026-09-14",
-  "modified": "2026-09-15",
-  "short": "İstanbul’da TM7 hakkında bilgi ve resmî sipariş adımları için Yetkili Satış Danışmanı Harun Bey’e ulaşabilir; siparişte TM095146 danışman kodunu kullanabilirsiniz.",
+  "modified": "2026-12-07",
+  "short": "Thermomix Türkiye’de mağazada satılmaz; bağımsız danışmanlar aracılığıyla Vorwerk Türkiye’nin resmî mağazasından sipariş edilir. Danışmanınızı seçtikten sonra siparişteki “Danışman ID” alanına onun kodunu yazarsınız. İstanbul’da Yetkili Satış Danışmanı Harun Bey’in kodu TM095146’dır.",
   "summary": "code",
   "sections": [
+   {
+    "h2": "Thermomix danışmanını nereden bulursunuz?",
+    "blocks": [
+     {
+      "t": "p",
+      "v": "Thermomix, Türkiye’de mağazalarda veya pazar yerlerinde satılmaz. Vorwerk Türkiye cihazı doğrudan satış modeliyle, 81 ilde çalışan bağımsız satış danışmanları aracılığıyla sunar; şirketin Mart 2026 açıklamasına göre bu ağda yaklaşık 3.500 danışman var. Sipariş ve ödeme ise her durumda Vorwerk Türkiye’nin resmî mağazasında tamamlanır."
+     },
+     {
+      "t": "ul",
+      "v": [
+       "Çevrenizde Thermomix kullanan birinin danışmanını sorabilirsiniz.",
+       "Danışmanların kendi tanıttığı siteler ve sosyal medya hesapları üzerinden ulaşabilirsiniz.",
+       "İstanbul’dan yazıyorsanız bu sitedeki WhatsApp butonuyla doğrudan Harun Bey’e ulaşabilirsiniz."
+      ]
+     },
+     {
+      "t": "p",
+      "v": "Hangi yolu seçerseniz seçin, danışmanınızın sizi resmî mağazaya yönlendirdiğinden ve kodunun Vorwerk’in sipariş ekranındaki danışman alanında tanındığından emin olun."
+     }
+    ]
+   },
+   {
+    "h2": "Danışman ID nedir, nereye yazılır?",
+    "blocks": [
+     {
+      "t": "p",
+      "v": "Danışman ID, sipariş verdiğiniz danışmanı tanımlayan koddur; sitemizde “danışman kodu” olarak da geçer. Resmî mağazada fatura ve teslimat bilgilerini girdikten sonra gelen danışman alanına yazılır. Harun Bey’in danışman ID’si TM095146’dır. Bu kod indirim kuponu değildir; kampanya kuponu ayrıca iletilir."
+     },
+     {
+      "t": "p",
+      "v": "Aralık 2026 kampanyasında danışmanı belirtmek bir koşuldur: Vorwerk, satın almadan önce bir tanıtıma katılmayı ve siparişte ilgili danışmanı belirtmeyi zorunlu tutar. Danışman alanı boş bırakılan siparişler kampanyadan yararlanamaz."
+     }
+    ]
+   },
    {
     "h2": "Danışman seçerken neyi kontrol etmelisiniz?",
     "blocks": [
@@ -874,19 +920,43 @@
   "faqTitle": "Thermomix Danışmanı Bul hakkında kısa yanıtlar",
   "faqs": [
    {
+    "q": "Thermomix danışmanı nasıl bulunur?",
+    "a": "Thermomix Türkiye’de bağımsız danışmanlar aracılığıyla satılır. Tanıdıklarınızın danışmanına, danışmanların kendi sitelerine veya bu sitedeki WhatsApp butonuyla İstanbul’da Yetkili Satış Danışmanı Harun Bey’e ulaşabilirsiniz. Sipariş her durumda resmî mağazada verilir."
+   },
+   {
+    "q": "Thermomix danışman ID nedir?",
+    "a": "Siparişte danışmanınızı tanımlayan koddur ve resmî mağazadaki danışman alanına yazılır. Harun Bey’in danışman ID’si TM095146’dır."
+   },
+   {
+    "q": "Danışman ID yazmazsam ne olur?",
+    "a": "Sipariş tamamlanabilir, ancak danışman tanımlanmaz. Aralık 2026 kampanyası danışmanın belirtilmesini şart koştuğu için danışmansız siparişler kampanyadan yararlanamaz."
+   },
+   {
+    "q": "Kampanya için tanıtıma katılmak zorunlu mu?",
+    "a": "Evet. Vorwerk Türkiye’nin Aralık kampanya koşullarına göre satın almadan önce bağımsız bir danışmanın tanıtımına katılmış olmanız gerekir. Tanıtımı WhatsApp’tan birlikte planlayabiliriz."
+   },
+   {
     "q": "Thermomix danışmanına ulaşmak ücretli mi?",
-    "a": "Bilgi talebi ve iletişim için ayrı bir ödeme yapılmaz. Satın alım sonrası konsept organizasyonun kapsamını planlama sırasında doğrulayın."
+    "a": "Hayır. Bilgi almak ve danışman kodunu kullanmak için ayrıca ödeme yapmazsınız."
    },
    {
     "q": "Danışmana ödeme yapmalı mıyım?",
-    "a": "Hayır. Thermomix TM7 siparişi ve ödemesi Vorwerk Türkiye’nin resmî mağazasında tamamlanır."
+    "a": "Hayır. Thermomix TM7 siparişi ve ödemesi yalnızca Vorwerk Türkiye’nin resmî mağazasında tamamlanır; kart veya ödeme bilginizi danışmanla paylaşmayın."
    },
    {
     "q": "İstanbul dışında destek alabilir miyim?",
-    "a": "Konumunuzu ileterek uzaktan bilgi ve tanıtım uygunluğunu danışmandan doğrulayabilirsiniz."
+    "a": "Evet. Sipariş süreci her şehirde aynıdır; sorularınızı ve sipariş adımlarını WhatsApp üzerinden birlikte ilerletebiliriz."
    }
   ],
   "sources": [
+   {
+    "text": "Capital · Thermomix Türkiye satış ağı (Mart 2026)",
+    "href": "https://www.capital.com.tr/sirket-panosu/sirket-panosu-haberleri/3-bin-500-kadina-gelir-saglayan-bir-satis-agi-kurduk"
+   },
+   {
+    "text": "Vorwerk Türkiye · Aralık kampanya koşulları",
+    "href": "https://thermomix.vorwerk.com.tr/pages/promotion-page"
+   },
    {
     "text": "Vorwerk Türkiye · Thermomix TM7",
     "href": "https://thermomix.vorwerk.com.tr/tr/c/home/urunler/thermomix/tm7"
@@ -1005,14 +1075,14 @@
  },
  {
   "path": "/thermomix-istanbul",
-  "title": "Thermomix İstanbul | TM7 Satış Danışmanı Desteği",
-  "description": "İstanbul’da Thermomix TM7 danışman desteği alın; resmî sipariş adımlarını ve satın alım sonrası İstanbul Avrupa Bölgesi Tanıtım Evi deneyimini öğrenin.",
+  "title": "İstanbul Thermomix Danışmanı | TM7 Tanıtım ve Satın Alma Desteği",
+  "description": "İstanbul Thermomix danışmanı Harun Bey: TM7 tanıtımı, Aralık kampanyası, Avrupa Bölgesi Tanıtım Evi ve TM095146 danışman ID’siyle resmî mağazadan sipariş desteği.",
   "crumb": "Thermomix İstanbul",
-  "h1": "İstanbul’da Thermomix TM7’yi tanıyın, sorularınızı karar vermeden önce netleştirin.",
+  "h1": "İstanbul Thermomix danışmanı: TM7’yi tanıyın, kampanyayı kaçırmadan resmî mağazadan alın.",
   "intro": "Thermomix İstanbul aramasında çoğu kişi yalnızca bir satış bağlantısı değil; cihazı görme, doğru soruları sorma ve resmî sipariş sürecini anlama desteği arıyor.",
   "published": "2026-09-14",
-  "modified": "2026-09-15",
-  "short": "İstanbul için danışman desteği; ürünün kullanımınıza uygunluğunu değerlendirme, güncel kampanya bilgisi, resmî sipariş adımları ve satın alım sonrası İstanbul Avrupa Bölgesi Tanıtım Evi planlamasını kapsar.",
+  "modified": "2026-12-07",
+  "short": "İstanbul’da Thermomix TM7 için Yetkili Satış Danışmanı Harun Bey’le tanıtım planlayabilir, kampanya koşullarını netleştirebilir ve siparişte TM095146 danışman ID’sini kullanabilirsiniz. Tanıtım Evi İstanbul Avrupa Bölgesi’ndedir; sipariş ve ödeme resmî mağazada tamamlanır.",
   "summary": "code",
   "sections": [
    {
@@ -1029,11 +1099,24 @@
     ]
    },
    {
-    "h2": "İlçe sayfaları neden yok?",
+    "h2": "Kampanya için önce tanıtım",
     "blocks": [
      {
       "t": "p",
-      "v": "Kadıköy, Beşiktaş veya Bakırköy gibi her ilçe için birbirinin kopyası sayfalar oluşturmak ziyaretçiye gerçek değer katmaz. Bu nedenle İstanbul hizmeti tek, kapsamlı bir sayfada anlatılır. Belirli bir bölgeye uygunluk için doğrudan iletişim kurabilirsiniz."
+      "v": "Aralık 2026 kampanyasından yararlanmak için satın almadan önce bir Thermomix tanıtımına katılmanız ve siparişte danışmanınızı belirtmeniz gerekir. Tanıtımda TM7’nin size uygun olup olmadığını görür, porsiyon, Cookidoo ve taksit sorularınızı netleştirirsiniz. Tanıtım için WhatsApp’tan yazmanız yeterli."
+     }
+    ]
+   },
+   {
+    "h2": "Avrupa ve Anadolu Yakası’ndan nasıl destek alırsınız?",
+    "blocks": [
+     {
+      "t": "p",
+      "v": "Tanıtım Evi İstanbul Avrupa Bölgesi’ndedir; Beşiktaş, Şişli, Sarıyer, Kağıthane, Bakırköy, Başakşehir ve Beylikdüzü gibi Avrupa Yakası ilçelerinden ulaşım kolaydır. Kadıköy, Üsküdar, Ataşehir gibi Anadolu Yakası ilçelerinden ya da İstanbul dışından yazıyorsanız sorularınızı ve sipariş adımlarını WhatsApp üzerinden birlikte ilerletebiliriz."
+     },
+     {
+      "t": "p",
+      "v": "Her ilçe için birbirinin kopyası sayfalar açmak yerine İstanbul’daki desteği bu tek sayfada topladık. Uygun gün ve biçim için ilçenizi belirtmeniz yeterli."
      }
     ]
    },
@@ -1050,12 +1133,20 @@
   "faqTitle": "Thermomix İstanbul hakkında kısa yanıtlar",
   "faqs": [
    {
+    "q": "İstanbul’da Thermomix danışmanı nasıl bulunur?",
+    "a": "Bu sitedeki WhatsApp butonuyla Yetkili Satış Danışmanı Harun Bey’e doğrudan yazabilirsiniz. Siparişte danışman alanına TM095146 yazarsınız; sipariş ve ödeme resmî mağazada tamamlanır."
+   },
+   {
     "q": "İstanbul’da Thermomix tanıtımı talep edebilir miyim?",
-    "a": "Satın alım sonrasında, uygunluk durumuna göre İstanbul Avrupa Bölgesi Tanıtım Evi için konsept organizasyon talebinizi WhatsApp üzerinden iletebilirsiniz."
+    "a": "Evet. Kampanya için satın almadan önce tanıtıma katılmak gerekir; uygun gün ve biçimi WhatsApp’tan birlikte planlayabiliriz. Satın aldıktan sonra da İstanbul Avrupa Bölgesi Tanıtım Evi’nde konsept organizasyon planlanabilir."
+   },
+   {
+    "q": "İstanbul’da Thermomix mağazası var mı?",
+    "a": "Thermomix Türkiye’de mağazada satılmaz. Cihaz bağımsız danışmanlar aracılığıyla Vorwerk Türkiye’nin resmî çevrim içi mağazasından sipariş edilir ve ücretsiz kargoyla gönderilir."
    },
    {
     "q": "İstanbul’un hangi ilçelerine destek veriliyor?",
-    "a": "Konuma ve takvime göre uygunluk değişebilir. İlçenizi belirterek güncel bilgiyi danışmandan alın."
+    "a": "Tanıtım Evi Avrupa Bölgesi’ndedir. Anadolu Yakası ve İstanbul dışı için sipariş desteği WhatsApp üzerinden verilir; ilçenizi yazarak uygunluğu sorabilirsiniz."
    },
    {
     "q": "Sipariş İstanbul içinde elden mi veriliyor?",
@@ -1063,6 +1154,10 @@
    }
   ],
   "sources": [
+   {
+    "text": "Vorwerk Türkiye · Aralık kampanya koşulları",
+    "href": "https://thermomix.vorwerk.com.tr/pages/promotion-page"
+   },
    {
     "text": "Vorwerk Türkiye · Thermomix TM7",
     "href": "https://thermomix.vorwerk.com.tr/tr/c/home/urunler/thermomix/tm7"
@@ -1087,13 +1182,13 @@
  {
   "path": "/thermomix-kampanyalari",
   "title": "Thermomix Kampanyaları Aralık 2026 | Güncel TM7 Fırsatı",
-  "description": "Thermomix TM7 Aralık 2026 kampanyası: 89.990 TL, vade farksız 6 taksit, Termal Servis Kâsesi ve +3 yıl garanti kuponla 990 TL. Koşullar ve satın alma adımları.",
+  "description": "Thermomix TM7 Aralık 2026 kampanyası: 89.990 TL, vade farksız 6 taksit, Termal Servis Kâsesi veya Spatula seti +3 yıl garantiyle kuponla 990 TL. Koşullar ve adımlar.",
   "crumb": "Thermomix Kampanyaları",
   "h1": "Thermomix kampanyalarını tarih, stok ve uygunluk koşullarıyla takip edin.",
-  "intro": "1–31 Aralık 2026 tarihleri arasında tanıtımlardan birine katılıp Thermomix® TM7 satın alanlara Thermomix® Termal Servis Kâsesi ve +3 yıl uzatılmış garanti kupon koduyla 990 TL’ye sunulur. Daha önce yıllık Cookidoo® aboneliği almamış hesaplara ayrıca 3 aylık üyelik ücretsizdir.",
+  "intro": "1–31 Aralık 2026 tarihleri arasında tanıtımlardan birine katılıp Thermomix® TM7 satın alanlar Thermomix® Termal Servis Kâsesi ya da TM7 Spatula, Bıçak Kapağı ve Soyucu setini +3 yıl uzatılmış garantiyle kupon koduyla 990 TL’ye sunulur. Daha önce yıllık Cookidoo® aboneliği almamış hesaplara ayrıca 3 aylık üyelik ücretsizdir.",
   "published": "2026-09-14",
   "modified": "2026-12-06",
-  "short": "TM7 89.990 TL ve vade farksız 6 taksit seçeneğiyle sunuluyor. Termal Servis Kâsesi ve +3 yıl garanti kuponla 990 TL’dir. Kampanya 2.500 adet TM7 satışıyla sınırlıdır ve başka kampanyalarla birleştirilemez.",
+  "short": "TM7 89.990 TL ve vade farksız 6 taksit seçeneğiyle sunuluyor. Termal Servis Kâsesi ya da Spatula, Bıçak Kapağı ve Soyucu seti +3 yıl garantiyle kuponla 990 TL’dir. Kampanya her seçenek için 2.000 adet TM7 satışıyla sınırlıdır ve başka kampanyalarla birleştirilemez.",
   "summary": "campaign",
   "sections": [
    {
@@ -1101,17 +1196,18 @@
     "blocks": [
      {
       "t": "p",
-      "v": "Kampanya döneminde tanıtımlardan birine katılıp Thermomix® TM7 satın alanlar, görselde normal toplam fiyatı 12.780 TL olarak belirtilen Thermomix® Termal Servis Kâsesi ve +3 yıl uzatılmış garantiyi kupon koduyla 990 TL’ye alabilir. Bu tutar cihaz fiyatına ek olarak ödenir."
+      "v": "Kampanya döneminde tanıtımlardan birine katılıp Thermomix® TM7 satın alanlar, iki paketten birini kupon koduyla 990 TL’ye alabilir: Thermomix® Termal Servis Kâsesi + 3 yıl uzatılmış garanti (normal toplam 12.780 TL) ya da TM7 Spatula, Bıçak Kapağı ve Soyucu + 3 yıl uzatılmış garanti (normal toplam 12.970 TL). Bu tutar cihaz fiyatına ek olarak ödenir."
      },
      {
       "t": "ul",
       "v": [
        "TM7 fiyatı: 89.990 TL",
        "Vade farksız 6 taksit",
-       "Kupon koduyla Termal Servis Kâsesi + 3 yıl ek garanti: 990 TL",
+       "Kupon koduyla Termal Servis Kâsesi + 3 yıl ek garanti: 990 TL (normal 12.780 TL)",
+       "veya TM7 Spatula, Bıçak Kapağı ve Soyucu + 3 yıl ek garanti: 990 TL (normal 12.970 TL)",
        "Daha önce yıllık Cookidoo® aboneliği almamış hesaplara 3 aylık üyelik ücretsiz",
        "Geçerlilik: 1–31 Aralık 2026",
-       "Stok sınırı: 2.500 adet TM7"
+       "Stok sınırı: her seçenek 2.000 adet TM7"
       ]
      }
     ]
@@ -1125,7 +1221,7 @@
      },
      {
       "t": "p",
-      "v": "Koşulları sağlayanlara Termal Servis Kâsesi ve +3 yıl garanti alımında kullanılmak üzere 11.790 TL değerinde indirim kuponu verilir. Kupon nakde çevrilemez ve başka ürünlerde kullanılamaz. Ücretsiz Cookidoo® üyeliği, cihaz üzerinden aktive edildiği tarihte başlar. Vorwerk Türkiye kampanya koşullarını değiştirme veya kampanyayı sona erdirme hakkını saklı tutar."
+      "v": "Koşulları sağlayanlara seçilen pakete göre 11.790 TL (Termal Servis Kâsesi) veya 11.980 TL (Spatula, Bıçak Kapağı ve Soyucu) değerinde indirim kuponu verilir; kupon +3 yıl garantide de kullanılabilir. Kupon nakde çevrilemez ve başka ürünlerde kullanılamaz. Ücretsiz Cookidoo® üyeliği, cihaz üzerinden aktive edildiği tarihte başlar. Vorwerk Türkiye kampanya koşullarını değiştirme veya kampanyayı sona erdirme hakkını saklı tutar."
      }
     ]
    },
@@ -1143,7 +1239,7 @@
   "faqs": [
    {
     "q": "Termal Servis Kâsesi ücretsiz mi?",
-    "a": "Hayır. Termal Servis Kâsesi ve +3 yıl garanti, 1–31 Aralık döneminde tanıtıma katılıp TM7 satın alanlara kupon koduyla 990 TL’ye sunulur."
+    "a": "Hayır. Termal Servis Kâsesi ve +3 yıl garanti, 1–31 Aralık döneminde tanıtıma katılıp TM7 satın alanlara kupon koduyla 990 TL’ye sunulur. Alternatif olarak aynı fiyata TM7 Spatula, Bıçak Kapağı ve Soyucu seti seçilebilir."
    },
    {
     "q": "3 aylık Cookidoo® üyeliği kimler için geçerli?",
@@ -1159,7 +1255,7 @@
    },
    {
     "q": "Kampanya başka kampanyalarla birleşir mi?",
-    "a": "Hayır. Aralık kampanyası başka kampanyalarla birleştirilemez ve 2.500 adet TM7 satışıyla sınırlıdır."
+    "a": "Hayır. Aralık kampanyası başka kampanyalarla birleştirilemez ve her seçenek 2.000 adet TM7 satışıyla sınırlıdır."
    }
   ],
   "sources": [
@@ -1300,7 +1396,7 @@
        "Kartın taksite uygunluğu",
        "Aylık taksit ve toplam ödeme",
        "Vade farksız 6 taksit seçeneğinin ödeme ekranında görünmesi",
-       "Termal Servis Kâsesi ve +3 yıl garanti kuponunun kullanım koşulları",
+       "Kâse veya Spatula seti ve +3 yıl garanti kuponunun kullanım koşulları",
        "Kampanyanın başka fırsatlarla birleştirilip birleştirilemediği"
       ]
      }
@@ -1311,7 +1407,7 @@
     "blocks": [
      {
       "t": "p",
-      "v": "1–31 Aralık kampanyası başka kampanyalarla birleştirilemez ve 2.500 adet TM7 satışıyla sınırlıdır. Termal Servis Kâsesi, +3 yıl garanti, Cookidoo® üyeliği ve taksit seçeneğinin koşullarında kampanya görseli ile resmî ödeme ekranı esas alınmalıdır."
+      "v": "1–31 Aralık kampanyası başka kampanyalarla birleştirilemez ve her seçenek 2.000 adet TM7 satışıyla sınırlıdır. Termal Servis Kâsesi, +3 yıl garanti, Cookidoo® üyeliği ve taksit seçeneğinin koşullarında kampanya görseli ile resmî ödeme ekranı esas alınmalıdır."
      }
     ]
    },
