@@ -15,8 +15,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      FTP_SERVER: ${{ secrets.FTP_SERVER }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,28 +31,8 @@ jobs:
           publish_branch: deploy
           force_orphan: true
           commit_message: 'Site derlemesi'
-      # Hostinger'a FTP ile yükleme. FTP_SERVER, FTP_USERNAME ve FTP_PASSWORD
-      # repo ayarlarına (Settings > Secrets > Actions) girilene kadar atlanır.
-      - name: 'Hostinger public_html klasörüne FTP ile yükle'
-        id: ftp
-        if: env.FTP_SERVER != ''
-        continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./dist/
-          server-dir: /domains/thermorobotum.com/public_html/
-      - name: 'FTP bağlantısı koptuysa yüklemeyi tekrar dene'
-        if: steps.ftp.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./dist/
-          server-dir: /domains/thermorobotum.com/public_html/
+      # Yayın: Hostinger'ın Git entegrasyonu 'deploy' dalını public_html'e
+      # kendisi çeker (hPanel > thermorobotum.com > Gelişmiş > Git). FTP yok.
       - name: 'Arama motorlarına güncellemeyi bildir (IndexNow, Bing ve Yandex)'
         if: github.event_name == 'push'
         run: |

@@ -5,7 +5,7 @@ Thermo Robotum: Thermomix TM7 bilgilendirme ve danışman kodu (TM095146) sitesi
 ## Nasıl çalışır?
 
 - `main` dalına yapılan her değişiklikte GitHub Actions siteyi derler ve sonucu **`deploy`** dalına koyar.
-- Hostinger, Git entegrasyonu ile **`deploy`** dalını `public_html` klasörüne çeker.
+- Hostinger, Git entegrasyonu ile **`deploy`** dalını `public_html` klasörüne çeker (hPanel > thermorobotum.com > Gelişmiş > Git). FTP ile yükleme kullanılmıyor.
 - Site her gece yeniden derlenir; süresi biten kampanya otomatik olarak gizlenir.
 
 ## Sık yapılan güncellemeler
